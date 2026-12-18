@@ -1,0 +1,145 @@
+\section{The Hamiltonian and the static change of variables}\label{hamiltonian}
+
+\subsection{The interaction}\label{sec:interaction}
+The classical basis at a site is the finite letter alphabet $\cT$ of Section~\ref{tiles}, and the quantum bank at a site has the fixed number of slots of Section~\ref{substitution}; the site space is $\C^{\cT}\otimes(\C^2)^{\otimes n_{\rm slot}}$. Since $\beta=1$, the inverse temperature is absorbed in the interaction strengths. The Hamiltonian $H_L$ is the sum of all translates of the following terms.
+\begin{enumerate}[label=(\roman*)]
+\item A cost $J$ for each mismatching positive-axis bond of letters.
+\item At every anchor with a matching neighbourhood of radius $10$, the quantum rows specified there by Section~\ref{substitution}, including the $Z$ fields on unused slots, each with cost $J(I-S_{\rm row})/2$, where $S_{\rm row}$ is the Pauli operator of the row. At other anchors these rows are absent. Each such term is a sum over classical neighbourhood patterns of the pattern projector tensored with $J(I-S)/2$.
+\item For the marker value $\zeta$ at the centre of each letter, the energy $\alpha A_0\zeta$, where $\alpha=b^{-2}$ and $A_0$ is chosen in Section~\ref{sec:order}.
+\item The diagonal energy $-f_0(T)$ for the radius-$D$ letter window $T$, zero if any internal bond mismatches. Section~\ref{table} gives every entry by a convergent series.
+\end{enumerate}
+Equivalently the entry on a window with row signs $s_\rho$ is
+\[
+   J\sum_{i=1}^3[\,T_0\text{ mismatches }T_{e_i}\,]
+   +J\sum_{\rho\ {\rm enabled\ at}\ 0}\frac{1-s_\rho}{2}
+   +b^{-2}A_0\zeta_0-f_0(T).
+\]
+Every check or unused-slot field at a matching anchor is included once. Shifting each diagonal table by its minimum and splitting into letter projections gives a sum of positively weighted commuting projections up to a scalar, omitting zero coefficients. At lengths too small to fit a stencil one may omit aliased translates; all estimates concern lengths larger than the fixed ranges.
+
+\begin{lem}[Commutation]\label{lem:hcommute}
+All translates of all terms commute. For each classical string the active rows have a common $+1$ eigenspace.
+\end{lem}
+
+\begin{proof}
+Terms (i), (iii), (iv) are diagonal in the letters, and the terms (ii) are block diagonal in them. Within one classical string, two active rows that meet have anchors close enough that their radius-$10$ neighbourhoods are tested against each other, so they come from mutually consistent local descriptions, and rows of one valid CSS description commute. For each list of active CSS rows a common positive space exists, because no product of positive $X$-type and $Z$-type rows equals $-I$.
+\end{proof}
+
+A \emph{microscopic configuration} $\cfg$ is a classical string together with the $\pm1$ eigenvalues of its active rows. Its joint projector $\Pi_\cfg$ resolves each onsite letter and the sign of every enabled row. These projections are mutually orthogonal and sum to $I$. The Hamiltonian acts as a scalar on each nonzero range. The penalty value zero alone does not distinguish a disabled row from a satisfied one. The weight of a configuration is its Boltzmann factor times the trace of its joint projector; incompatible configurations have weight zero. A \emph{defect} is a mismatching bond or a negative active row. The \emph{initial holes} are obtained by deleting the unit cells of the defect anchors together with a fixed two-cell neighbourhood, keeping the original labels and exceptions there as decorations. The holes are a deterministic function of the configuration, and this labelling involves no choice of a quantum error representative. A \emph{hole} below means a part of space where the regular description is dropped; it can carry arbitrary information and quantum constraints from lower scales.
+
+\subsection{Geometry at higher levels}\label{sec:geometry}
+Use length units $b^j$ at level $j$. Tile the torus by physical unit cubes with a fixed half-open convention. A \emph{regular cell} at level $j$ is a rectangular box with corner on the $b^{-j}$ mesh carrying a letter; in original units its side is $l_j(t)$ from Lemma~\ref{lem:length} for the indicated type $t$. For later use abbreviate $\td=T_{0,0}$. In particular
+\begin{equation}\label{eq:lengths}
+l_j(\ta)=b^j,\qquad l_j(\td)=b^j+\frac{b^j-1}{b-1}.
+\end{equation}
+All phases of index zero have this second length. Write $w(t)$ for the ordered word in~\eqref{eq:L}. In a parent interval with physical left endpoint $a$ place child $u$ at
+\begin{equation}\label{eq:prefix}
+                 a+\sum_{v<u}l_j(w(t)_v).
+\end{equation}
+The endpoint after the last child is $a+l_{j+1}(t)$ by definition. The prefixes are strictly increasing integers. Transverse copying gives the same partition of a face on both sides, and the product of three prefix partitions subdivides the box exactly. Iterating from any corner therefore reaches the original unit mesh, with no choice of a phase from the lengths. In rescaled units all sides lie in $[1,1+32/b]$. We still call the cells cubes.
+
+Regular cells are disjoint. The gap set $\gE$ is the closure of the missing volume, using closed sets for distance tests and half-open boxes for allocation. In a filled patch there is an aligned matching grid by induction from the block rule below. There is no common origin requirement across a gap. All positions can be stored as physical integer coordinates, with translation-covariant tie breaking.
+
+\paragraph{Constants.} Take $C_0$ larger than all local propagation and parent collar constants of Sections~\ref{substitution} and~\ref{tiles}, with slack for a fixed number of compositions (for example $10^6$), and put
+\[
+P=100C_0,\qquad D=100P,\qquad \ell=100D .
+\]
+A matching window has radius $D$ in cell indices. Distances to gaps use rescaled lengths. Choose $32(D+10)/b<1$ and $(1+32/b)^3<2$. The accumulated extra length across $D+10$ cells is then less than one, within the $+5$ margin used in Section~\ref{sec:invariant}. Group the portions of $\gE$ at distance at most $\ell$ by transitive closure. For a component $F$ write
+\begin{equation}\label{eq:m}
+v(F)=\vol(F^{+1}),\qquad m(F)=\max(M,v(F)),
+\end{equation}
+where $F^{+a}$ is the closed $a$-neighbourhood and $M>(1000D)^3$ is a sufficiently large constant compared with $(1+\ell)^3$. A component is \emph{small} if $v\le100M$; all its parts then fit in a ball of constant radius $r_0$, for instance $10^5(1+\ell)M$, by packing unit-separated points and connecting them. The repair radius of Section~\ref{tiles} is chosen as $r>100r_0$ and larger than all constant edit radii used below; then $R_{\rm ov}$ and $s$ are chosen as there, with $s$ larger than the total number of ordinary support and omitted-row positions in any box of radius $10r$ in the current grid, including the affected collar and the parity images in both half-steps. This covers the common enlarged box of Section~\ref{sec:oneedit}. In particular $b\gg R_{\rm ov},r,\ell,M$. The calculations are local on tori whose rescaled lengths exceed all the fixed neighbourhoods, and the iteration stops before smaller lengths are reached.
+
+\subsection{Filling isolated components and projecting}\label{sec:fill}
+\emph{Filling.} Remove every small component that is farther than $Db$ from the other components \emph{and} whose surrounding annulus is active. Call such components \emph{isolated}. A small island of terminal letters inside the repair box is overwritten as well. The exterior annulus determines how to restore the grid throughout a box about the component: for each axis, the interval endpoints at a given transverse position continue unchanged through the two transverse directions wherever the grid is filled. For uniqueness, use a cubical shell of thickness $10r_0$ outside an inner cube of radius $2r_0$. In each transverse slice the four outer strips join at their corners, so one reads an unambiguous list of intervals along the axis on any of the strips, and the same list holds on the filled portion of the shell by face matching. Equivalently, at each fixed axial coordinate the transverse shell outside the inner cube is connected and determines the interval containing that coordinate. Copy the \emph{type} with each interval. Two equal lengths alone would not distinguish the phases. The product of these lists restores the grid with the original contacts on each of the six sides. The rounded deletion is a product of index intervals, each of width at most $6r_0+4$. For its letter tests the additional $4R_{\rm ov}+10$ intact cells are available since $Db$ exceeds this entire neighbourhood. Proposition~\ref{prop:tiles} then restores the letters, overwriting the inside including enclosed islands, and the regular positive quantum constraints are restored there. The repair box is canonical: take the lexicographically first occupied elementary corner in a local lift of the component and a fixed radius, say $3r_0$, rounded outward on the exterior grid. This corner is translation covariant for a component in a small box, by unwrapping the unique large gap in each circular projection. Distinct boxes with the required collars do not interfere. The result is the \emph{residual packing} $Y$, with holes $\gE_*$. No further components become eligible: components formerly within $Db$ of another were both retained, and the annulus of an isolated component with terminal exterior is unaffected. The information lost about the possible fillings is summed exactly in Section~\ref{weights}.
+
+\emph{Projection.} Let $\cU_*$ be the union of $\gE_*$ and the boxes of all residual terminal cells. In $Y$ take \emph{all} regular active parent-sized blocks whose centre is farther than $Pb$ from $\cU_*$, with the induced parent letter. Away from $\cU_*$ the local coordinate rule specifies these blocks unambiguously. In parent units the new gap set $\gE'$ contains the $(P-2)$-neighbourhood of $\cU_*/b$ and is contained in its $(P+2)$-neighbourhood. A new decoration retains the residual child data not determined by regular inflation (Section~\ref{sec:kept}). Hole-free active regions reblock exactly, and the result can itself contain terminal letters. Alignment and matching hold in a filled neighbourhood: two regular parent cubes at distance less than $P/2$ that both occur within such a ball are part of the same local grid, since their child coordinates can be compared through a region free of residual holes. The initial unit cells are already aligned.
+
+\subsection{The counting inequality}
+For a component $G$ of $\gE'$ write $F\to G$ for the residual child components mapped into it, $n_{\rm t}(G)$ for the number of residual terminal child cells in the projected gap, and $\Sigma_G=\sum_{F\to G}m(F)$.
+
+\begin{lem}[Gaps contract]\label{lem:count}
+There is a constant $C_{\rm t}$, depending on $M,P,\ell$ but not on $b$, such that for $M,b>100C_{P,\ell}$ (with $C_{P,\ell}$ from the proof)
+\begin{equation}\label{eq:count}
+m(G)\le0.6\,\Sigma_G+C_{\rm t}\,n_{\rm t}(G)/b^3 .
+\end{equation}
+If moreover $b\ge2C_{\rm t}$ and $\alpha=b^{-2}$, then
+\begin{equation}\label{eq:slack}
+m(G)\le0.6\,\Sigma_G+0.5\,\alpha\,n_{\rm t}(G),\qquad \Sigma_G+\alpha\,n_{\rm t}(G)-\gamma\,m(G)\ \ge\ (5/3-\gamma)\,m(G),
+\end{equation}
+and $5/3-\gamma>0$.
+\end{lem}
+
+\begin{proof}
+One child component cannot reach two parent components, and two child components within $Db$ belong to the same parent component, by the choice of $\ell$. A connected chain at resolution $\ell$ of unit volume cost $v$ is covered by $C_\ell(1+v/b)$ balls of radius $b$: take a maximal unit-separated net, of size at most $Cv$ by disjoint half-unit balls, traverse a spanning tree with edge lengths at most $\ell+2$ twice, and sample after each length $b/2$; enlarging the radius by one unit leaves the estimate unchanged. Thickening by the projection collar gives
+\[
+v(G)\le C_{P,\ell}\sum_{F\to G}\big(1+v(F)/b\big)+2\,n_{\rm t}(G)/b^3 .
+\]
+For the last term: outside the $(P+5)b$ collar of the actual child gaps, a point counted because of a nearby terminal cell is itself terminal, since a path to that cell through the filled neighbourhood cannot change mode, and one child cell has volume at most $2/b^3$ in parent volume units. With $M,b>100C_{P,\ell}$ the first sum is at most $0.02\,\Sigma_G$.
+
+It remains to pay the floor $M$ in $m(G)$. Two or more child components already give $0.6\,\Sigma_G\ge1.2M$, and one child with $v>100M$ gives more than $60M$. If there is a single small child component, every other component is farther than $Db$, and its exterior must be terminal, or it would have been filled. A box of side $5b$ can then be placed against its small enclosing box on a coordinate side, inside the clean terminal region, so $n_{\rm t}(G)\ge b^3$. If there is no child gap in the group, a terminal region has no interface at which to end against an active cell and fills the torus; we use tori with side above $100D$ in parent units. These cases give~\eqref{eq:count}, for example with $C_{\rm t}=1000M$. Empty sets contribute nothing.
+
+For~\eqref{eq:slack}, $b\ge2C_{\rm t}$ gives $C_{\rm t}/b^3\le0.5\,\alpha$. Then $\Sigma_G\ge\frac53m(G)-\frac56\alpha n_{\rm t}(G)$, so $\Sigma_G+\alpha n_{\rm t}(G)\ge\frac53m(G)$, and $\gamma=2^{1/4}<1.19<5/3$.
+\end{proof}
+
+The floor $M$ and the larger removal threshold $100M$ are deliberate: a lone small component is either filled or pays through the terminal region that surrounds it.
+
+\subsection{Data kept at a gap}\label{sec:kept}
+The following bookkeeping describes an exact transformation of the partition function. At a given level, keep the regular qubits and all regular positive rows well inside the regular region; in a strip near a gap keep the remaining constraints and qubits explicitly. There may be hidden quantum factors private to a gap component. The data are:
+\begin{enumerate}[label=(\alph*)]
+\item The regular part away from the gap consists only of the CSS positive projectors. Absent slots are suppressed or fixed individually. The seed from the \emph{last} inflation is free. All centre rows within $C_0$ of the gap are set aside as gap data. The marked constraints are a commuting projector supported on private factors and regular qubits within $2C_0$ of the gap; it commutes with the rest and may vanish.
+\item Each component carries hard local consistency tests and a nonnegative scalar weight, depending on its decoration and its exterior within $4D$. The tests include the exact gap-shape rule. A real potential summed over space, possibly with a small long-range tail, is kept separately and may read decorations locally. Private factors are counted with their full dimensions in upper bounds. At the initial level the weight is $e^{-J\,\#\text{defects}}$, including the marker and window terms cut off from the regular sum, with the actual signed projectors and the potential $f_0$. A check merely too close to a gap to count as regular keeps its actual sign.
+\item The description of the packing and its decorations is reversible, \emph{up to the isolated fillings already summed}, with no new multiplicity. To store a residual child configuration over a parent packing, keep the child cubes and letters in the gap and in a strip of width $10$ parent units along it, and all residual child gap data; elsewhere regenerate the child letters by deterministic inflation. Exact agreement on overlaps and the forward tests verify the description. Regular child coordinates are fixed by the parent cube location. The strip can be widened to $C_0/4$ to include all quantum local data; strip data are copied, not new independent choices. Any projected gap test concerns only a bounded parent collar. The question of smallness needs exploration only until volume $100M$ is reached, within $O(r_0)$ child units. Testing absence of isolated components requires looking $Db$ child units away, but all components being tested lie inside the known parent gaps, two of them close enough for this test lie in the \emph{same} parent component, and the regular exterior has none; so one component and its local exterior suffice. In a regular interior a forward test holds automatically by inflation. Thus the admissible decorated packings are specified by local checks off the gaps and tests per component, with no extendibility test on all of space.
+\end{enumerate}
+Decoration fields are stored as spatial registers at the locations of the old cells, each previous layer on its own mesh, so local inspection never follows a reference to the far side of an extended component. This matters for summing the real potential.
+
+\begin{lem}[One isolated insertion]\label{lem:insertion}
+Consider an isolated insertion into a repaired region. Delete from the regular projector all rows that can be affected in its box and a collar, keeping the outside rows, and compare on one Hilbert space by including unused slots fixed to zero on one side and the interior private factors on the changed side. The changed trace equals the clean trace times a nonnegative local scalar, independent of the distant system and bounded by a fixed constant times the private dimension. Disjoint isolated insertions multiply these scalars, and they leave the continuing quantum factor unchanged up to an isometric identification with extra local multiplicity spaces.
+\end{lem}
+
+\begin{proof}
+Impose the retained exterior projectors and apply $V$ from Section~\ref{sec:punctures} with the private registers adjoined. Use the clean identification to write the space as $\cK\otimes\mathcal M$, where $\mathcal M$ contains the omitted syndrome, seed, private and padding factors. The changed rows commute with the retained exterior rows. They need not commute with the omitted ones. By Lemma~\ref{lem:decomp} their joint projection restricts to $I_\cK\otimes D_{\rm loc}$, with $D_{\rm loc}$ a projection on $\mathcal M$ computed from the local Pauli blocks. For $\dim\cK>0$ the two traces are
+\[
+T_{\rm changed}=\dim\cK\,\rank D_{\rm loc},\qquad
+T_{\rm clean}=\dim\cK\,\dim S.
+\]
+Only $S$ is free locally on the clean side. Hence the multiplier is $\rank D_{\rm loc}/\dim S$, bounded by a constant times the private dimension since the ordinary slots and missing rows are bounded in number. If the exterior is inconsistent, simultaneous correction rules out any changed vector. Both traces vanish and the same local multiplier applies without division by a distant trace.
+
+For separated boxes each correction preserves the other boxes' labels and the retained rows. When the clean space is nonzero, applying the corrections to it realizes every tuple of local labels. The local projections then act on separate factors, so the multipliers multiply. Keeping their ranges gives the isometric identification.
+\end{proof}
+
+\paragraph{The cut.} On the residual configuration apply the fixed Clifford stages of Section~\ref{sec:clifford} on complete layers, marking each stage by whether its complete support is available and lies beyond the cut, and omitting the stages within $Pb/2$ of $\cU_*$. Far from the cut, Lemma~\ref{lem:clifford} and the two-way generation of checks turn the old constraints into positive parent rows, individually fixed ancillas and one fresh free seed per child block. Discard the fixed ancillas and trace the free seeds in this interior, counting a factor $2$ for each. Literally: extract all locally generated individual constraints in the interior and all parent rows centred farther than $C_0$ from the new gap, and restrict all remaining projectors to the fixed factors. Every original row farther than the collar is then redundant by the reverse generation. Every traced seed is chosen outside the supports of the remaining constraints, and all other factors, including remaining seeds, are kept at the gap. Retain each surviving register and each restricted constraint individually at its spatial location. Conjugation and restriction preserve commutation and the projector property, and the cut error is confined to the gap and its $2C_0$ strip by the propagation bounds. No partial trace over an entangled boundary is taken. One seed factor $2$ is counted per regular parent cell in the interior, with strip adjustments assigned to the gap; equivalently, $\log2$ is booked in the pure parent log weight and each remaining trace factor is accounted for in the gap data. This works even when the number of parent cells depends on the packing.
+
+\begin{lem}[Counts at a new gap]\label{lem:counts}
+For a new component $G$, the hidden dimension carried forward is at most the product of the old private dimensions times $\exp(C_bm(G))$. The number of possible strip data for $G$, including positions and letters of the regular child cells, is at most $\exp(C_b(j+1)m(G))$.
+\end{lem}
+
+\begin{proof}
+A strip of fixed width around $G$ has volume $O_b(v(G))$ and meets $O_b(m(G))$ regular child cells, by packing. A list of their positions on the physical mesh, grouped by unit boxes in parent units, costs at most $\exp(C_b(j+1)m(G))$ choices, including letters. The complement fixes the residual child shapes, so no volume enclosed by a thin gap is enumerated unless that volume really is missing from the new grid. The count includes offsets in chambers with different grid alignments and uses only positions inside the component and its strip. The old decorations are \emph{summed} with their weights in Section~\ref{weights}, not charged again as a count of microscopic states; this is why chambers keep their own grids.
+\end{proof}
+
+All of these statements have local versions. When two child configurations differ only in a bounded box, the change of variables is repeated only in a bounded enlarged neighbourhood; a large gap is not rewritten because its component name changes. Hard data use individual commuting constraints and spatial registers, grouped into components only for estimates. Whether a portion is filled depends on capped exploration and the isolation test, and whether to apply a Clifford stage, discard a factor or keep a strip value is a local decision, independent of the diameter of the component.
+
+\subsection{Exact inversion of one step}\label{sec:inversion}
+
+\begin{prop}[Exact inversion]\label{prop:inversion}
+Fix a decorated parent packing satisfying the local checks. Then:
+\begin{enumerate}[label=(\alph*)]
+\item there is exactly one residual child configuration mapping to it, reconstructed from the stored boxes, the strip data and interior inflation;
+\item the predecessors of that residual child are exactly the compatible sets (possibly empty) of mutually separated isolated insertions that pass the child hard tests and refill to the prescribed data;
+\item for disjoint isolated insertions the changed constrained space is isometric to $\cK'\otimes\bigotimes_i\mathcal M_i$, where $\cK$ is the joint space of the residual child, $\cK'$ is $\cK$ with the free local seed factors in the insertion boxes removed, and the $\mathcal M_i$ are independent local subspaces; the matrix elements of a changed constraint are local matrices tensored with the identity.
+\end{enumerate}
+\end{prop}
+
+\begin{proof}
+At level zero, eligibility of a deleted cell is checked against the listed microscopic defects, including the constraint that there are no others; a region with no gaps has no unspecified negative rows. Inductively, for a proposed parent with strip data, reconstruct the residual child in three steps.
+
+(1) Use the stored boxes and the interior inflation; the two agree wherever both are required. Inflating a retained parent box starts exactly at its corner, and its interval word covers the box exactly by~\eqref{eq:prefix}, including changes of length and equal lengths with different symbols. In each retained block the copied plane words are the unique circuit evaluation. Thus there is no additional interior multiplicity. Aligned face contacts and the required neighbour tests are local. That a box was retained is checked at its centre, using the reconstructed child region, and a missing block that should have been retained is detected the same way. These tests involve only the current strip and a fixed exterior collar, since in an inflated interior they are identities.
+
+(2) Check the old hard rules, including the old lower-level strip data. In the interior all of them hold by regular inflation, including reconstruction down to unit physical positions by the prefix identity~\eqref{eq:prefix}. For each actual residual component, everything inspected by its old tests lies in the parent gap and its collar. Check that none of them would have been filled; the capped size and annulus tests, and any pair of components within $Db$, have the same locality. Different sides of a gap need not agree on an origin; each connected region carries the positions specified by its own boxes. The only global requirement beyond separate checks is that the placed boxes and gaps partition the torus.
+
+(3) To reconstruct all predecessors of the residual child, reinsert any compatible set of small isolated changes passing the child hard tests and refilling to the prescribed data. A test affected by one insertion is disjoint from the tests affected by any other, and adding an allowed insertion cannot remove the reason why a residual component was retained. Nothing needs to be kept from the regular regions replaced in this operation: by induction they had the deterministic continuation with no lower isolated insertions, and their statistical sum is already represented by the real interactions. Other lower insertions are restored when the earlier transformations are inverted.
+
+This proves (a) and (b) by induction on the level, also when a gap contains a filled region on a different grid. For (c), first omit the rows of \emph{all} boxes. Corrections for one omitted syndrome preserve the imposed rows and the other boxes, so the attainable omitted labels form a product when the clean space is nonzero, and the coherent maps $V$ of Section~\ref{sec:punctures} give the simultaneous repair. In the clean identification the changed projections restrict to $I_{\cK'}\otimes\bigotimes_i D_{{\rm loc},i}$ by Lemma~\ref{lem:insertion}. Restricting to the changed space gives $\mathcal M_i=\ran D_{{\rm loc},i}$ before any local basis is chosen. When the clean space is zero, a nonzero changed space would produce a nonzero clean one by simultaneous correction. Thus long-range dependencies among retained rows do not affect the product of the local multipliers. The subsequent cut stages extract only explicitly generated individual stabilizers: for instance, after a $|0\rangle$ bit is extracted, a commuting remaining Pauli row has only $I$ or $Z$ there and is restricted by setting $Z=+1$. No weight depending on the logical state is introduced.
+\end{proof}
+
+For the quantum part, these equalities are equalities of constrained spaces with multiplicity, not choices of microscopic vectors.

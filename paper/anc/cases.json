@@ -1,0 +1,62 @@
+{
+  "blocks": [
+    701,
+    "43a2b83851bfe62e2c809ea108cb5cf11b9125859efcc05bf3c78c2020d5c3f0"
+  ],
+  "bonds": [
+    39204,
+    "f1fe5ffa713d43d0ffa2eaec82de0c1a74fcb30409b085957dd4201b54413fad"
+  ],
+  "cases": [
+    28,
+    "670271f3d8ebafec15765a0ac37b318822a585eba832f5c99b6e432e94c316c0"
+  ],
+  "conflicts": [
+    16384,
+    "b04a13ae52660350e7ca121908b9d3a4a2f88066266d5253a398cf10f4aac01b"
+  ],
+  "css": [
+    64,
+    "34072c2292a0c982db5f3cfde4e78543462d86d1cdf46a182812b9b388113cc3"
+  ],
+  "energy": [
+    24,
+    "9c7607b825a3174292a19b3e71beb978819c9ee2bcaca412b7e5be1f6c3eaff0"
+  ],
+  "guards": [
+    131424,
+    "8bf0a359b1de8637109629491cdcb80b1c6ddfcfc748bf7e4413cd36f6766e0e"
+  ],
+  "headers": [
+    58,
+    "63358a7428a9bd41886c3e5aacb7390e86d310ea489cb4dad2729fd9364dd3e3"
+  ],
+  "intervals": [
+    19598,
+    "c324655a5bc55328ecb19e96be2647c92c48b8d26b843f69cb63231b00cd5b51"
+  ],
+  "inversion": [
+    512,
+    "ee5a74de946247dc8fe2dd7d0da2f343a0d8c7c4d2414e9cfa7f33b4b5d0612a"
+  ],
+  "net": [
+    3286,
+    "2d2b319bbbc7297ef2c66f93725678764700f2d976440f3f02c9acd64cce2fbd"
+  ],
+  "repair": [
+    5833,
+    "d63fd104ee6f8bfc87df05a028b48df98f748829c83ed107837c31cf89b9397e"
+  ],
+  "resets_and_marks": [
+    21,
+    "e1fda9e2c3392329e31085a8f938afb96898467dd0f0cc640fb724c68dabe880"
+  ],
+  "selection": [
+    1114112,
+    "15b8033fec5ffb24d4e3adc5f3e231cb7c736855bfafc452142923ce78d6df25"
+  ],
+  "shell": [
+    324,
+    "ce6768011a1e9ee71c5c664068e6857d52882e0bce9a18bf00812f98c9b1405d"
+  ]
+}

@@ -1,0 +1,38 @@
+\section{The storage experiment and the bath}\label{setting}
+
+All distances between positions are maximum-norm distances. The physical dimension, the interaction range, the interaction strengths and the inverse temperature are constants; they may be extremely large, but they do not depend on $L$. In Sections~\ref{setting}--\ref{register} we measure energy in units of the tuned temperature, setting $\beta=1$.
+
+\subsection{What is allowed}
+The encoder is an arbitrary channel from a qubit, or a register in Theorem~\ref{thm:A}, to states of the torus. In particular, it may select a location and a phase, and it may prepare a thermal state conditioned on an event. The spectator reference is inaccessible. There is no intervention during storage. The bath stays coupled and the recovery channel is fixed for the whole time interval. The register criterion~\eqref{eq:headline} controls the Bell overlap~\eqref{eq:bell} for one qubit. The tuned Hamiltonian and the contact~\eqref{eq:davies} are translation invariant. The broader class of generators in Theorem~\ref{thm:A} may vary in space, and the encoded state need not be translation invariant. We do not assume a pure ground-state start, an efficient encoder, robustness to perturbations of the Hamiltonian, or a high storage rate.
+
+\subsection{The Davies--Metropolis contact}
+For a Hermitian $H$ with spectral projections $\Pi_E$ and an operator $X$, write
+\[
+X_\omega=\sum_{E'-E=\omega}\Pi_E X\,\Pi_{E'} ,
+\]
+so that a positive frequency $\omega$ releases energy. The generator~\eqref{eq:davies} is the Davies generator \cite{Dav,Tem} with Metropolis rates. It uses all sites of the torus, independent baths at different sites, the rate $\kappa(\omega)=\min(1,e^{\omega})$, and no Lamb-shift term. The normalization of the basis $\{e_\iota\}$ only fixes a constant unit of time.
+
+\begin{lem}[Properties of the contact]\label{lem:davies}
+Let $H_L$ be the Hamiltonian of a commuting material. Then:
+\begin{enumerate}[label=(\alph*)]
+\item There is a finite set of frequencies, independent of $L$ and of the site, outside which every $(e_{\iota,y})_\omega$ vanishes; all these frequencies satisfy $|\omega|\le\omega_{\max}$ for a constant $\omega_{\max}$, and each $(e_{\iota,y})_\omega$ is supported in a fixed neighbourhood of $y$ with operator norm bounded independently of $L$.
+\item The rates satisfy $\kappa(\omega)\ge e^{-\omega_{\max}}$ for every jump in the list, including $\omega=0$.
+\item $\kappa(-\omega)=e^{-\omega}\kappa(\omega)$ and $(e_{\iota,y})_\omega^\dagger=(e_{\iota,y})_{-\omega}$. The Gibbs state $\sigma_L=e^{-H_L}/\Tr e^{-H_L}$ is faithful and stationary.
+\item Every operator commuting with all jumps is a multiple of the identity, and $\sigma_L$ is the unique stationary state.
+\end{enumerate}
+\end{lem}
+
+\begin{proof}
+(a) Let $H_y$ be the sum of the terms whose support meets $y$. All terms commute, and the terms not meeting $y$ commute with $e_{\iota,y}$, so $e^{i\theta H_L}e_{\iota,y}e^{-i\theta H_L}=e^{i\theta H_y}e_{\iota,y}e^{-i\theta H_y}$. Let $N_y$ be the union of $\{y\}$ and the supports of the terms meeting $y$. Work at lengths for which this whole neighbourhood embeds in the torus. Up to translation $H_y$ on $N_y$ is then a fixed finite matrix. Its eigenvalue differences give a finite frequency list with $|\omega|\le\omega_{\max}=2\norm{H_y}$. The Fourier components $(e_{\iota,y})_\omega$ are supported on $N_y$, even if $H_y=0$, and time averaging bounds their norms by $\norm{e_\iota}$. If smaller tori are included, take the union with the finitely many exceptional lists and the maximum of the norm bounds. (b) is immediate from (a). (c) The pairing of rates is the definition of $\kappa$, and the adjoint relation holds because $e_{\iota,y}$ is Hermitian. Detailed balance in this paired form makes $\sigma_L$ stationary; it is faithful because $H_L$ is a finite matrix.
+
+(d) The frequency components of each $e_{\iota,y}$ sum to $e_{\iota,y}$, and the $e_{\iota,y}$ span every onsite algebra; an operator commuting with all jumps therefore commutes with every onsite operator at every site and is scalar. For the second claim use the inner product $\ip XY_\sigma=\Tr\sigma_L X^\dagger Y$. The Hamiltonian part of the Heisenberg generator is antisymmetric for it, and the dissipative part has real part $-\frac12\sum\kappa(\omega)\norm{[(e_{\iota,y})_\omega,X]}_\sigma^2$ (Lemma~\ref{lem:dirichlet}). A fixed point $X$ of the Heisenberg semigroup thus commutes with every jump and is scalar, so the stationary state is unique.
+\end{proof}
+
+Thus no nonscalar classical control is fixed by the contact. The rate floor bounds the coefficients in~\eqref{eq:davies}. A frequency component can vanish, and transition probabilities also depend on matrix elements.
+
+\subsection{The storage criterion}
+For channels $\cE_L,\cR_L$ the Bell overlap $F_L(t)$ of~\eqref{eq:bell} tests the whole qubit: by the Pauli expansion
+\[
+|\Phi^+\rangle\langle\Phi^+|=\tfrac14\sum_{i=0}^{3}\sigma_i\otimes\overline{\sigma_i},\qquad \sigma_0=I,
+\]
+it is the average of four correlations, one for each Pauli matrix including the identity, so it detects loss of the $X$, $Y$ and $Z$ components and leakage out of the code. Write $\cR_L^0$ for the trace-nonincreasing success branch of the recovery. Its contribution to the Bell overlap is a lower bound for $F_L(t)$, since the fixed output on failure contributes a nonnegative term (Section~\ref{dynamics}).

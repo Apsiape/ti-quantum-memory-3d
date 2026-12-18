@@ -1,0 +1,165 @@
+\section{The perturbed Gibbs law on arbitrary tori}\label{marked}
+
+Let $1\le\beta\le2$. The ideal Hamiltonian $H_0$ is $J$ times the sum of mismatch indicators and negative-row projectors for the printed CSS, including unused-slot $Z$ pins. Enable a row only with a matching neighbourhood of radius 10 as in Section~\ref{hamiltonian}. Take a larger constant if required for the incidence tests. Neighbouring enabled rows commute on every classical string and positive signs are consistent (separate the $X$ and $Z$ products). The interaction is translation invariant and finite range. There is no terminal mode, marker, or local energy table. A bare configuration $a$ resolves all letters and the signs of all enabled rows. The projectors $\Pi_a$ resolve identity and $H_0\Pi_a=E_a\Pi_a$, $E_a=J\#\mathrm{defects}(a)$. Zero configuration spaces cause no problem.
+
+We need the probabilities $\Tr (\sigma\Pi_a)$ even when $V$ mixes configurations. Keeping absolute values throughout an imaginary-time expansion could cost an exponential in the \emph{whole} volume. We instead make the following positive expansion before any coarse graining.
+
+For comparison with positive decompositions of high-temperature Gibbs states see \cite{BLMT}. Here the small parameter is the perturbation of the commuting material. We require no separability.
+
+\subsection{A positive expansion of the relative Gibbs operator}\label{relative}
+Collect the perturbation as $V=\sum_x V_x$ by a translation-covariant anchor in a ball of fixed range. Use representatives before periodization, and allow the prescribed range enlarged to the range of $H_0$. The local norms are bounded by $C\epsilon$. Put
+\[
+ K=e^{\beta H_0/2}e^{-\beta(H_0+V)}e^{\beta H_0/2}.
+\]
+In its ordered expansion the factors, apart from sign, are
+$e^{sH_0}V_x e^{-sH_0}$, $-\beta/2\le s\le\beta/2$.
+This follows by differentiating the interaction-picture exponential, with larger times on the left. By commutativity of $H_0$, only terms meeting the initial support are needed. Each factor is supported on a fixed ball $B_x$ and bounded by $C_J\epsilon$, uniformly in the temperature interval.
+
+Join anchors when these fixed balls touch or are nearest neighbours. For each connected nonempty anchor set $A$ collect all words using exactly those distinct anchors into $P_A$. It is Hermitian by reversing the word and negating all ordered times. With $p=e^{2C_J\epsilon}-1$,
+\[
+                       \|P_A\|\le p^{|A|}.
+\]
+Indeed, for multiplicities $m_x\ge1$ the factorial simplex volume cancels the multinomial count except for the individual factorials. This bounds the sum at these multiplicities by $\prod_{x\in A}[(\beta C_J\epsilon)^{m_x}/m_x!]$. Different connected components have disjoint supports and commuting factors. Summing interleavings restores the independent integration domains. Thus, summing over families of pairwise noncontacting connected sets, we have
+\[
+ K=\sum_{\mathcal A}\prod_{A\in\mathcal A}P_A
+\]
+including the empty product.
+
+Choose a fixed $\lambda>p$, as small as needed, and write
+\[
+              P_A=Q_A-\lambda^{|A|}I,\qquad 0\le Q_A\le2\lambda^{|A|}I .
+\]
+For any compatible family $S$ of selected $Q$'s, the remaining scalar is the independent-set partition function with activities $-\lambda^{|A|}$ on all polymers avoiding contact with $S$. It is \emph{strictly positive} and has a real local logarithm. Here and below the tree bound used is the hard-core connected-graph bound of Fern\'andez and Procacci \cite{FP}. For clarity, the number of size-$l$ connected sets through a site is at most $C^l$ by tree traversal in the bounded-degree graph. A size-$m$ set meets at most $C m$ possible root neighbourhoods. For any desired fixed exponent $a$, take $\lambda$ so small that
+\[
+ \sum_{A'\text{ touching }A}\lambda^{|A'|}e^{(a+2)|A'|}\le |A|/4 .
+\]
+The absolute connected log coefficients are bounded by the tree sum. Rooted descendants exponentiate the sum of child bounds, costing at most $e^{|A|}$ by induction from finite depth. This proves convergence even with $e^{a\sum|A|}$ reserved. Exponentiation agrees with the finite gas first near zero and then through the chosen activities. Reality gives positivity. The same coefficients apply with a local indicator that none of the cluster's sets touches $S$. Write the indicators in terms of occupied \emph{anchor sites}, without following a selected set to its far end. The union of enlarged balls is connected and has covering size at most $C\sum|A|$. Thus the scalar log $\Psi_0(S)$ has arbitrarily small exponentially weighted local norm at any prescribed fixed exponent. There is no ratio of global partition functions in this estimate.
+
+Consequently the joint, unnormalized \emph{positive} weights
+\begin{equation}\label{eq:selection}
+ w(a,S)= e^{-\beta E_a+\Psi_0(S)}
+              \Tr \!\left(\Pi_a\prod_{A\in S}Q_A\right)
+\end{equation}
+have exactly the required bare marginal. Positivity uses the product on disjoint supports. This auxiliary family is for the proof alone.
+
+Indeed, writing $\mathcal Z=\Tr e^{-\beta H}$ and summing over compatible $S$ gives
+\[
+ \sum_S w(a,S)=e^{-\beta E_a}\Tr(\Pi_a K)
+ =\Tr(\Pi_a e^{-\beta H})=\mathcal Z\Tr(\sigma\Pi_a).
+\]
+For a positive product $D$ on disjoint supports the trace is $\Tr(\Pi_a D\Pi_a)\ge0$ even if $D$ does not commute with $\Pi_a$. Only the probabilities of the bare configurations have been expanded. The state used in the dynamics retains all its coherences.
+
+\subsection{Positive effects at gaps}\label{effects}
+Delete a fixed neighbourhood of each defect anchor and of every selected $B_x$, $x\in\bigcup S$. Include all places where $Q_A$ can meet a row, with slack. In the complement the letters match and the quantum rows are positive. Keep the removed letters, actual signed constraints and selection data spatially in the gaps. After fixing the letters one uses the corresponding diagonal block of each $Q_A$ on the data. Distinct supports remain disjoint. Write the trace as one over clean exterior projectors and a positive effect per component. Explicitly, sandwich the product of the $Q$'s by the product of all the set-aside signed projectors there. These effects commute with the retained projectors, since every row meeting a $Q$ was set aside. Take $2\lambda^{|A|}$ out as a scalar so the effects are contractions.
+
+The gap calculus of Section~\ref{hamiltonian} also works with these effects. To see this, at a puncture omit all affected clean constraints and include the private space. By the common-frame matrix-block identity, a positive contraction in the local algebra commuting with the retained rows restricts to $I_{\rm continuing}\otimes D$, $0\le D\le I$, on the retained space. The trace ratio for inserting it is $\Tr D$ divided by the clean local free dimension, with fixed padding included once. This is computable on the local factors. In an inconsistent exterior the clean and changed traces both vanish by the same syndrome identification. Disjoint isolated boxes use disjoint factors, so the multipliers multiply even with remote effects present. Remote here means outside the bounded propagation collar of the identification, and is ensured by isolation. During the regular change of variables conjugate the product and compress fixed bits. Sandwich any remaining strip projectors into the corresponding effect. This preserves positivity and the contraction bound. Discard a free register only where its whole factor is disjoint from the effects and surviving constraints. In a component retain the elementary spatial registers and the local construction of the effect, without a global diagonalization. Reading a label of $\Psi_0$ or of a later scalar potential never requires reading a matrix of a component. Operator norms are used only for upper bounds. Lower bounds below use the branch without any $Q$'s.
+
+In detail, if $P$ is the product of the set-aside signed projections and $D$ the normalized insertion product in a component, the effect is $PDP$. Cyclicity, commutation with retained rows and $P^2=P$ preserve the trace. In the notation of Lemma~\ref{lem:insertion}, with $\mathcal S$ the \emph{clean local free} space, the multiplier is
+\[
+                     \frac{\Tr D_{\rm loc}}{\dim\mathcal S}.
+\]
+The common-frame argument is a matrix-element identity before taking traces. Remote effects outside its collar pass through the local identification, so their trace factor is identical on both sides. If this trace vanishes use the same local formula without dividing by an exterior trace. At the cut impose only the individually generated fixed bits. Reverse row generation makes far old rows redundant. Eliminate whole chambers beyond all surviving supports and leave every other register in the strip. This costs no dimension proportional to the volume of a regular region enclosed by a thin gap.
+
+\subsection{Auxiliary repair and contraction}
+Distances at level $j$ are divided by $b^j$. Ordinary cells have side one and corners on the physical mesh. They carry matching letters and their positive quantum constraints in the regular interior. There may be different grid origins across gaps. Use the packing, cut, and spatial strip conventions of Section~\ref{hamiltonian} with fixed side lengths and no terminals. Call this the auxiliary rule.
+
+Take $P\gg C_0,\ D\gg P,\ \ell=100D$. We will use $W=D$. Group gaps at distance at most $\ell$ transitively. Put
+\[
+       v(F)=\operatorname{vol}(F^{+1}),\qquad m(F)=\max(M,v(F)).
+\]
+Here $F^{+s}$ is the closed $s$-neighbourhood. Choose $M\gg (1+\ell)^3$ large for the covering estimate below. Small means $v(F)\le100M$. Such a component fits a ball of fixed radius $r_0$ by taking a separated unit net and connecting it at range $\ell+2$. Fill all small components farther than $Db$ from any other component. Use a canonical box of radius $3r_0$ about an extreme anchor in a local lift, rounded outward on the intact shell. The shell fixes the grid, then the overlap letters and clean rows. The filling extends through any enclosed islands. With $b\gg r_0$ the boxes and their needed collars are disjoint. Removing them creates no newly eligible component, since a close pair was retained together.
+
+Call the input $X_j$ and the repaired array $Y_j$. From $Y_j$ retain complete recognized blocks with centres farther than $Pb$ from residual gaps. In the new units the resulting gap contains the $(P-2)$-thickening of the rescaled residual gaps and lies in their $(P+2)$-thickening. Store residual child data in the gap and a fixed strip, as in Section~\ref{hamiltonian}. This makes $X_{j+1}$ determine $Y_j$ exactly. Away from the strip use deterministic inflation. Tests include equality on the overlapping reconstruction, projection, the truncated component-size search, and nonremovability of the residual gaps. All child components within $Db$ belong to the same parent component. The tests read only that component and a bounded exterior collar. They require no global tiling-extension test.
+
+For a parent component $G$, writing $F\to G$ for residual children,
+\begin{equation}\label{eq:contract}
+                            m(G)\le0.6\sum_{F\to G}m(F).
+\end{equation}
+Indeed a maximal unit-separated net in $F$ has $O(v(F))$ points. Traverse its connecting tree twice and sample every $b/2$. The volume contribution at the next scale is at most $C_{P,\ell}(1+v(F)/b)$ including thickening. Choose $M,b>100C_{P,\ell}$. The floor $M$ is paid by two children or one with volume above $100M$, since a single small child would have been removed. The same proof uses the torus metric. Stop while the periods are large compared with all fixed collars.
+
+For the inverse, store the child cells meeting the gap and a strip of width ten in parent units, widened by the fixed lookup collar if necessary. Reconstruct the rest by inflation, requiring equality on their common part. Projection, the capped search for small components and the isolation test are checked on this reconstruction as in Proposition~\ref{prop:inversion} and \cite[Lemmas~5.1--5.2]{Aper}. A close pair preventing removal survives together, so the repaired array itself is admissible with no insertions. Each residual child goes to just one parent component, since the thickening joins every link of length $\ell/b$. In particular the remaining constraints and tests factor by component with a $4D$ exterior collar.
+
+\subsection{Uniform estimates under elimination}\label{iterated}
+\begin{prop}[Summed weights]\label{prop:marked}
+Remove common volume scalars at each step. Use fixed $\gamma=2^{1/4}$, $a_j=A_0\gamma^j$, $\lambda_j=\delta a_j$ with $\delta$ small depending on $b$. Besides the quantum trace with gap effects, keep a deep log function $f_j$ per ordinary centre farther than $D+5$ from gaps, a real scalar log tail $\Psi_j$, and hard nonnegative component weights $w_j(F)$. With $\nu_j(F)$ the full dimension of its private space the estimates are
+\begin{equation}\label{eq:maintain}
+ \|f_j\|_\infty\le1,\quad
+ \sup_y\sum_{U:\,U\cap B_1(y)\ne\varnothing}
+     e^{\lambda_j n(U)}\|\psi_U\|_\infty\le e^{-\lambda_j},\quad
+ \sum_{\rm decorations} w_j(F)\nu_j(F)\le e^{-a_j m(F)}.
+\end{equation}
+
+Here $U$ runs through connected spatial templates with paths included, $n(U)$ is the unit-ball covering number and $\Psi_j=\sum_U\psi_U$. The last sum fixes the shape and the ordinary exterior. The weight, up to the common scalar, is
+\[
+  \exp\Big(\sum_{\rm deep} f_j+\Psi_j\Big)
+       \prod_F w_j(F)\ \Tr\Big(\Pi_{\rm reg}\prod_F D_F\Big),
+ \qquad 0\le D_F\le I ,
+\]
+where $\Pi_{\rm reg}$ imposes the regular constraints and $D_F$ acts on the registers kept at the gap. These assertions hold through $H_*=\lfloor(\log_b L)/4\rfloor$.
+\end{prop}
+
+\begin{proof}
+Component names, weights and masses are mathematical groupings. Scalar tests use fixed spatial supports and the entries stored there. A template has a distinguished anchor inherited from its construction. For an unordered connected sum one may average over the possible choices of a root with weights summing to one. Use translated choices of paths and lift small supports locally. No test reads a component aggregate from a single register. Each slot adjoining a cut is kept or counted once.
+
+\emph{Initial bound.} At level zero $f_0=0$. Each initial component has at least $c_b m(F)$ defects plus occupied anchors in total, because each covers bounded volume. Label choices, occupancy choices and private dimensions cost at most $\exp(C_b m(F))$. The occupied sites determine the connected sets. This gives the initial bound in~\eqref{eq:maintain} by choosing $A_0$ large, then $J$ large, then $\lambda$ small for both \eqref{eq:maintain} and Section~\ref{relative}, finally $\epsilon$ sufficiently small. The letter and Hilbert-space dimensions have already been fixed. All bounds hold on the stated temperature interval.
+
+\emph{Insertions.} At fixed $Y_j$ the inverse changes are exactly compatible isolated insertions. A label specifies its previous box data, including the overwritten ordinary cells and required ordinary exterior. Its activity is the hard component weight times the change of deep weights and the trace multiplier of Section~\ref{effects}. The tail is handled separately. Inadmissible labels give zero. Writing $z_i$ for the activity, in any unit bin $Q$ we have
+\begin{equation}\label{eq:single}
+                      \sum_{i:\,\mathrm{anchor}(i)\in Q}\sup_{Y_j}|z_i(Y_j)|\le e^{-a_j+C_b(1+j)}\le e^{-a_j/2}.
+\end{equation}
+Indeed placements and ordinary data in the fixed box and collar cost at most $\exp(C_b(1+j))$ from the $b^{-j}$ mesh, and the change of deep weights is bounded by a fixed constant. The local multiplier costs at most a fixed constant times the private dimension. Enumerate ordinary exteriors before applying the last inequality in \eqref{eq:maintain}. The large exclusion test checks absence of gaps. Removing one specified insertion at fixed others is injective, and the log tail changes by at most $C_b e^{-\lambda_j}$. Thus in the actual law, also with any further conditioning on $X_{j+1}$ or higher output of positive probability, the probability of an insertion in a specified unit bin is at most $2e^{-a_j/2}$. No independence of levels is used.
+
+For clarity, factor the old tail on $Y_j$ out of the insertion sum. With $Y_S$ the changed array, expand the product over templates of
+\[
+                1+\big(e^{\psi_U(Y_S)-\psi_U(Y_j)}-1\big).
+\]
+
+Group chosen templates and insertions by contact of their unit-buffered supports, using radius $3Db$ test balls for insertions. This includes incompatibilities. A selected template touching no change gives zero. Within each component retain the internal compatibility conditions. Between components the weight factors, so this is a hard-core gas as in Lemma~\ref{lem:logexp} and \cite[Prop.~6.1]{Aper}. In particular a template seeing several changes occurs \emph{once}.
+
+Use primitive majorants $u_i=\sup_{Y_j}|z_i(Y_j)|$ for the insertion activities and $u_U=4\|\psi_U\|_\infty$ for the template differences, by the mean value bound. Choose $\delta$ with $\delta n_i<1/20$ for every test ball and $\delta<1/20$. By~\eqref{eq:single} and~\eqref{eq:maintain} the sum of $u_\alpha e^{\lambda_j n_\alpha/2}$ over primitives meeting a given unit ball, allowing a fixed buffer, is at most $C_b e^{-\lambda_j}$. This is a preliminary bound. A support of size $n$ sees at most $Cn$ such root neighbourhoods. For connected selections retain the exponent $\lambda_j/3$. In the recursion over rooted trees, summing unordered children exponentiates their sum. Inductively the cost is at most $e^n$, since $Cn C_b e^{-\lambda_j}\le n$ and the difference $\lambda_j/6$ pays the factor for every child. This bounds the local sum of connected selections with the retained exponent by $C_b e^{-\lambda_j}$, rooting at a primitive meeting the test ball. For the hard-core logarithm apply the tree bound a second time to these selections with size the sum of their primitive sizes, retaining $\lambda_j/4$. The difference $\lambda_j/12$ pays the second factor $e^{\sum n_\alpha}$ once $\lambda_0$ is large. Rooting at a constituent covers the logarithm's factorial with the usual rooted-tree factorial. Buffering and connecting touching supports costs only a universal covering factor. Thus the old tail plus the local logarithm have norm at exponent $\lambda_j/C_2$ at most $C_b e^{-\lambda_j/2}$ for a fixed $C_2$. The argument includes winding clusters.
+
+\emph{Rescaling.} Read the residual child from stored entries or deterministic inflation, without a new isolation search. Then supports enlarge after rescaling by only $C_0$ parent spacings. As in \eqref{eq:contract} their new covering size satisfies $n'\le C_3(1+n/b)$. For diameter above $D/4$ in parent units one has $n\ge bD/20$ and $n'\le C_4 n/b$, with constants independent of $b$. Take $b$ so large that $\lambda_{j+1}(n'+2)\le\lambda_j n/(2C_2)$ there. Any support winding around the torus remains long for $j\le H_*$. These terms satisfy the tail bound of \eqref{eq:maintain}, since a parent unit neighbourhood costs $O_b(1)$ child ones. Short terms are assigned by a distinguished root to a containing cell or gap. At deep centres they give one common window function of norm at most $C_b e^{-\lambda_j/2}$. Relative fine-mesh offsets are identical there and the rule is translation invariant. Elsewhere charge them to the adjacent gap. This is where spatially varying perturbations would be a problem.
+
+For old pure terms use \eqref{eq:transfer} on complete deep parent cubes. Transfers between such cubes cancel exactly. Any transfer left at the edge is computed within a fixed collar and assigned there. Together with \eqref{eq:multiplicity}, subtract the two constant contributions per unit of \emph{total} parent volume, even for nonintegral rescaled periods. The cost of missing volume, transfer boundary, old unassigned ordinary terms and untraced strip registers is at most $C_b m(G)$ per component. The bulk outgoing $f_{j+1}$ is just the new short function. All these operations fit in the $4D$ exterior convention by taking $P,D$ large compared with the fixed lookup margins. To see the boundary allocation even on patches, first group all pointwise differences whose owners and observers are deep. Use the full identity at an owner with intact collar and leave the unmatched incoming or outgoing terms on the strip. Owners without that collar involve only strip terms. This costs a bounded number of factors per strip cell and never evaluates undefined data in a gap.
+
+At $G$ enumerate the child strip and uncovered ordinary entries first, including their mesh positions, at most $e^{C_b(1+j)m(G)}$ choices by disjoint unit interiors. This fixes child gap shapes and ordinary exteriors. The full private dimension carried on is at most the product of old ones times $e^{C_b m(G)}$, by the cut using complete stages in Section~\ref{fixedprint}. The component sum is thus at most
+\[
+        e^{C_b(1+j)m(G)}\sup_{\rm strips}
+                         \exp\!\left(-a_j\sum_{F\to G}m(F)\right).
+\]
+Equation \eqref{eq:contract} leaves $(5/3-\gamma)a_j m(G)$ slack for the prefactor. This proves \eqref{eq:maintain} with one choice of $A_0$ for every step. The change of variables is exact including the insertion sum. Nonzero regular constraints can remain globally dependent. The estimate includes the quantum trace.
+\end{proof}
+
+All parameter choices are uniform. After fixing the geometry and alphabet, choose $\delta$ for the test balls, then $A_0$ for the tree estimates and the hard-weight slack, then $J$ for the microscopic defects. Take $\lambda$ sufficiently small both for the initial hard bound and for the weighted negative-activity logarithm at the now fixed $\lambda_0$. Finally choose $\epsilon>0$ with $e^{2C_J\epsilon}-1<\lambda$ using the worst bound for $1\le\beta\le2$. No spectral gap for $H$ enters.
+
+\subsection{A polynomially small local failure probability on arbitrary tori}
+
+Let $H_*=\lfloor\frac14\log_b L\rfloor$, $V_j=(L/b^j)^3$, $M_j=\sum_F m(F)$ and let $Z_j$ be the transformed sum after the common scalars have been removed. For $j\le H_*$, as in \cite[Lemma~7.1]{Aper}, counting ordinary corners, bounding the regular trace by its full dimension and using \eqref{eq:maintain} gives
+\begin{equation}\label{eq:tilt}
+              \log\sum_{X_j}{\rm wt}_j(X_j)e^{a_j M_j}
+                             \le C_b(1+j)V_j.
+\end{equation}
+There are $O(V_j)$ unit boxes, each with boundedly many ordinary corners and at most $e^{C_b(1+j)}$ choices of their mesh positions and letters. The complement of the ordinary packing fixes the gap shapes. Bound the deep and tail terms before summing the decorations, and use the private dimensions only once. To lower-bound $Z_j$, cut a cube from a perfect array and periodize it. Take the bare configuration with every enabled sign positive and no selected polymers. The joint constraint space is nonzero by CSS positivity. Follow this history to $j$.
+
+All residual gaps lie in a fixed-width seam strip \emph{in current units} by the projection bound, starting from a microscopic strip. At step $i\le H_*$ its enlarged volume is $O_b((L/b^i)^2)$. The initial scalar penalty is $O_J(L^2)$. Each subsequent step costs at most $C_b(L/b^i)^2$ in exceptional log terms at that step, adjusting the indexing by one at fixed $b$. This follows from the strip estimates just proved \emph{before} counting possible strips. No entropy charge for other histories is needed. There are no normalized $Q$ factors on this branch. At each isolated removal the repaired space is nonzero by the local identification. Residual signed projectors after exact Clifford reductions and extraction of fixed bits are still projections on the remaining space, with nonzero integer trace, because the extracted constraints are locally generated and commute with all retained constraints. Free factors already traced contribute \eqref{eq:multiplicity} with the strip correction. Crucially, at the chosen output the lower insertions have \emph{already been summed} in the logarithm. Taking the probability of the unmodified microscopic patch would give a volume loss. The deep and tail sums are bounded below by $-C_b V_j$.
+
+Specifically, if the initial seams are the three coordinate cuts and the support of residual defects at step $i$ lies within width $w_i$ of them in current units, then $w_{i+1}\le w_i/b+P+2$. The fixed strip for bookkeeping enlarges this width by a constant, without entering the next residual width. For $i\le H_*$ the side in current units is at least $L^{3/4}$, so a strip of that enlarged width has volume at most $C_b(L/b^i)^2$, including edges and corners. The old hard log cost of a surviving decoration is carried forward once. Only the new exceptions enter the next loss. Thus the total loss is bounded by the original seam cost plus $C_b L^2\sum_{i\ge0}b^{-2i}$, uniformly in the depth under consideration. Summing these costs gives
+\begin{equation}\label{eq:seam}
+                        \log Z_j\ge -C_b V_j-C_{b,J} L^2.
+\end{equation}
+Uniform constants here and below may depend on the original geometry and temperature interval. The negative scalar gas from Section~\ref{relative} is included in the initial tail and follows the very same transformation.
+
+The tilt cancels the hard bound at fixed packing. Put $\theta=\tfrac18\log_b\gamma$. By Jensen in~\eqref{eq:tilt}--\eqref{eq:seam} and translation covariance, for any fixed $R_0$,
+\begin{equation}\label{eq:pressure}
+ \Pr\big(\operatorname{dist}(0,\mathrm{gap}(X_{H_*}))\le R_0\big)
+ \le C_{R_0}\frac{\mathbb E M_{H_*}}{V_{H_*}}
+ \le C\frac{1+H_*+b^{3H_*}/L}{a_{H_*}}=O(L^{-\theta}).
+\end{equation}
+Indeed $b^{3H_*}/L\le L^{-1/4}$ and $\gamma^{H_*}\asymp L^{2\theta}$. Use a unit net to thicken the volume, counting the physical lattice centres in the enlargement. The fixed point here and later is a designated physical cell centre. No commensurability is required.
+
+For $l<H_*$, a gap within a fixed margin $R_0$ at level $l$ either belongs to an isolated component, whose anchor is within $R_0+O(r_0)$, or has a residual descendant at the next level within the same margin, by containment. Apply~\eqref{eq:single} in boundedly many fixed bins at each level and sum the probabilities. Since $a_{l+i}=\gamma^i a_l$, the sum over removals is at most $C e^{-c a_l}$. Consequently
+\begin{equation}\label{eq:localgap}
+       \Pr\{\mathrm{gap}(X_l)\text{ within }R_0\}
+                \le C_{R_0}\left(L^{-\theta}+e^{-c a_l}\right).
+\end{equation}
+The constants may be very large when $R_0$ includes a full isolation collar. The deeper comparison scale allows us to sum the errors over the support of a shallower readout.

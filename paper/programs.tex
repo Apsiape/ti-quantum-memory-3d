@@ -1,0 +1,49 @@
+\section{Programs}\label{programs}
+
+Use Python 3.10 or later with the standard library. Run the programs in their common directory with \mbox{\texttt{python -I -B <program>.py}}.
+\input{finite}
+\subsection{Examples for the quantum and scalar calculations}
+The following eight examples each write JSON in the program directory. Each pair produces matching files. The first two pairs use exact arithmetic. The two further pairs are described below. The SHA-256 digests use CRLF line endings, including the final newline. Convert to CRLF before hashing.
+
+\paragraph{First pair, \texttt{check\_rows.py} and \texttt{check\_layers.py}.}
+The files \texttt{check\_rows.run.json} and \texttt{check\_layers.run.json} have SHA-256
+\[
+\texttt{13d0a9c2434d0f529bc09b882a30372bc4473fc5f1f060a81fc93e7ab7c97b7a}.
+\]
+The input to one half-step (Section~\ref{sec:half}) has checks $X_1X_2$ and $Z_1Z_2Z_3$ on three qubits. Terminal cubes of side two use compact nonuniform spacing. The first program builds the carriers by coordinate-membership tests and uses binary elimination; the second builds sheets as collections of squares and rods as line segments and counts fixed and free variables by the tree description of Lemma~\ref{lem:clifford}. The output has $4{,}848$ qubits, $X$ rank $1{,}640$, $Z$ rank $3{,}207$, hence exactly one encoded qubit, as Lemma~\ref{lem:clifford}(c) predicts for an input code with one logical qubit; equal histograms of check weights and degrees; and $48$ tests for the parent observable $Z_1Z_2$. The first program tests the $48$ path representatives by membership of their differences in a restricted row span, with no constraints away from the selected planes and terminal edges; the second attaches short endpoint paths and sweeps the resulting cycles explicitly into square boundaries, in the spirit of Lemmas~\ref{lem:cleantree} and~\ref{lem:sametree}.
+
+Both also test a ten-position exclusion gas with three additional interaction supports (exact summation versus transfer along a line), a toy two-dimensional grouping of gaps (point sets versus bitmaps, testing grouping only, not the constants of~\eqref{eq:count}), the congruence of Lemma~\ref{lem:periodic} for bases $2,4,8$ through three levels over a full residue period (explicit word inflation versus modular inversion), the marker substitution of Lemma~\ref{lem:marker} through $24$ generations, and a two-dimensional forced orbit with eigenvalues $1$ and $3$ and a terminal condition (the formula~\eqref{eq:green} versus rational elimination of the whole system). For one-check $Z$ syndromes, \texttt{check\_layers.py} assigns \texttt{unit=0}. Only \texttt{check\_rows.py} computes this entry in this pair. The second pair tests it independently.
+
+\paragraph{Second pair, \texttt{syndrome\_elim.py} and \texttt{syndrome\_shells.py}.}
+The two programs write \texttt{syndrome\_elim.json} and \texttt{syndrome\_shells.json} with SHA-256
+\[
+\texttt{468a9c9009b0f99f9305dc912c24f2e2de02cd7d1e5f20012cf72d61d9d18f2b}.
+\]
+They test the omitted-check sectors of Lemma~\ref{lem:decomp} on the same half-step. The first program reduces the physical $Z$ check matrix in binary while carrying row labels, which yields the space of dependencies among checks. The second constructs dependencies geometrically (boundaries of cuboids in the face sheets, rod rectangles with face fillings, and relations between terminal pairs) and checks the physical cancellation of each. The output has $3{,}800$ $Z$ checks on $4{,}848$ qubits, rank $3{,}207$, $593$ independent relations, and no check outside all relations, so no single check can be violated alone. Agreement certifies that the geometric relations span the dependency space.
+
+For a set $O$ of omitted rows, the dimension of the attainable syndromes that vanish outside $O$ is $|O|$ minus the rank of the dependencies restricted to $O$. Both programs compute it for all $1{,}760$ nonempty groups of checks with a common lower corner, with dimensions $0$, $1$ and $2$ occurring $1{,}727$, $31$ and $2$ times, and for the $90$ nonempty boxes with anchor coordinates in $\prod_i\{3p_i-1,3p_i\}$, $p_i=0,\dots,4$, with dimensions from $1$ to $8$. This checks actual nonzero sectors as well as exclusions.
+
+\subsection{Finite examples for the thermal phase}
+
+\paragraph{Counts and operators.}
+Run \texttt{direct.py} and \texttt{independent.py} as separate commands. Their output files \texttt{direct.run.json} and \texttt{independent.run.json} have SHA-256
+\[
+\texttt{fd291bb4f9eb7864418d041414bcaa3b984d5dcf8c11635eefa41abb77c58927}.
+\]
+Counts are integers. For matrix comparisons the files encode or hash real and imaginary parts rounded after multiplication by $10^{10}$.
+
+On a periodic line with eight optional $ZZ$ edges and two extra qubit declarations, the first calculation takes Boolean differences. The second uses inclusion--exclusion on intersections of observation arcs. For each of the $1{,}024$ inputs, $160$ local subsets give the same compensated counts of $54$ nonblank oriented words including the parity of position. At the cut into equal halves the two signed transfers cancel. They are nonzero in $992$ cases. One calculation assigns differences to the first anchor, the other subtracts the actual right-centre counts from the isolated right fragment. Binary elimination and spin enumeration give $67{,}579$ to $67{,}584$ free bits in the copies before the pin switch. The two choices of pins differ by one bit and have the same local counts.
+
+For two transverse fields and a noncommuting bridge, one calculation expands restricted matrix exponentials and enumerates negative families. The other groups basis-vector walks by the fields used and evaluates the scalar polynomial separately. The chosen contact graph has three vertices with just the two fields mutually compatible. The eight support coefficients agree after rounding, the least scalar is $0.524125$, and the reconstruction errors in the tested norms are below $10^{-12}$. For three energy levels and five shifts, direct dissipator evaluation and frequency-pair summation give nonzero changes cancelled by the Hamiltonian correction to within $10^{-13}$.
+
+\paragraph{Mixed checks, flags and removal.}
+The programs \texttt{stress\_a.py} and \texttt{stress\_b.py} write \texttt{stress\_a.json} and \texttt{stress\_b.json} with SHA-256
+\[
+\texttt{e068a2dd95989f583c43946e566b4bcf2574dd4b27e26151cfea86752e235458}.
+\]
+For a mixed $X,Z$ fragment crossing three coordinate cuts the programs compare Boolean inversion by octant and binary elimination with slab inclusion--exclusion, suffix differences and explicit orbits of allowed spin strings. The $256$ inputs give $159$ local subsets, $1{,}084$ distinct nonblank oriented words with residues and $255$ nonzero transfers. For a $1967$-site raw box blown up by $64$, all displacements from $-4$ to $4$ give unambiguous box changes in all $192$ classes of flags and offsets. Omitting the flags makes eight offset classes ambiguous.
+
+On a ten-site circle the programs use flood fill and cyclic spacings to compare all $59{,}049$ nested gap pairs with size cap three. Applying grouping distance one and isolation distance four to both sets violates residual containment ten times. For example the auxiliary run $\{0,1,2\}$ disappears while the bare sites $\{0,2\}$ keep each other from being isolated. Using bare distances three and two leaves zero failures in this example. The three-dimensional proof additionally needs the common shell and projection margin in Lemma~\ref{lem:containment}.
+
+The padding and contact examples test finite identities. The multiscale estimates use the arguments in the text.
+

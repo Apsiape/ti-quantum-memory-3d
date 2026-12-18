@@ -1,0 +1,117 @@
+\pdfoutput=1
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=1.08in]{geometry}
+\usepackage{booktabs,array,enumitem,microtype,xcolor}
+\usepackage{tikz}
+\usepackage[font=small,labelfont=bf,margin=1.5em]{caption}
+\captionsetup{labelsep=period}
+\setlength{\textfloatsep}{18pt plus 4pt minus 2pt}
+\usepackage[unicode,colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdftitle={Stretched-exponential quantum storage from equilibrium in three dimensions},pdfauthor={Seth Douglas and Nidhal Mghirbi}}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\newtheorem{prepared}{Theorem}
+\renewcommand{\theprepared}{A\textquoteright}
+\newtheorem{thermal}{Theorem}
+\renewcommand{\thethermal}{E}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\theoremstyle{definition}
+\newtheorem{defn}[thm]{Definition}
+\newtheorem{rem}[thm]{Remark}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\F}{\mathbb F}
+\newcommand{\1}{\mathbf 1}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\ran}{\operatorname{ran}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\cY}{\mathcal Y}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\gE}{\mathfrak E}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\cZ}{\mathcal Z}
+\newcommand{\bA}{\mathbf A}
+\newcommand{\ta}{\mathtt a}
+\newcommand{\td}{\mathtt d}
+\newcommand{\cfg}{\mathsf c}
+\newcommand{\Pp}{\Pi_{\rm p}}
+\newcommand{\Ps}{\Pi_{\rm safe}}
+\newcommand{\Pb}{\Pi_{\rm bad}}
+\newcommand{\ev}{\operatorname{ev}}
+\newcommand{\ext}{\operatorname{ext}}
+\newcommand{\intg}{\operatorname{int}}
+\definecolor{sea}{HTML}{086861}
+\definecolor{rust}{HTML}{AD411C}
+\setlist{leftmargin=*,topsep=4pt,itemsep=3pt,parsep=0pt}
+\raggedbottom
+\clubpenalty=9000
+\widowpenalty=9000
+\setlength{\emergencystretch}{1.5em}
+\title{\vspace{-2.5em}Stretched-exponential quantum storage from equilibrium\\in three dimensions\\[.3em]\small One translation-invariant commuting interaction at one tuned temperature\\on every sufficiently large cubic torus}
+\author{\begin{tabular}{@{}c@{\qquad}c@{}}Seth Douglas & Nidhal Mghirbi\\[-1pt]\small\href{https://orcid.org/0009-0007-4708-3252}{0009-0007-4708-3252} & \small\href{https://orcid.org/0009-0005-6534-1118}{0009-0005-6534-1118}\end{tabular}\\[3pt]\normalsize\href{https://finite.works}{finite.works}}
+\date{\normalsize December 2026\vspace{-.9em}}
+\begin{document}
+\maketitle
+\begin{abstract}
+Can one translation-invariant interaction in three dimensions store an unknown quantum state for longer than any power of the side length, starting from equilibrium? For fixed periodic commuting Pauli checks, any complete Davies bath with a uniform positive rate floor rules this out. We construct a finite-range commuting interaction that stores a growing register for stretched-exponential time under a specified complete Davies--Metropolis bath. One tuned positive temperature works on every sufficiently large cubic torus. On maximally mixed input the encoder produces exactly the Gibbs state. One final recovery has stretched-exponentially small diamond error on the entire register, even with an external reference. This bath acts on every local degree of freedom, including the classical variables that specify which quantum checks are present. A hierarchy of these variables fluctuates in equilibrium. We bound the probability of a break in the hierarchy by counting how many separated defects must survive at finer scales. The local alphabet is finite but enormous, the constants are nonquantitative, and we claim no robustness for this time bound. A different interaction gives power-law storage from equilibrium throughout an interval of temperatures and an open ball of translation-invariant perturbations under spatially local thermal dynamics.
+\end{abstract}
+\begin{center}\small
+The language models Claude Opus 5.5, Claude Fable 5.2, GPT-6.2 Sol and GPT-6.2 Astra assisted with this work. The authors take responsibility for every claim (see How this work was done).
+\par Archive and programs at \href{https://doi.org/10.5281/zenodo.25119555}{doi:10.5281/zenodo.25119555}. The prepared-sector results, the commensurate equilibrium bound and Theorem~E were first deposited there on 12~December~2026. Theorem~A for all large sides and the plane construction were deposited there on 13~December~2026.
+\end{center}
+\noindent{\small\textit{Keywords}\quad Self-correcting quantum memory, translation invariance, thermal stability, Gibbs samplers, self-simulating tilings, Davies generator\par
+\noindent\textit{2020 MSC}\quad 81P73, 82B20, 81S22, 82B28, 52C23\par}
+
+\medskip
+\noindent{\small\textbf{Writing from equilibrium.}
+The writer tests a thermal sample for a usable register. On success the writer replaces that register with the message. The reader can locate it again from the material alone. The rare event is failure to find a register, even though prescribing one particular layout in advance would select an exponentially rare sector.\par}
+\clearpage
+{\small
+\let\contentskip\addvspace
+\renewcommand{\addvspace}[1]{\contentskip{.42em plus 1pt}}
+\tableofcontents}
+\input{introduction}
+\input{setting}
+\input{substitution}
+\input{tiles}
+\input{hamiltonian}
+\input{weights}
+\input{table}
+\input{sector}
+\input{dynamics}
+\input{consequences}
+\input{equilibrium}
+\input{register}
+\input{balance}
+\input{marked}
+\input{readout}
+\input{linewidth}
+\input{resolution}
+\input{discussion}
+\appendix
+\setlength{\abovedisplayskip}{8pt plus 2pt minus 4pt}
+\setlength{\belowdisplayskip}{8pt plus 2pt minus 4pt}
+\setlength{\belowdisplayshortskip}{5pt plus 2pt minus 2pt}
+\input{programs}
+\clearpage
+\input{references}
+\end{document}

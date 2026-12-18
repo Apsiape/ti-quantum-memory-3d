@@ -1,0 +1,221 @@
+\section{Nested CSS codes with local elimination}\label{substitution}
+
+We adapt Yuan's Cartesian nesting \cite[Def.~35]{Yua}, the pinned-coordinate uniqueness and density arguments \cite[Lemmas~38--39]{Yua}, and the primal and dual half-steps \cite[\S IV.C]{Yua}. For cleaning and layer-local descent see also \cite[Thms.~41 and 53, Apps.~A--B]{Yua} and \cite{Yua2}. Here we specify terminals for every cell, a uniform placement rule and a common local identification for different punctures.
+
+\subsection{CSS descriptions}
+A \emph{CSS description} consists of $X$ checks $x$, qubits $q$ and $Z$ checks $z$, with incidences $x<q<z$ when the check touches the qubit. We take the transitive closure and include the reflexive relation in $\le$. Each pair $x,z$ has zero or two intervening qubits, and all stabilizers have positive sign. Over $\F_2$ this is a cochain complex
+\[
+X\longrightarrow Q\longrightarrow Z ,
+\]
+the first matrix listing the $X$ generators as columns and the second the $Z$ generators as rows. Each cell carries an integer \emph{anchor}; incident cells have anchors at distance at most one (\emph{range one}), and several \emph{slots} may share an anchor. Initially all check weights and all degrees of each type are at most $16$. Unused physical slots are fixed by private positive $Z$ fields at the physical level and can be suppressed at later levels.
+
+\subsection{The half-step}\label{sec:half}
+Fix powers of two $K$ and $s$ and put $h=Ks$. Here a \emph{terminal} is a cube of coordinates of thickness $s$ belonging to a cell. The \emph{terminal mode} of Section~\ref{tiles} instead ends the hierarchy and has no quantum cells. Give \emph{every} cell $\xi$ a terminal cube of $s^3$ grid points, with coordinate lists
+\begin{equation}\label{eq:terminal}
+h\,a_i(\xi)+s\,\chi(\xi)+[0,s),\qquad i=1,2,3,
+\end{equation}
+where $a(\xi)$ is the anchor and $\chi(\xi)$ a \emph{colour}. The colour encodes the slot (including its type) and three local coordinate colours with at most $17$ values each, and lies in the first quarter of $[0,K)$; the colours are available from a local position counter (Section~\ref{sec:lengths}). Cells with anchors at distance at most $8$ therefore have disjoint lists in each coordinate unless the lists are identical.
+
+For a cell $\xi$ take in each axis the union of the lists of all $\zeta\ge\xi$, and form the rectangular grid on these three ordered sets, allowing long intervals between consecutive entries. For an $X$ check use its $2$-skeleton, for a qubit its $1$-skeleton, for a $Z$ check its vertices, and subdivide into unit grid cells. Call these \emph{carriers} $\cY_\xi$. On incident triples $\cY_z\subset\cY_q\subset\cY_x$; for example a rod with the other two coordinates pinned stays on the finer grid of rods in $\cY_x$. Each fine cell of a carrier has at least one \emph{pinned} axis, namely an axis in which its coordinate belongs to a list.
+
+\begin{lem}[Carriers]\label{lem:carriers}
+Each $\cY_x$ is connected and has vanishing first cohomology over $\F_2$, before and after subdivision. Each $\cY_q$ is connected.
+\end{lem}
+
+\begin{proof}
+Attaching the missing $3$-cells to the rectangular $2$-skeleton gives a box, which is contractible, and attaching $3$-cells does not change the first cohomology; this remains true when axes degenerate. Subdivision preserves connectivity and cohomology. The $1$-skeleton of a rectangular grid is connected.
+\end{proof}
+
+Use one $X$ generator per vertex of $\cY_x$. Its bit flips the incident edge bits $u_x$ of $\cY_x$ and the vertex bits $v_q$ at that vertex, for all incident $q$ whose carriers contain it. These edge and vertex bits are the output qubits. The $Z$ rows are
+\begin{equation}\label{eq:rows}
+d u_x,\qquad d v_q+\sum_{x<q}u_x|_{\cY_q},\qquad \sum_{q<z}v_q|_{\cY_z},
+\end{equation}
+where $d$ is the coboundary; thus the first rows are face parities of $\cY_x$, the second are rod parities on the edges of $\cY_q$, and the third are terminal parities at the vertices of $\cY_z$. Zero rows may be kept.
+
+\begin{lem}[Commutation]\label{lem:commute}
+Every $X$ generator commutes with every row of~\eqref{eq:rows}.
+\end{lem}
+
+\begin{proof}
+A vertex flip of $\cY_x$ meets a face of $\cY_x$ in zero or two edges ($d^2=0$). On an edge of $\cY_q$ with $x<q$ it meets $v_q$ at the endpoint and $u_x$ on the edge, or neither. At a vertex of $\cY_z$ it meets $v_q$ for each $q$ with $x<q<z$, and there are zero or two of these by the two-path rule.
+\end{proof}
+
+A \emph{full step} applies the half-step and then the version with $X$ and $Z$ exchanged to its output; its dilation is $b=h^2$. In addition, insert one independent free qubit, the \emph{seed}, in each full output block at a reserved centre slot. The seed takes part normally in the next inflation.
+
+\begin{lem}[Uniform bounds]\label{lem:bounds}
+Anchor each fine cell at its coordinatewise lower corner. With $2^{14}$ slots and $K=2^{30}$:
+\begin{enumerate}[label=(\alph*)]
+\item at a vertex, for each pinned axis at most one responsible terminal occurs among all carriers through the vertex pinned in that axis; at most $3(1+16+16^2)$ layers and at most $7$ lower-corner cells per layer meet a vertex;
+\item $X$ weights are at most $6+6$; $Z$ weights are at most $4$, $2+d_X$ and $w_Z$ for the three row types, where $d_X$ is the input qubit degree for $X$ and $w_Z$ the input $Z$ weight; the output $X$ degree is at most $\max(2,d_X)$ and the output $Z$ degree at most $\max(4+6,6+1)$;
+\item in an alternating iteration started from isolated qubits all degrees stay at most $10$ and all weights at most $12$; the two-path rule and range one are preserved.
+\end{enumerate}
+\end{lem}
+
+\begin{proof}
+After division by $h$ and flooring, a vertex lies within $2$ of the anchor of each underlying cell, hence within $4$ of any responsible terminal anchor; the separate colours distinguish candidates, since two candidates lie within eight input spacings. Even counting three types separately, $3\cdot2^{14}\cdot17^3<2^{30}/4$, so the colours fit. Every carried fine cell has a pin in at least one axis, including subdivision vertices. A terminal has at most $1+16+16^2$ ancestors including itself, which gives the layer count, and there are at most $7$ cells with a given lower corner in a layer. For a fixed $X$ layer at most $6$ incident $q$ carriers meet a vertex: up to three responsible terminals, with at most two intermediate $q$'s per terminal (one for a private $q$ terminal). This gives (a) and (b). For (c), an $X$ vertex and a $Z$ face share zero or two bits; so do an $X$ vertex and a $Z$ edge (one horizontal and one vertical incidence when they meet), and the last type inherits the two-path rule; direct ranges stay at most one. The degree and weight bounds of (b) are then preserved under alternation. The exceptional last slice of Section~\ref{sec:lengths} changes actual distances but leaves the pin count and the unit subdivision intact.
+\end{proof}
+
+We use the invariant bounds of (c) in all local validity tests. New cells are labelled in lexicographic order of their local descriptions relative to the output site, and the second half-step uses intermediate coordinates obtained by arithmetic inside the block with the same residue convention. The full output in a block is therefore a finite function of a constant-radius parent patch; parent radius $100$ suffices. All parents that supply a terminal are within two incidences, and flooring collapses a carrier into the same coordinate hull. Identifying slots and direct neighbours adds only a bounded number of such lookups. The rule is therefore meaningful on any sufficiently collared locally legal patch.
+
+\subsection{Paired interval lengths}\label{sec:lengths}
+Write $b=h^2=2^n$ and take $Q=8$. On each axis the types are $\ta$, $T_{i,r}$ and $C_i$ for $0\le i< Qn$, $0\le r<Q$. There are $1+72n$ choices. A word specifies the children in increasing order. With the output phase read modulo $Q$, set
+\begin{equation}\label{eq:L}
+\begin{gathered}
+ d_{ir}=2^{\lfloor(r+1)i/Q\rfloor-\lfloor ri/Q\rfloor},\qquad
+ \ta\mapsto\ta^b,\qquad C_i\mapsto T_{i,0}^b,\\
+ T_{i,r}\mapsto T_{i,r+1}^{d_{ir}}\ta^{b+1-d_{ir}} .
+\end{gathered}
+\end{equation}
+Here $1\le d_{ir}\le b$. The number of children is $b$ or $b+1$. The position of a child determines its type given the parent. The extra position need not have a distinctive type.
+
+\begin{lem}[Length and exchange]\label{lem:length}
+Let $l_j(t)$ count unit intervals in the $j$-fold word of $t$, $B_j=b^j$, and $E_{ir}(j)=l_j(T_{i,r})-B_j$. Then $l_j(\ta)=B_j$ and
+\begin{align}
+ E_{ir}(j)&=\sum_{u=0}^{j-1}b^{j-1-u}
+       2^{\lfloor(r+u)i/Q\rfloor-\lfloor ri/Q\rfloor},\label{eq:excess}\\
+ l_j(C_i)&=B_j+b E_{i0}(j-1),\qquad
+ l_j(T_{i,0})-l_j(C_i)=2^{\lfloor(j-1)i/Q\rfloor}\quad(j\ge1).\label{eq:exchange}
+\end{align}
+All $l_j(t)/B_j$ lie in $[1,1+32/b]$.
+\end{lem}
+\begin{proof}
+All initial lengths are one. Summing the ordered children gives
+$E_{ir}(j+1)=B_j+d_{ir}E_{i,r+1}(j)$. The successive floor differences repeat after eight steps. Their sums telescope even across a reset, proving~\eqref{eq:excess}. The word of $C_i$ cancels all but the last summand. Since $i/Q\le n-1/8$, division by $B_j$ bounds the excess by $(2/b)\sum_{u\ge0}2^{-u/8}<32/b$. The partner inherits the same bound.
+\end{proof}
+
+\begin{lem}[Fitting a torus]\label{lem:fit}
+For $j\ge1$ every integer $L\ge C_b b^j 2^{j/8}$ is a sum of $j$-fold lengths, with at most $L/b^j$ summands.
+\end{lem}
+\begin{proof}
+Sort the distinct binary exponents in~\eqref{eq:exchange} and append $nj$. They start at zero. The last before $nj$ is $(j-1)n-\lceil(j-1)/8\rceil$. The gaps, including the last, are at most $n+\lceil(j-1)/8\rceil$. Group the bits of a remainder modulo $B_j$ between consecutive exponents. It is a sum of the displayed powers using fewer than $R=2^{n+\lceil(j-1)/8\rceil}$ copies of each. This also works for $j=1$.
+
+Reserve $R$ copies of each $C_i$. Their initial total length $W$ is at most $C_b B_j2^{j/8}$ by Lemma~\ref{lem:length}. Write $L-W=m_0B_j+z$, $m_0\ge0$ and $0\le z<B_j$. Exchange the required copies for $T_{i,0}$, choosing one index per distinct power, then append $m_0$ ordinary intervals. The lower length bound gives the count. The ordering is a choice of a term in the partition sum.
+\end{proof}
+
+\paragraph{Placement on this grid.}
+Types are constant in the transverse directions. On an active axis colour offsets $0,\ldots,b-1$ by their residues modulo 16 and offset $b$ by 16. Two different positions at distance at most eight have distinct colours. At an ordinary reset the residues continue because $16\mid b$. At an extra slice the additional colour separates the slice itself and the two ordinary portions are consecutive after removing it. In the first half-step use $h$ intermediate positions per parent and their offset modulo 16 for the next colouring. In the second use $h$ children per intermediate position, increased to $h+1$ only for the last position of an axis with $b+1$ children. Replace $h a_i$ in~\eqref{eq:terminal} by the actual left endpoint. Each palette lies wholly inside its interval. Projection onto the containing interval takes the place of flooring. It is monotone and maps every carrier into the coordinate hull of its responsible anchors. Thus the separation, pin count and degree estimates of Lemma~\ref{lem:bounds} apply, with unit subdivision also across the extra slice. Each list still has $s$ entries, including on the shorter side of a seam. The choices of safe coordinates in Section~\ref{sec:punctures} can be made separately per list. For a terminal input the quantum output consists just of the fresh seed.
+
+\subsection{The local Clifford change of basis}\label{sec:clifford}
+Choose rooted spanning trees of each $\cY_x$ and $\cY_q$. Let $\intg_x$ be tree integration on $\cY_x$ (the vertex function vanishing at the root whose differences along tree edges are the given edge values), $\ev_q$ evaluation at the root of $\cY_q$, and $\ext_q$ constant extension over the vertices of $\cY_q$. In the computational basis define
+\begin{equation}\label{eq:coords}
+\Theta_x=\intg_x u_x,\quad \tilde u_x=u_x+d\Theta_x,\quad \tilde v_q=v_q+\sum_{x<q}\Theta_x|_{\cY_q},\quad \bar v_q=\ev_q\tilde v_q,\quad \Delta_q=\tilde v_q+\ext_q\bar v_q .
+\end{equation}
+Retain the nonroot entries of $\Theta_x$, the off-tree entries of $\tilde u_x$ (which vanish on tree edges), the root values $\bar v_q$, and the nonroot entries of $\Delta_q$ (which vanish at roots).
+
+\begin{lem}[Local elimination]\label{lem:clifford}
+The map $(u,v)\mapsto(\Theta,\tilde u,\bar v,\Delta)$ of~\eqref{eq:coords} is an invertible $\F_2$-linear map on computational strings, hence a Clifford unitary $\Gamma$. In the new coordinates:
+\begin{enumerate}[label=(\alph*)]
+\item the $X$ generators span the single-bit flips of the nonroot $\Theta_x$ entries together with the parent $X$ generators acting on the bits $\bar v$;
+\item the first $Z$ syndrome is $d\tilde u_x$, so $\tilde u_x$ is a linear function of the first syndrome on its layer; the second syndrome is $d\Delta_q+\sum_{x<q}\tilde u_x|_{\cY_q}$, so $\Delta_q$ is a linear function of the first two syndromes on the indicated layers; the terminal syndrome at a vertex of $\cY_z$ equals the parent syndrome $\sum_{q<z}\bar v_q$ plus $\sum_{q<z}\Delta_q$ there;
+\item on the common $+1$ space of all checks the removed bits are independent $|+\rangle$ states (the $\Theta$ bits) and $|0\rangle$ states (residuals and differences), and the bits $\bar v$ carry the parent code; apart from the seed of a full step, no free degree of freedom is added. For the exchanged half-step the same holds after Hadamard conjugation.
+\end{enumerate}
+The equalities in (a)--(c) are equalities of row spans in both directions, so dependent checks never count as independent bits.
+\end{lem}
+
+\begin{proof}
+The map is triangular: $\Theta_x$ and the off-tree part of $\tilde u_x$ determine $u_x$, and $\bar v_q$, $\Delta_q$ and $\Theta$ determine $v_q$. Counting, $|E(\cY_x)|=(|V(\cY_x)|-1)+(|E(\cY_x)|-|V(\cY_x)|+1)$ and $|V(\cY_q)|=1+(|V(\cY_q)|-1)$.
+
+(a) An old vertex generator $g$ of $\cY_x$ changes $u_x$ by $d\1_g$, hence $\Theta_x$ by $\1_g+\1_g({\rm root})\1$, leaves $\tilde u_x$ and $\Delta_q$ fixed, and changes $\tilde v_q$ by the constant $\1_g({\rm root})$ for each $q>x$. A nonroot vertex therefore flips one $\Theta_x$ bit, and the root vertex flips all nonroot $\Theta_x$ bits together with $\bar v_q$ for all $q>x$; modulo the former, this is the parent $X$ generator $x$. Conversely these flips generate the old generators.
+
+(b) Since $dd=0$, $d u_x=d\tilde u_x$. A $1$-cochain vanishing on a spanning tree with zero coboundary is zero, by Lemma~\ref{lem:carriers}, so $\tilde u_x$ is a linear function of $d\tilde u_x$. Next $d v_q+\sum_{x<q}u_x|_{\cY_q}=d\tilde v_q+\sum_{x<q}\tilde u_x|_{\cY_q}=d\Delta_q+\sum_{x<q}\tilde u_x|_{\cY_q}$, because $d$ commutes with restriction and kills constants; as $\Delta_q$ vanishes at the root of the connected $\cY_q$, it is a linear function of its coboundary. Finally $\sum_{q<z}v_q=\sum_{q<z}(\ext_q\bar v_q+\Delta_q)-\sum_{q<z}\sum_{x<q}\Theta_x$ on $\cY_z$, and the double sum vanishes because each $x$ has zero or two intervening $q$'s.
+
+(c) follows from (a) and (b) by linear elimination, including the reverse generation of the old rows from the new ones.
+\end{proof}
+
+\paragraph{Locality.} All changes of check generators in either direction are local in parent units. Face parities in one $x$ layer generate every off-tree cycle parity of that layer; differences on a $q$ layer use that layer and its incident $x$'s; terminal rows use the same eliminations; a parent $X$ translation is the sum of the vertex generators of its $x$ layer. These identities hold unchanged on complete stars in a larger unfinished pattern. The binary map and its inverse have bounded propagation in parent units, also on Pauli operators, by transposition of the inverse. Concretely $\Gamma$ is a product of three stages: (i) disjoint integrations within the $x$ layers, $(u_x)\mapsto(\Theta_x,\tilde u_x)$; (ii) controlled additions $v_q\mapsto v_q+\sum_{x<q}\Theta_x|_{\cY_q}$, which commute with each other; (iii) disjoint basis changes $\tilde v_q\mapsto(\bar v_q,\Delta_q)$ on the $q$ layers. Neither the support propagation of stage (ii) nor its inverse needs a colouring-depth bound. Each stage uses carriers of diameter at most $5h$ in child units, and a full-step neighbourhood of $1000$ parent spacings suffices, also for changing generators, allowing for local placement and the two half-steps. Truncating the stages at a cut leaves a unitary, with the identities of Lemma~\ref{lem:clifford} valid away from the cut. Slots can be identified by relabelling, with the same bounded displacement.
+
+\subsection{Small punctures}\label{sec:punctures}
+The following facts hold inside a regular patch with a fixed number of full blocks of collar. They concern the indicated small region even when there are other syndromes or missing checks far away, and they use only the layers meeting the region and their incident neighbours. A collar may be enlarged by any fixed number of blocks before an operation is declared isolated, and no statement requires completing an arbitrary partial tiling.
+
+\begin{lem}[Two local facts]\label{lem:punct}
+Let $N_{\rm p}<s$ be fixed.
+\begin{enumerate}[label=(\alph*)]
+\item A possible syndrome on at most $N_{\rm p}$ checks, zero on the surrounding collar, is cancelled by a Pauli operator supported in a bounded parent neighbourhood.
+\item A Pauli operator on fewer than $s$ qubits that commutes with all checks there is generated by the local checks, up to its action on the freshly inserted seeds.
+\end{enumerate}
+\end{lem}
+
+\begin{proof}
+Consider first the ordinary half-step and a computational string with at most $N_{\rm p}$ $Z$ defects in the region and none in its buffer. In each terminal list on each axis choose one \emph{safe} coordinate, avoiding the lower-corner coordinates on that axis of the defective cells; each list has $s$ entries and at most $N_{\rm p}$ are forbidden. Use the same choice whenever that terminal appears in another layer. In each layer take the skeleton on just the chosen points, subdivided again. This smaller mesh lies in the original carrier, and every face of its subdivided $2$-skeleton has a safe pinned coordinate (a subsquare has one, a subrod two, a selected terminal three). The face constraints of the smaller $x$ mesh, the edge constraints of the smaller $q$ skeleton and all selected terminal constraints are therefore satisfied. Choose $x$ trees extending spanning trees of the smaller mesh, and $q$ roots on it. After the subtraction of $\Theta_x$, the edge values on the smaller mesh vanish, by vanishing first cohomology of the smaller mesh; hence $\tilde v_q$ is constant on the smaller $q$ mesh, and at each selected terminal the sum of the root values is zero. All corresponding parent $Z$ checks are clean. The residuals and differences are determined locally by the original syndrome, by Lemma~\ref{lem:clifford}(b). Resetting the defective ancilla bits and inverting $\Gamma$ gives the local correction. Since all functions involved are binary row combinations, the argument on strings proves the assertion on a syndrome subspace. For an $X$ word of weight below $s$ with zero $Z$ syndrome, make the same construction avoiding the word itself: the tree integration on the smaller mesh sees only zeros, so the root values $\bar v_q$ vanish and the word is a product of local $X$ generators.
+
+For transport the other way through a half-step, the $X$ syndrome descends by taking the parity of vertex syndromes per $x$, and the $Z$ word on the surviving bits $\bar v_q$ is the parity of its $v_q$ entries per $q$, by the inverse basis change; neither operation increases weight, and ancilla syndromes can still be corrected locally. Apply these observations in reverse order of the two half-steps of the full inflation, interchanging $X$ and $Z$ in the exchanged step. Each sector meets the small-mesh conclusion once, preceded if needed by a weight-nonincreasing descent; if the mesh conclusion comes first, nothing remains to descend in the neighbourhood. Independent single-slot fields are elementary. This proves (a) and (b).
+\end{proof}
+
+The adapted trees serve to prove the claim. Regular decimation uses a fixed choice. Figure~\ref{fig:mesh} shows the distinction between the smaller mesh and the full carrier.
+
+\begin{figure}[tb]
+\centering
+\begin{tikzpicture}[x=.46cm,y=.46cm,font=\small]
+\draw[gray!45] (0,0) grid[step=1] (12,6);
+\fill[rust!20] (5,2) rectangle (7,4);
+\draw[rust!85,thick] (5,2) rectangle (7,4);
+\foreach \x in {1,4,9,11} {
+  \draw[sea,thick] (\x,1) -- (\x,5);
+  \foreach \y in {1,5} \fill[sea] (\x,\y) circle (.095);
+}
+\foreach \y in {1,5} \draw[sea,thick] (1,\y) -- (11,\y);
+\draw[gray!75!black,thin] (13.4,5.25) -- (14.65,5.25) node[right] {carrier};
+\draw[sea,thick] (13.4,3.9) -- (14.65,3.9) node[right,text=black] {avoiding mesh};
+\fill[sea] (14.02,2.55) circle (.105);
+\node[anchor=west] at (14.65,2.55) {selected vertex};
+\draw[rust!85,fill=rust!20] (13.7,.9) rectangle (14.35,1.55);
+\node[anchor=west] at (14.65,1.225) {omitted region};
+\end{tikzpicture}
+\caption{Planar view of a qubit carrier $\cY_q$. With a safe third coordinate fixed, the chosen entries on the other axes give the marked vertices. The rods joining them avoid the omitted region. A tree on this mesh extends to a spanning tree of the full carrier, which can enter the region.}\label{fig:mesh}
+\end{figure}
+
+\paragraph{Resolving omitted checks.}
+Let $A$ contain the ordinary qubit support allowed to vary and let $O$ contain all omitted ideal checks, including the affected collar. Require complete incident layers with their neighbours in the regular buffer. In each half-step and on each axis, the lower corners to avoid from $A,O$ and their required parity images exclude fewer than $s$ entries of each terminal list. This is the small-puncture hypothesis below. A sufficient bound is that the total number of these positions is less than $s$. The choices in Sections~\ref{sec:geometry} and~\ref{sec:order} impose this bound also for the common enlarged box in Section~\ref{sec:oneedit}. Private registers are unrestricted.
+
+Let $\Pi$ impose all ideal checks in the patch and let $\Pi_-$ omit the rows in $O$, with every far constraint unchanged. Let $\Sigma$ be the list of syndromes on $O$ produced by local Paulis preserving all retained checks. It can be found by finite enumeration on the neighbourhood in Lemma~\ref{lem:punct}(a). For $\varsigma\in\Sigma$ let $\Pi_\varsigma$ be the joint projection within $\ran\Pi_-$ onto that syndrome. In each half-step choose one common avoiding mesh for the entire box. Each tree extends a tree on the avoiding mesh, with its root there. Choose the canonical Pauli $R_\varsigma$ by flipping exactly the bad fixed bits in this adapted frame, leaving the continuing bits and seeds unchanged, and undoing the basis change.
+
+\begin{lem}[Puncture decomposition]\label{lem:decomp}
+Under the small-puncture hypothesis,
+\begin{equation}\label{eq:decomp}
+\ran\Pi_-=\bigoplus_{\varsigma\in\Sigma} R_\varsigma\,\ran\Pi .
+\end{equation}
+Let $S=(\mathbb C^2)^{\otimes n_{\rm seed}}$ be the local seed space. Write $\Gamma$ for the clean identification $\ran\Pi\cong S\otimes\cK$ in the adapted frame, where $\cK$ is the continuing constrained space. Then
+\begin{equation}\label{eq:J}
+\mathcal J:\ran\Pi_-\longrightarrow\C^\Sigma\otimes S\otimes\cK,\qquad
+\mathcal J\psi=\sum_{\varsigma\in\Sigma}|\varsigma\rangle\otimes\Gamma R_\varsigma^\dagger\Pi_\varsigma\psi
+\end{equation}
+is unitary. For an operator $B$ on $A$ and any private registers, each block $\Pi R_\varsigma^\dagger B R_{\varsigma'}\Pi$ acts as a local matrix on seeds and private registers tensored with $I_\cK$, possibly zero.
+\end{lem}
+
+Write $Q_{\varsigma}$ for the product of the spectral projectors of the omitted rows alone, with outcomes $\varsigma$. On $\operatorname{ran}\Pi_-$, $Q_{\varsigma}=\Pi_{\varsigma}$. Use the coherent map
+\[
+V=\sum_{\varsigma}|\varsigma\rangle\otimes R_{\varsigma}^{\dagger}Q_{\varsigma}
+:\operatorname{ran}\Pi_-\longrightarrow
+\mathbb C^{\Sigma}\otimes\operatorname{ran}\Pi ,
+\]
+where $\Sigma$ is the locally correctable list. The inverse sends $|\varsigma\rangle\otimes\phi$ to $R_{\varsigma}\phi$. The map in~\eqref{eq:J} is $V$ followed by the clean identification on the second factor, with the fixed ancillas suppressed. In composing a level, use $V$ at the boxes and perform the regular change of basis once on the restored degrees of freedom. The adapted frame proves the matrix-element identity. Lemmas~\ref{lem:cleantree}--\ref{lem:sametree} allow the fixed clean frame in the actual change of basis.
+
+\begin{proof}
+$R_\varsigma$ commutes with all retained checks and flips exactly the omitted checks marked by $\varsigma$. Thus $R_\varsigma$ maps $\ran\Pi$ onto the $\varsigma$ sector and its adjoint maps that sector back isometrically. Every sector that occurs belongs to $\Sigma$ by the proof of Lemma~\ref{lem:punct}(a). Its coordinate selection needs only the per-list exclusions above, which hold simultaneously for all these sectors. This proves~\eqref{eq:decomp} and unitarity of~\eqref{eq:J}. The weight bound in Lemma~\ref{lem:punct}(b) need not hold for a product involving two corrections.
+
+Expand on the ordinary qubits in Paulis, leaving arbitrary matrix coefficients on the private registers. In the common frame an $X$ word passes through the exchanged step by parity, then has zero extracted word on the ordinary safe mesh. A $Z$ word has zero extracted word already on the exchanged safe mesh. This uses avoidance of the word itself, even if it has syndrome. The corrections in that frame act on fixed bits alone. Thus the compressed Pauli block vanishes or is a scalar times a seed Pauli tensored with $I_{\mathcal K}$. The scalar is determined in the local layers. The union mesh of Lemma~\ref{lem:sametree} compares frames for each actual syndrome, including when newly omitted checks have zero syndrome. The residual phase can be absorbed into the syndrome label.
+\end{proof}
+
+\paragraph{Local trace multiplier.}
+Consider commuting replacement constraints in the box that preserve the exterior checks. Write $D$ for the local projection in this paragraph.
+The changed constraints commute with the retained exterior constraints, so their joint projection restricts to a projection $I_{\mathcal K}\otimes D$ on the omitted-check space with private registers adjoined. Its local space comprises the syndrome labels, $S$, and the private and padding factors. For nonzero clean space the trace multiplier is $\operatorname{rank}D/\dim S$, taking all other clean padding pure. Use this same locally computed multiplier when the exterior is inconsistent. Both traces then vanish by simultaneous correction.
+
+\begin{lem}[No hidden logical gauge]\label{lem:cleantree}
+On the clean subspace, changing the trees in the definition of $\Gamma$ changes $\Theta_x$ by a constant on each layer and hence changes $\bar v$ by a parent $X$ translation. The identification of the continuing space is therefore unchanged, including phases. The change can be localized to the trees of layers near a puncture.
+\end{lem}
+
+\begin{proof}
+A clean string has $d u_x=0$, so $u_x=d\phi_x$ with $\phi_x$ unique up to a constant (Lemma~\ref{lem:carriers}); tree integration from any tree returns $\phi_x$ normalized to vanish at its root. A constant on the $x$ layer shifts $\bar v_q$ for all $q>x$, which is the parent generator $x$. In the computational basis the clean states have equal amplitudes within each orbit, with arbitrary complex coefficients between orbits. Thus the identification preserves phases. The exchanged step follows by Hadamard conjugation.
+\end{proof}
+
+The clean-space statement alone would not justify changing a correction on a nonzero syndrome. The next lemma supplies the stronger comparison.
+
+\begin{lem}[Changing the safe mesh on a nonzero syndrome]\label{lem:sametree}
+Let two safe choices avoid the same actual defects and their parity images. Then the two canonical corrections of any omitted syndrome differ by a product of local stabilizers, up to their action on discarded factors and a phase. Only the layers near the changed choices are involved.
+\end{lem}
+
+\begin{proof}
+Consider an $X$ correction. Its descent through the exchanged half-step is the intrinsic parity of vertex entries, and so is the descent of its syndrome. In the ordinary half-step, on a string with this descended $Z$ syndrome, the extracted root values modulo parent $X$ translations do not depend on the safe choice. Indeed, take the mesh on the union of the two sets of safe points in each list, inserting all Cartesian cross combinations. It still avoids the bad cells by the pinned-coordinate test, is connected on the $q$'s and has vanishing first cohomology on the $x$'s. The potentials obtained along either safe tree restrict on its own mesh to the common potential plus one constant per $x$, so both evaluations agree modulo parent $X$ generators. For a $Z$ correction the ordinary forward mesh argument occurs immediately in the exchanged step and gives zero projected class there. Applied to the two correcting words, linearity for one fixed choice gives zero projected class of their difference. The difference has zero syndrome, so all its other entries are stabilizers by Lemma~\ref{lem:clifford}. If a projected class is a parent translation, that translation is supported on the layers whose potentials changed, which gives local generation even on a patch. The two CSS components are treated separately, and Pauli phases affect only discarded matrix elements.
+\end{proof}
+
+Since the meshes for a small box and its enlargement avoid the same actual defects, operators on an originally punctured space may use the common enlarged identification, even when the actual recovery was defined separately for each box. Pauli operators on unused, individually fixed physical slots have the elementary one-bit version of~\eqref{eq:decomp}.

@@ -1,0 +1,39 @@
+\section{Preparation and the ground space (Theorems~\ref{thm:B}--\ref{thm:D})}\label{consequences}
+
+\subsection{The prepared sector is exponentially rare}
+
+\begin{proof}[Proof of Theorem~\ref{thm:B}]
+By Section~\ref{sector}, $\Pp$ sums full configuration projectors resolving the onsite letters and enabled signs, so $[H_L,\Pp]=0$. Proposition~\ref{prop:qubit} gives $\cE_L(I/2)=\sigma_{\rm p}=\Pp e^{-H_L}/\Tr(\Pp e^{-H_L})$, and every $\cE_L(\rho)$ is supported on $\Pp$. For the bound, write $b^k$ for the level-$k$ block length and run the static map one step farther, to level $k$. The event $\Pp$ maps into one particular clean all-terminal configuration $Y$ at level $k$, namely the terminal grid of Lemma~\ref{lem:periodic}. Compare it with a clean configuration $Y'$ at the same level obtained by terminating at level $k+1$ and inflating once. This deeper periodic choice exists for the same $L$: for $b^{k+1}$ the congruence of Lemma~\ref{lem:periodic} gives $n_{\td}'<b^{k+1}$, and $L/b^{2k+2}\ge b^{k}/b^2\to\infty$ suffices for $N_{k+1}\ge n_{\td}'$. Both configurations have macroscopic remaining periods.
+
+Let $\mathcal V=(L/b^k)^3$ and let $Z_k(Y)$ be the total microscopic weight of the configurations with level-$k$ output $Y$. In $Y$ there are $N_k^3$ terminal markers of value one, with $N_k\ge(1-1/b)L/b^k$ since each interval has length at most $b^k+t_k\le b^k b/(b-1)$. In $Y'$ the markers sum to $\gamma N_{k+1}^3$ with $N_{k+1}\le L/b^{k+1}$, because each terminal parent of value one puts a single marker $\gamma$ into its block. In the gap-free level-$k$ descriptions the pure terms are bounded in absolute value by $O_b(\mu^k\mathcal V)$, the tails by $O_b(e^{-\lambda_k}\mathcal V)$ using a unit cover, and the logarithms of the remaining traces by $O_b(\mathcal V)$, since the remaining positive spaces are nonzero and the bank size is fixed. All integrated insertions are already counted in $Z_k$. Since $\Tr(\Pp e^{-H_L})\le Z_k(Y)$ and $\Tr e^{-H_L}\ge Z_k(Y')$,
+\[
+\log\frac{\Tr(\Pp e^{-H_L})}{\Tr e^{-H_L}}\le\log\frac{Z_k(Y)}{Z_k(Y')}\le-\alpha a_k\mathcal V\Big[\Big(1-\frac1b\Big)^3-\frac\gamma{b^3}\Big]+O_b(\mu^k\mathcal V)+O_b(\mathcal V).
+\]
+Here $(1-1/b)^3-\gamma/b^3>0$, $a_k=A_0\gamma^k\ge A_0\gamma^{-1}L^{\eta_{\rm p}}$, $\mu<\gamma$, and $\mathcal V\ge L^2$ because $b^{3k}\le L$. The right side is therefore at most $-c_BL^{2+\eta_{\rm p}}$ for large $L$.
+\end{proof}
+
+This rules out reading the prepared state as a typical equilibrium sample, and the conditional Gibbs state $\sigma_{\rm p}$ is far from $\sigma_L$ in trace distance. It does not bound the complexity of every possible encoder. Once the specified normalized channel is allowed as an encoding operation it is deterministic; the decoder involves no postselection on successful readout.
+
+\subsection{A single pure encoding}
+
+\begin{proof}[Proof of Theorem~\ref{thm:C}]
+Resolve $\tau=\bigoplus_\cfg\tau_\cfg$ of Proposition~\ref{prop:qubit} into a mixture $\tau=\sum_\varkappa\lambda_\varkappa|\mathbf n_\varkappa\rangle\langle\mathbf n_\varkappa|$ of orthonormal vectors $\mathbf n_\varkappa$, each inside one $\cN_\cfg$. Then $\cE_L=\sum_\varkappa\lambda_\varkappa\,W_\varkappa(\cdot)W_\varkappa^\dagger$ with the isometries $W_\varkappa\psi=\mathcal I^\dagger(\psi\otimes\mathbf n_\varkappa)$, each mapping into the constrained space of one configuration, on which $H_L$ is scalar. With the fixed completed decoder, the Bell infidelity $1-F$ is nonnegative and affine in the encoding channel, so it is the $\lambda$-average of the infidelities $1-F^{(\varkappa)}(t)$ of the pure encodings.
+
+Fix $0<c'<c_{\rm p}/2$ and take the time mesh $t_i=iL^{-4}$, $0\le i\le L^4\exp(c'L^{\eta_{\rm p}})$. By Theorem~\ref{thm:prep},
+\[
+\sum_\varkappa\lambda_\varkappa\sum_i\big(1-F^{(\varkappa)}(t_i)\big)\le\big(L^4e^{c'L^{\eta_{\rm p}}}+1\big)\,C\,e^{c'L^{\eta_{\rm p}}}L^6e^{-c_{\rm p} L^{\eta_{\rm p}}}=O\big(L^{10}e^{(2c'-c_{\rm p})L^{\eta_{\rm p}}}\big).
+\]
+Some $\varkappa$ has its sum at most this average; put $W_L=W_\varkappa$. The generator $\cL_L\otimes{\rm id}$, with the passive reference, has induced trace norm $O(L^3)$, being a sum of $O(L^3)$ bounded local terms, so between mesh points the output state moves by at most $O(L^3)\,L^{-4}=O(L^{-1})$ in trace norm. This gives the bound of Theorem~\ref{thm:C}.
+\end{proof}
+
+The argument provides no efficient search or preparation. Theorem~\ref{thm:C} places the image in one eigenspace and makes no ground-state guarantee.
+
+\subsection{The ground space}
+
+\begin{proof}[Proof of Theorem~\ref{thm:D}]
+$H_L$ is block diagonal in the classical strings, so its ground space is the orthogonal sum of the ground spaces of the blocks of the classical strings that attain the minimum energy, the \emph{ground strings}. If two ground strings differ, they differ at some site $y$, and the onsite projector $X$ onto the letter of the first string at $y$ is the identity on the block of the first and zero on the block of the second; so $\Pi_{\rm gs}X\Pi_{\rm gs}\notin\C\Pi_{\rm gs}$.
+
+Suppose there is only one ground string. Since $H_L$ is translation invariant, translates of ground strings are ground strings, so the string is constant. If it has a mismatching bond, then by translation every bond in that direction mismatches, no anchor has a matching neighbourhood, all quantum rows are absent, and the block acts as a scalar on the whole quantum bank of every site; then a Pauli operator on one slot is not a scalar on $\Pi_{\rm gs}$. If it has no mismatching bond, it cannot be active, because the offset counters of an active letter advance along each axis; so it is a terminal string. A matching terminal string fixes every quantum slot by the $Z$ fields on unused slots, and the ground space is one-dimensional.
+\end{proof}
+
+These alternatives leave open protected subspaces or subsystems. Theorem~\ref{thm:prep} uses a sector of exponentially small Gibbs weight. Each microscopic configuration in this sector has an exactly degenerate qubit factor.

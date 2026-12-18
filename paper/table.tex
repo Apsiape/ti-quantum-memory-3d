@@ -1,0 +1,51 @@
+\section{One fixed energy table}\label{table}
+
+This step handles the bulk preference among tiles, including the entropy of defects of the classical controller itself. The window matrix is finite. The fixed point is on an infinite-dimensional space of sequences. Both the matrix and the forcing below use the letters of Section~\ref{tiles}, including the paired types, throughout.
+
+\subsection{The fixed point}
+Choose a rational $\mu\in(1,\gamma)$ different from the modulus of every eigenvalue of the integer matrix $\bA$ of~\eqref{eq:A}. On sequences $f=(f_j)_{j\ge0}$ of window functions use the norm $\norm f_*=\sup_j\mu^{-j}\norm{f_j}_\infty$. For a trial sequence in the closed ball of radius $K_f$, perform the replacement iteration of Proposition~\ref{prop:recursion} on local templates; this defines $g(f)=(g_j)_{j\ge0}$ through~\eqref{eq:gj}, whether or not the trial sequence solves~\eqref{eq:recursion}. Let $\Pi_<$ and $\Pi_>$ be the real spectral projections of $\bA$ for eigenvalue moduli below and above $\mu$, and $\bA_>$ the restriction of $\bA$ to $\ran\Pi_>$. For a forcing sequence $g$ define
+\begin{equation}\label{eq:green}
+(\cS g)_j=\sum_{i=0}^{j-1}\bA^{\,j-1-i}\Pi_<g_i-\sum_{i=j}^{\infty}\bA_>^{\,j-1-i}\Pi_>g_i ,
+\end{equation}
+with inverse powers only on $\ran\Pi_>$.
+
+\begin{prop}[The energy table]\label{prop:table}
+Let $K_f=10(1+\norm\cS)$ and choose $\epsilon$, then $A_0$, then $J$ as in Section~\ref{sec:order}. Then:
+\begin{enumerate}[label=(\alph*)]
+\item $\cS$ is bounded in $\norm\cdot_*$ and $(\cS g)_{j+1}-\bA(\cS g)_j=g_j$ for all $j$;
+\item $\norm{g(f)}_*\le\delta$ with $\delta\to0$ as $A_0\to\infty$, each $g_j$ depends only on $f_0,\dots,f_j$, and $g$ is Lipschitz with constant at most $4\delta/K_f$ on the ball of radius $K_f/2$;
+\item for $\delta<1/4$ the map $f\mapsto\cS(\1\log2+g(f))$ is a contraction of the ball of radius $K_f/2$ that preserves reality; its fixed point $f^\star$ satisfies~\eqref{eq:recursion} with $g_j=g_j(f^\star)$ for every $j$.
+\end{enumerate}
+In particular, for every matching window the physical entry is
+\begin{equation}\label{eq:physical}
+ f_0(T)=-\lim_{u\to\infty}\sum_{i=0}^\infty
+  \big[\bA_>^{-1-i}\Pi_>(\1\log2+g_i(f^{(u)}))\big](T),
+\end{equation}
+where $f^{(0)}=0$ and $f^{(u+1)}=\cS(\1\log2+g(f^{(u)}))$.
+Thus $f_0=f^\star_0$. With it, the outgoing pure part at each level equals the next entry of $f^\star$, so the exact partition-function calculation involves no replacement, and Proposition~\ref{prop:recursion} applies at every level.
+\end{prop}
+
+\begin{proof}
+(a) The two parts of~\eqref{eq:green} are bounded in the weighted norm by
+\[
+\mu^{-1}\sum_{n\ge0}\norm{\mu^{-n}\bA^n\Pi_<}\qquad\text{and}\qquad \sum_{n\ge0}\mu^n\norm{\bA_>^{-n-1}\Pi_>},
+\]
+which converge, Jordan factors included, because $\mu$ separates the spectral moduli. Shifting the two sums gives $(\cS g)_{j+1}-\bA(\cS g)_j=\Pi_<g_j+\Pi_>g_j=g_j$. No inverse at zero is used. The operator fixes the initial stable component to zero.
+
+(b) The bound $\norm{g}_*\le\delta$ follows from~\eqref{eq:activity}--\eqref{eq:gj}, since the component and tail bounds of Section~\ref{weights} hold for every trial sequence, also in the complex ball. Analyticity on the open complex ball holds because components and their finite histories are enumerated with fixed admissibility tests, local trace multipliers independent of the scalar inputs, and products of exponentials of the inputs; the log expansions converge absolutely and locally uniformly by the same majorants, and no branching decision uses a scalar input. At fixed level, anchored coefficient rules depend on finitely many input coordinates. The one-variable Cauchy estimate along norm-one directions, applied coordinate by coordinate, gives the Lipschitz constant $4\delta/K_f$ on the half ball.
+
+(c) The map has Lipschitz constant at most $4\norm\cS\delta/K_f<1$ and image norm at most $\norm\cS(\log2+\delta)<K_f/2$, since $\norm{\1\log2}_*=\log2$. Iterating from zero converges to a real fixed point, and by (a) the fixed point solves the forced recursion. In particular $f_0$ is a bounded real function on a finite alphabet of windows.
+\end{proof}
+
+To fix the coefficient convention in~\eqref{eq:physical}, use the contact components of Section~\ref{sec:gas}. In the logarithm sum over ordered $k$-tuples of polymers with coefficient $1/k!$ times the sum of $(-1)^{|E|}$ over connected spanning subgraphs of their incompatibility graph, including incompatibility of repeated copies. Take the union of the supports, assign equal shares to the primitive insertion centres with multiplicity, and retain these shares under pullback. A new polymer contains an insertion, since a selected template without one contributes zero. Use closed maximum-norm balls of radius $3Db$ for insertions and the closed $C_0$ enlargement for pullback. Contact means intersection, with an object incompatible with itself. These choices define the supports, cutoffs and distinguished points in Section~\ref{sec:reblock}. In particular a short coefficient includes the logarithm of the insertion sum even on a perfectly tiled exterior. The bounds there give absolute convergence for this convention.
+
+This is an infinite-series prescription for finitely many real local energies. The constants are selected by strict inequalities in the order of Section~\ref{sec:order}, taking larger powers of two for geometric parameters and larger values for penalties; equivalently the construction works for every sufficiently large choice in that order. The series defining the interaction does not depend on the size of the torus or on the number of levels later used in a preparation, and it contains no instruction to adjust the energies from measured samples. We have no stability statement for rounding these energies, although the scale-dependent contributions to them are small, and no statement for a change of temperature.
+
+\subsection{Order of the choices}\label{sec:order}
+The construction is specified by choosing, in this order:
+\begin{enumerate}[label=(\arabic*)]
+\item the bounds of Section~\ref{substitution}, the local cutoff constants $C_0,P,D,\ell$ of Section~\ref{sec:geometry}, and the primary and plane rules of Section~\ref{tiles}. Take $M$ above the volume requirements of Lemmas~\ref{lem:count} and~\ref{lem:boundary} and Section~\ref{sec:oneedit}; for example the covering in Lemma~\ref{lem:count} can use $C_{P,\ell}=10^6(1+P)^3(1+\ell)$ by tree traversal and ball volumes. Then choose the repair radius $r$ and the overlap radius $R_{\rm ov}$;
+\item a sufficiently large power of two $s$, with $b=(Ks)^2$. The requirements are $b>200(2R_{\rm ov}+1)^3+20$, $32(D+10)<b$, $(1+32/b)^3<2$, the small-puncture bound of Section~\ref{sec:punctures} for all repair boxes and the common enlargement of Section~\ref{sec:oneedit} (including the collar and parity images), $b\ge2C_{\rm t}$, $b>100C_{P,\ell}$ and $C(r_0)/b^2<1/4$. For the last one may take $C(r_0)=10^6(1+r_0)^3$, by the number of cells meeting the overwrite box. For~\eqref{eq:pullback} one may take $C_3=10^5(1+C_0)^3$ and $C_4=100C_3$, by covering the traversal at unit spacing, and the comparison in Lemma~\ref{lem:tail} involves only $b,C_2,C_4,D,\gamma$;
+\item with the alphabet and the matrix $\bA$ now fixed, $\mu$ and $K_f$ as above; then $\epsilon$ as in Lemma~\ref{lem:logexp}; then $A_0$ and $J$ large, in that order, including the initial boundary cost of Proposition~\ref{prop:two}. The constants in the upper bounds before the last two choices can use the counts of all ordinary letters and slot states in the fixed boxes, even inconsistent ones. A unit box at level $j$ has at most $(2b^j+2)^3$ possible corners, so the logarithmic losses $C_b(j+1+\mu^j)$ are dominated, simultaneously for all $j$, by any fixed positive fraction of $A_0\gamma^j$ once $A_0$ is large. The bound on $\norm\cS$ uses geometric power bounds on the finite spectral subspaces. These are fixed-parameter inequalities and need no information about the size of the torus;
+\item on this fixed alphabet, the interaction of Section~\ref{sec:interaction} with the table $f_0$ of Proposition~\ref{prop:table}. The combinatorial choices in the series, such as allocations to a marked anchor, are fixed once, using the specified average over primitive insertion centres with multiplicity. For each fixed number of levels the lists defining a local coefficient can be truncated by total support size and number of constituents, with vanishing truncation error by the absolute convergence estimates; the infinite forcing sum is controlled by the two geometric tails in~\eqref{eq:green}, and the fixed point by the contraction. This specifies the table by convergent operations, even though writing out the actual matrices would be prohibitive.
+\end{enumerate}

@@ -1,0 +1,146 @@
+\section{Stretched-exponential storage from equilibrium}\label{register}
+
+The special-period argument of Section~\ref{twochannels} compares a fixed number of terminal cells with a gap. On general tori the number of terminal cells in a fitting grows. We can still accept the \emph{whole} torus if we charge a surviving boundary separately from the missing volume. This avoids any change of the acceptance test at a spatial edge. Throughout this section $X_j$ is the record before filling and $Y_j$ the residual record. Use the tuned material of Sections~\ref{substitution}--\ref{table}.
+
+\subsection{The cost of a boundary}
+For a closed gap component $F$ let $p(F)$ be the maximum size of a subset of its topological boundary with mutual distances at least $10D$ on the current torus. The whole torus has $p=0$. This packing is used only in estimates. Choose $M>(1000D)^3$ in addition to the earlier requirements.
+
+\begin{lem}[Boundary packing]\label{lem:boundary}
+For each parent gap component $G$,
+\[
+                    \sum_{F\to G}p(F)\ge 2p(G).
+\]
+\end{lem}
+\begin{proof}
+Use child distances. Write $U$ for the closed union of the residual gaps and terminal boxes. Retaining active blocks at centre distance greater than $Pb$ gives
+\begin{equation}\label{eq:sandwich}
+             (U/b)^{+(P-2)}\subseteq\gE'\subseteq (U/b)^{+(P+2)} .
+\end{equation}
+Indeed every point of a retained block is within $2b$ of its centre. Beyond $(P+2)b$ the entire block around a point and the collar for its recognition are present and its centre passes the test. The strict length margin gives the inclusions also at closed boundaries.
+
+Lift one of the selected parent boundary points to $x$ in child units. Other parent components are farther than $\ell$, so this is a boundary point of the whole new gap set. Hence $(P-2)b\le d(x,U)\le(P+2)b$. The open ball up to this distance is filled active. A shortest segment to $U$ meets a residual gap boundary at its endpoint $y$. Otherwise a neighbourhood of that endpoint would be gap-free and have a single mode, contradicting approach from the active region to a terminal box.
+
+There is a second residual boundary point $z$ in $B_{3Db}(x)$ at distance at least $10D$ from $y$. If there were none, the annulus about $y$ from $11D$ to $2Db$ would contain $x$, lie inside that ball and contain no boundary. It is connected and fits in a torus chart. It must be filled active. Its width exceeds $\ell$, so it traps the entire component of $y$ inside radius $11D$. Its thickened volume is at most $(22D+2)^3<100M$. There is no other component inside, since the inner diameter is less than $\ell$. Outside components are farther than $Db$, and the repair shell is active because $b\gg r_0$. This contradicts the absence of eligible components in $Y_j$.
+
+By~\eqref{eq:sandwich} both points map into parent gaps within $3D$ of the selected point, hence into $G$. Distinct selected points have separation at least $10Db$ before rescaling, so the corresponding pairs are separated by at least $4Db>10D$. Sorting the resulting points by child component proves the bound.
+\end{proof}
+
+\begin{prop}[Two costs]\label{prop:two}
+With $J$ chosen sufficiently large at the last step of Section~\ref{sec:order}, the component inequality of~\eqref{eq:invariant} strengthens to
+\begin{equation}\label{eq:twocost}
+ \sum_{\rm decorations}|w_j(F)|\nu_j(F)
+             \le\exp[-a_jm(F)-A_0\,2^j p(F)].
+\end{equation}
+Conditional on a fixed residual record, the probability of an insertion anchored in a specified unit box is at most $2\exp(-a_j/2-A_0\,2^j)$.
+\end{prop}
+\begin{proof}
+At the start $p(F)\le C v(F)$ by disjoint unit balls. The defect lower bound in Lemma~\ref{lem:start} pays the two costs simultaneously by increasing $J$. For a fixed parent shape and exterior enumerate the strips of Lemma~\ref{lem:counts}. Apply~\eqref{eq:twocost} before maximizing over their choices. With $\Sigma_G=\sum_{F\to G}m(F)$, the resulting bound for each choice, including the cost of enumeration, is
+\[
+ \exp\!\left(C_b(1+j+\mu^j)m(G)
+      -a_j(\Sigma_G+\alpha n_{\rm t}(G))-A_0\,2^j\sum_{F\to G}p(F)\right).
+\]
+Indeed each unit box meets boundedly many corners with $O_b(j+1)$ bits per position. The complement fixes the child gaps, the private dimensions enter once and the window losses are $O_b(\mu^j)$ per bounded region. These are the estimates of Proposition~\ref{prop:recursion}. Lemma~\ref{lem:boundary} supplies the new boundary exponent for every choice. Inequality~\eqref{eq:slack} leaves $(5/3-\gamma)a_jm(G)$ for the ordinary losses. The weaker invariant suffices for the logarithm, tail and contraction, so this induction applies to the exact table~\eqref{eq:physical} with this choice of $J$.
+
+An isolated component is nonempty with intact exterior and has $p(F)\ge1$. Keep its extra factor throughout Lemma~\ref{lem:activity}. For a specified label, removal is injective at fixed remaining insertions, and the change in the soft log weight is at most $C_b e^{-\lambda_j}\le\log2$. Summing the label bounds proves the conditional estimate. It also holds on averaging over residual records subject to any later event determined by them.
+\end{proof}
+
+\subsection{A global event on every sufficiently large torus}
+For this section put
+\[
+ k=\lceil\log_{b\gamma}L\rceil,\qquad V=(L/b^k)^3,\qquad
+ \eta=1/(n+1/4).
+\]
+Since $\gamma^k/(b\gamma)<L/b^k\le\gamma^k$ and $\gamma^4=2$,
+\begin{equation}\label{eq:matchscale}
+ (b\gamma)^{-3}2^k\le\gamma^kV\le 2^k,\qquad
+ 2^k=\Theta(L^\eta),\qquad B'_k:=C_b V(1+k+\mu^k)=o(a_k V).
+\end{equation}
+In particular all periods through level $k+1$ diverge in their own units. For $h'=k+1$ the ratio $L/b^{h'}$ eventually exceeds $C_b2^{h'/8}$, since it grows at least as a fixed multiple of $2^{k/4}$. Apply Lemma~\ref{lem:fit} on each axis.
+
+Let $Z_k$ be the transformed partition sum. The logarithm of the number of ordinary placements, including letters, is $O_b(V(1+k))$ by the mesh count in~\eqref{eq:moment}. Their complement fixes all gap shapes. The ordinary bank costs $O_b(V)$ in the log. Bound the pure and soft terms before summing over decorations, drop nonpositive marker terms, then use~\eqref{eq:twocost}. A nonempty proper closed subset of the connected torus has a boundary, and for a whole-torus gap $m(F)\ge V$. Consequently
+\begin{align}
+ \log Z_k(\varnothing\ne\gE\ne\Lambda)&\le B'_k-A_0\,2^k,\label{eq:proper}\\
+ \log Z_k(\gE=\Lambda)&\le B'_k-a_kV .\label{eq:entire}
+\end{align}
+Here $\Lambda$ denotes the rescaled torus.
+
+For the denominator take the fitted terminal grid with $m_*\le L/b^{k+1}$ intervals per direction. Inflate it once to level $k$. Its positive space is nonzero by Lemma~\ref{lem:hcommute}, and inflation to level zero shows that it is an admissible output. Its marker sum is $\gamma m_*^3\le\gamma V/b^3$. Its weight at this level already includes the entropy of the lower insertions. Thus
+\[
+                 \log Z_k\ge -B'_k-\alpha a_k\gamma V/b^3 .
+\]
+Since $\alpha\gamma/b^3<1/4$ and $a_kV\le A_0\,2^k$, both comparisons in~\eqref{eq:proper}--\eqref{eq:entire} give exponential suppression on scale $2^k$. This uses the fitted configuration in the \emph{transformed} sum. Its bare microscopic Boltzmann weight would give no such comparison.
+
+Whenever $X_{j+1}$ has no gap, $Y_j$ is filled and active by~\eqref{eq:sandwich}, even for a terminal parent. A difference in $X_j$ then requires an insertion. Sum Proposition~\ref{prop:two} over at most $C_b N$ boxes per level, $N=L^3$, and over $j=k-1,\ldots,r$. For $2\le r\le k-1$ this gives
+\begin{equation}\label{eq:global}
+ \Pr_\sigma(X_r\text{ is not filled active everywhere})
+              \le C e^{-c2^k}+CN e^{-c2^r}.
+\end{equation}
+Conditionally on the complementary event, the chance of any gap at $r-1$ is at most $CN e^{-c2^r}$, decreasing $c$. All conditioning concerns the initial Gibbs measure.
+
+\subsection{Transport of the register}
+Let $P_r$ be the sum of the accepted microscopic projectors in~\eqref{eq:global}, $S_r\le P_r$ the sum with $X_{r-1}$ also gap-free and $Q_r=P_r-S_r$. Write $p_r=\Tr\sigma P_r$ and $e_r=\Tr\sigma Q_r$. A filled active $X_r$ has a free seed per full block. By Lemma~\ref{lem:length} there are at least $c_0(L/b^{r+1})^3$ such blocks. Choose $m$ up to the integer part of this bound and order the selected seeds by block corners in a fixed fundamental domain. Put $q=2^m$.
+
+On each accepted record compose the coherent identifications of Section~\ref{sector}, retaining all discarded factors. Use the same computational basis for the ordered seeds in each array. Direct sum of the multiplicities gives a unitary
+\[
+ J_r:P_r\mathcal H\longrightarrow\C^q\otimes\mathcal M,\qquad
+ J_rP_r\sigma J_r^\dagger=I_q/q\otimes\tau_r,\qquad \Tr\tau_r=p_r .
+\]
+Indeed every accepted microscopic projector becomes the identity on the register times its own multiplicity projector, and the Hamiltonian is scalar on that projector.
+
+\begin{lem}[One site and all seeds]\label{lem:allseeds}
+A nonzero matrix element of a one-site operator starting in a record of $S_r$ ends at the same $X_r$ and is the identity on the selected register tensored with a map between the multiplicities.
+\end{lem}
+\begin{proof}
+Apply the induction in Proposition~\ref{prop:oneedit} through level $r-1$. To specify why it applies to these records, a disjoint unchanged sign projector commutes through the local map and acts as the identity on its input sector. The remaining changes are constraints and registers on the enlarged support. In one record the separated box maps are disjoint, so passing through the input and output identifications costs at most two propagation margins. The capped filling decisions inspect $Db+O(r_0)$, the cut acts on complete layers, and the face and plane rules are read within individual blocks. The bound $u/b+20D$ therefore applies also to differences of the classical data. Merging components changes no distant spatial register. The induction does not prescribe any particular logical state at its final level.
+
+The source at $r-1$ is filled active by~\eqref{eq:sandwich} and safety. The change is inside radius $25D$. Its gaps, if any, form one small component with active exterior. The shell and Proposition~\ref{prop:tiles} restore the same letters, also when the changed ball was gap-free. Hence the parent array, including its seed ordering, is identical. Put the two maps in a common larger puncture and extend the omitted syndrome by zeros on the additional rows. In each list exclude the lower corners of the ordinary support, omitted rows and parity images. The choice of $s$ leaves a common mesh. One Pauli sector meets this mesh in the exchanged step, the other after the weight-nonincreasing parity descent. By Lemma~\ref{lem:decomp} every compressed block is identity on the entire continuing factor. On the union of the actual and enlarged safe choices, potentials differ by constants inducing parent translations. Lemmas~\ref{lem:cleantree}--\ref{lem:sametree} thus compare the two actual frames, even on nonzero syndrome, up to phases on multiplicities. Only seeds of $X_{r-1}$ can be discarded at this step. All the selected seeds of $X_r$ belong to the continuing factor.
+\end{proof}
+
+Use the channels, with any fixed state $\rho_0$,
+\begin{align*}
+ \cE_L(\rho)&=J_r^\dagger(\rho\otimes\tau_r)J_r+
+                  \Tr(\rho)(I-P_r)\sigma,\\
+ \cR_L(B)&=\Tr_{\mathcal M}(J_rP_r B P_rJ_r^\dagger)
+                   +\Tr((I-P_r)B)\rho_0 .
+\end{align*}
+Both branches are completely positive and the traces sum to the input trace. In particular $\cE_L(I_q/q)=\sigma$. Equivalently test $P_r$ on a Gibbs sample, replace the register on success and leave the failed sample alone. The controller is read from the material at recovery.
+
+\subsection{A dimension-independent channel bound}
+\begin{proof}[Proof of Theorem~\ref{thm:A}]
+Take a joint input state $\omega$ with a reference. Suppress identities on the reference. The successful output is $Y\sigma$, where $Y=qJ_r^\dagger(\omega\otimes I_{\mathcal M})J_r$ on success and zero otherwise. It commutes with $\sigma,P_r,S_r,Q_r$. In register coordinates the bad substate is $\omega$ times the corresponding restriction of $\tau_r$, hence $\|Q_rY\sigma\|_1=e_r$ independently of $q$.
+
+For a one-site $A$ apply Lemma~\ref{lem:allseeds} to $A$ and $A^\dagger$. It gives $[A,Y]S_r=S_r[A,Y]=0$. With $T=I-S_r$ insert both projections before estimating,
+\begin{align}
+ [A,Y]\sigma&=T A Q_rY\sigma-Q_rY\sigma\,(\sigma^{-1}A\sigma)\,T,\notag\\
+ \|[A,Y]\sigma\|_1&\le e_r(\|A\|+\|\sigma^{-1}A\sigma\|)
+                      \le C e_r\|A\| .\label{eq:joint}
+\end{align}
+The conjugation uses only the bounded incident commuting interactions. For a product of $w$ norm-one site operators telescope its commutator. A suffix $B$ to the right costs at most $C^w$ since $B\sigma=\sigma(\sigma^{-1}B\sigma)$ and conjugation is multiplicative. Thus the bound is $w C^{w+1}e_r$ for the product. No assumption about safety after intermediate edits is needed.
+
+Expand each local Schr\"odinger generator term in maps $X\mapsto A X B$ using product matrix units. Fixed support and local dimension bound the sum of $\|A\|\|B\|$ over all maps by $CN$, including coefficients. Subtract $Y\mathcal L_*(\sigma)=0$ to obtain
+\[
+             \|\mathcal L_*(Y\sigma)\|_1
+                  \le\sum_{A,B}\|[A,Y]\sigma B\|_1\le CN e_r .
+\]
+Integrate using trace-norm contractivity on Hermitian inputs, also with the reference. For time-dependent coefficients use the propagator from the integration time to the final time. The failure branch has trace $1-p_r$ and successful readout at zero time gives $p_r\omega$. Maximizing over joint states, which suffices for the diamond distance between channels, gives
+\begin{equation}\label{eq:diamond}
+ \|\cR_L\mathcal T_t\cE_L-{\rm id}_q\|_\diamond
+ \le 2(1-p_r)+CtNe_r
+ \le C e^{-c2^k}+C(N+tN^2)e^{-c2^r}.
+\end{equation}
+For $r=k-1$ the available seed count is at least $cV\ge c' L^{3\eta/4}$ by~\eqref{eq:matchscale}. Absorbing the powers of $L$ and reducing the time constant proves the claim.
+\end{proof}
+
+\subsection{Other depths, spatial tails and single samples}
+At any $2\le r\le k-1$ with $2^r/\log L\to\infty$,~\eqref{eq:diamond} protects $\lfloor c_0N/b^{3(r+1)}\rfloor$ qubits through $\exp(c2^r)$ with joint error $O(e^{-c'2^r})$. For $r=\lceil2\log_2\log L\rceil$ this gives order $N/(\log L)^{6n}$ qubits through $\exp(c(\log L)^2)$ using the same interaction.
+
+Suppose the generator fixes the same $\sigma$ and is a sum of maps on balls with total diamond norm at most $CN$, of which radii greater than $R$ contribute at most $CN e^{-\lambda R^\xi}$, $0<\xi\le3$, uniformly in time. A term $\Phi$ on $w$ sites expands into at most $d_{\rm s}^{4w}$ matrix-unit maps, with each coefficient bounded by $\|\Phi\|_\diamond$ by testing a matrix unit. After subtracting $Y\mathcal L_*(\sigma)$ the short part costs $CN e^{C(1+R)^3}e_r$ by~\eqref{eq:joint}. For the tail use $\|Y\sigma\|_1=p_r$ and $\|Y\|\le q$ on the subtracted term. Its cost is at most $CN(1+q)e^{-\lambda R^\xi}$. At $r=k-1$ choose $R=\lfloor c_1 2^{r/3}\rfloor$ with $c_1$ sufficiently small, then reduce $c$ so the factor $q$ is absorbed. Integration gives joint error $O(e^{-c L^{\eta\xi/3}})$ for
+\[
+        m=\lfloor c L^{\eta\min(3/4,\xi/3)}\rfloor,\qquad
+        t\le\exp(c L^{\eta\xi/3}).
+\]
+Only the sum of all terms must preserve the unperturbed Gibbs state.
+
+For the fixed-range dynamics draw one sample from any ensemble averaging to $\sigma$. Use the same physical replacement write. At each time through $\exp(d2^r)$ the expected whole-register Bell infidelity is at most $Ce^{-d2^r}$ for small $d>0$ by linearity and~\eqref{eq:diamond}. Each sample's infidelity is $CN$-Lipschitz in time by the generator norm. Up to $\exp(d2^r/8)$ use mesh $e^{-d2^r/8}/(1+CN)$. Markov's inequality at threshold $e^{-d2^r/4}$ and a union bound give failure probability $O((1+N)e^{-d2^r/2})$. Interpolation gives vanishing Bell infidelity uniformly over the interval with probability tending to one. This concerns the channel defined by that sample at each possible read time. The exact Gibbs average and diamond guarantee concern the ensemble write.
+
+For one qubit the relative entropy of the material after the averaged write with respect to $\sigma$ vanishes. Even including the reference, the relative entropy against $\sigma\otimes I_2/2$ equals the mutual information and is at most $2\log2$. Thus a size-independent lifetime bound proportional to the initial excess free energy plus a fixed allowance cannot hold for general commuting projectors. This conclusion concerns a state function. It places no upper bound on the work required to implement the channels.

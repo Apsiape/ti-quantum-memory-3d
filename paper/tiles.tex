@@ -1,0 +1,73 @@
+\section{A finite generator for the classical tiles}\label{tiles}
+
+The difficulty in recognizing a block is that its parent contains the rules for recognizing another block. We use the fixed-point and overlap ideas of Durand, Romashchenko and Shen \cite[\S\S2--3 and 10]{DRS}. Here three intersecting families of planes implement a finite circuit. The list of gates can be written down before any gate tables are filled in. This makes both the self-reference and the multiplicity of a filling explicit.
+
+\subsection{Primary symbols}
+Choose the repair radius $r$ as in Section~\ref{sec:geometry}, then an integer $R=R_{\rm ov}>100(r+1000)$, then $s$. Write $I=[-R,R]^3\cap\Z^3$ and $d_I=|I|$. A physical letter will be a locally legal array on $I$ of \emph{basic} symbols. Match neighbours by equality on their entire translated intersection. We first specify a part $p$ of a basic symbol, called its primary symbol. The following are finite alphabets, with unused fields fixed to the indicated empty value.
+\begin{enumerate}[label=(\roman*)]
+\item A terminal primary symbol contains just the three types, marker 1 and terminal mode. The counter and cell lists are empty and its header is zero.
+\item An active symbol contains the three types, marker, three offsets and three block lengths, a list of quantum cells and a header. The latter gives the parent mode, marker and three centre types. For an active parent it also gives the radius-12 cube of types, three residue colours and quantum lists. It has no further header. For a terminal parent the cube is empty. Only active children carry headers.
+\item A quantum list has at most $2^{14}$ positions in a single numbering starting at zero. A position is a qubit or a check of either kind. A check lists up to twelve distinct qubits, sorted by relative displacement in $\{-1,0,1\}^3$ and slot. A qubit has an empty list. Check each referenced position where present, count incidences of each kind by qubit address, and for each pair of unlike checks present count common addresses, even addresses just outside the patch. Require degree at most ten per kind and zero or two common addresses. This representation determines the reverse incidences in the interior.
+\end{enumerate}
+
+For a primary patch impose constant mode and transverse copying of the types and, in active mode, offsets and lengths on each axis. Across a positive axial bond the axial offset increases by one modulo the outgoing length. Headers agree on every bond within a block. At each active site require its three lengths to be the word lengths specified by the header, its offsets to be in range and its types to be the corresponding entries of~\eqref{eq:L}. Impose the marker and quantum output below and the quantum list tests on the patch. Terminal types may form arbitrary axial sequences.
+
+\paragraph{The local quantum function.}
+To make the ordering unambiguous, encode kind, slot and three residues as a mixed-radix integer with radices $3,2^{14},17,17,17$ in that order, using $X,q,Z$ as kinds in the working basis. At each lower corner sort output cells by the underlying anchor, slot and ordered list of varying axes (empty for a vertex). Translate anchors relative to the block. In the exchanged step interchange $X,Z$ on entry and exit. Append the seed last at the coordinatewise floor of half the three lengths. A position without a qubit has a private field in the physical bank.
+
+Here is a finite evaluation rule for the active header. Check the central types, transverse types and residues and the quantum tests in its cube. Drop checks incident to qubits outside the supplied cube. Produce the first half-step on the radius-six cube around the intermediate position containing the query. In that cube keep the assigned numbers, omitting checks that refer out of it when forming incidences for the next step. Use the exchanged step to evaluate the queried site. Reject undefined or oversized outputs. In particular an active header must pass the indicated tests even on a patch containing only part of a block. One may intersect every carrier with the query box enlarged by one before finding the slot indices. A candidate fine cell of dimension $e$ in a layer of skeleton dimension $d$ is present exactly when it lies in the coordinate hull and at least $3-d$ of the axes outside its $e$ varying axes have listed coordinates. This follows by taking the smallest containing face of the unsubdivided grid. Read the rows of~\eqref{eq:rows} at those cells.
+
+For clarity about truncation, the containing input position of a fine anchor lies within two of any contributing layer's anchor, since the layer uses lists up to two incidences away. Determining that layer uses at most two more steps, and one more suffices to keep checks at the edge of that search. To identify a referenced slot also inspect a fine neighbour, moving its containing position by at most one. Hence radius six suffices for a half-step. The required intermediate cube enlarged by one lies in the central parent and its immediate neighbours because $h>14$. Radius twelve supplies their full tests. In particular the two evaluations of a slot across a block face agree. A site at a terminal parent has only the seed rule. All these instructions concern the primary data alone.
+
+\subsection{Markers}
+Use values $0,1,\gamma,\gamma^2,\gamma^3$, $\gamma=2^{1/4}$. A zero parent gives all zeros. For $i=0,1,2$ a parent $\gamma^i$ places $\gamma^{i+1}$ at $(0,0,0)$. A parent $\gamma^3$ places two units at $(0,0,0)$ and $(1,0,0)$. Set the other sites to zero.
+\begin{lem}[Marker sums]\label{lem:marker}
+The sum in a block is $\gamma$ times its parent marker.
+\end{lem}
+\begin{proof}
+The only split uses $\gamma^4=2$.
+\end{proof}
+
+\subsection{Three word planes}
+Let $W$ be the disjoint union of the integers from 0 through 255, the possible headers, and all nonempty lists of at most $d_I$ primary symbols. A basic symbol is $(p,X,Y,Z)$, with three words in $W$. These capital letters denote classical fields in this section. Terminal words are zero. A letter is exactly an $I$-array passing the primary tests and the following site and bond tests wherever their arguments are present. No extension to a global array is tested.
+
+In an active block, across an internal bond copy the two words tangential to the bond, meaning those indexed by the two unchanged offsets. At a site of offsets $(x,y,z)$ identify any two words whose offsets are equal. It follows that $X=w_x,Y=w_y,Z=w_z$ for one vector of words on the ordinary indices. At indices $\ge m$ force zero, including the extra slice. Here $m<b$ is the number of addresses in the following list.
+\begin{enumerate}[label=(\arabic*)]
+\item In lexicographic order of $u\in I$ allocate four input addresses per $u$. They contain the singleton list $(p_u)$ and the three words of the proposed parent basic symbol at $u$. Number the addresses from zero.
+\item Every subsequent address $l$ is a gate $(a,i,j)$ on earlier addresses. At offsets $(i,j,l)$ require $Z=G_a(X,Y)$. There is at most one such test per site. Force the $X$ word at the designated acceptance index to equal 1 and at the output index to equal the active header.
+\item At a positive block face normal to axis $i$, take the other axes $j,k$ in cyclic order. For each common patch position on that face's translated overlap, and each of its four fields, let $a$ and $a'$ be the input addresses in the left and right blocks. At tangential offsets $(a,a')$ compare the left word indexed by $j$ to the right word indexed by $k$. The offsets exist on both faces. These pairs of addresses depend only on $I$.
+\end{enumerate}
+Plane constancy uses just connected rectangular slices. The equality at equal offsets joins the three copies of each ordinary index. No word is shared inadvertently across a normal face.
+
+\paragraph{Gate tables.}
+The following list fixes the sixteen opcodes in order from 1. The first seven return zero, successor modulo 256, equality, conjunction, implication, the bit append $2a+[b=1]\pmod {256}$, and concatenation. Boolean truth means integer 1. Concatenation uses primary lists and returns zero on overflow. Next come the singleton test, the primary patch test on a full list, extraction of its output header, reading the existing header of a singleton, and the selector. Opcode 10 reads only the radius-12 cube of a full list, even on an auxiliary wire. Mixed modes in this cube give zero. A uniformly terminal cube gives the terminal header with the centre types. A uniformly active cube gives the active header with the centre marker, centre types and indicated cube data. The selector on a singleton returns the opcode scheduled at its offsets, or zero for terminal or unscheduled sites. The last four gates are the following predicates. Ill-typed arguments return zero. Unary gates ignore the second input.
+\begin{itemize}
+\item The site gate takes a singleton and an eight-bit mask giving, in order, the three zero tests, the three equalities $X=Y,Y=Z,Z=X$, then $X=1$ and $X=$ header. It requires exactly the padding, equal-offset and two designated-index tests specified above, or all three zeros in terminal mode. The scheduled gate equation is handled separately.
+\item The three bond gates take a pair of primaries and three truth bits. For a bond normal to $i$ the bits record the two tangential copy tests and the cross comparison from $j$ to $k$. At an internal active bond require both copy bits. At a face require the third bit if the index pair is prescribed. A terminal bond adds no test.
+\end{itemize}
+
+\paragraph{Generating the list.}
+Start with zero, then sixteen successors for the constants, and a running conjunction initially 1. Fold concatenation over the singleton inputs in site order, checking each singleton. At each proposed site compute its selector $t$. For \emph{each} opcode $a$ append the gates for
+\[
+                 [t=a]\ \Longrightarrow\ [G_a(X,Y)=Z].
+\]
+Conjoin all sixteen implications. Form the eight-bit mask by equalities and bit appends from zero and conjoin the site gate. For each positive bond present in the patch form the pair and the three-bit mask and conjoin its bond gate. Finally conjoin the primary patch test and give the extracted header its own address. The precise ordering of these instructions is given by the constructor in \texttt{planes.py}. In fact with $a=2R+1$ the count is
+\[
+             m=107a^3+27(a-1)a^2+19<200d_I+20.
+\]
+There are four inputs per site, seventeen constant gates, 103 instructions per site less the initial concatenation, nine per internal positive bond and three final instructions. Choose $b>200d_I+20$. To locate an individual gate, count the positive bonds in each prefix and bisect on its length. For lexicographic stride $d$ along an axis each period of $ad$ sites contributes the first $(a-1)d$ bonds. This gives the same list by random access (Appendix~\ref{finite}).
+
+This order avoids an equation for the gate tables. Write the instructions as triples of \emph{names and indices}, then fill the selector from those triples and the masks from the final addresses. An occurrence of the selector inside the sixteen alternatives is a single table lookup. No operation evaluates the circuit recursively. In particular the word alphabet contains lists of primary symbols alone, even though the input of the circuit describes entire basic symbols. Its bit length is $O_R(1+n)$ for fixed slot bounds. Neither compactness of the local tables nor efficient compilation is needed.
+
+\begin{prop}[Local rules]\label{prop:tiles}
+A collared active array has a unique block decomposition and yields matching parent letters. Conversely a matching patch inflates uniquely in its interior and the two operations are inverse there. The child quantum data are the full substitution of Section~\ref{substitution}. A missing box of radius at most $r$ in an otherwise regular grid admits a unique regular repair from its intact collar, allowing replacement throughout the box.
+\end{prop}
+\begin{proof}
+The three transversely copied counters determine the product blocks, including resets where adjacent lengths differ. In a complete block the plane rules supply exactly one vector. By induction in address order each noninput entry is its gate value. The sixteen implications test precisely the selected equation, vacuously at selector zero. The site and bond masks account for every other word test. Thus acceptance is equivalent to local legality of the parent letter, including the tests on its own auxiliary words. Its extracted header fixes the block lengths and all primary outputs. The face comparisons are exactly the overlap equalities. This proves recognition without having to infer a parent from its type word.
+
+Conversely set the inputs to a legal parent letter, evaluate the gates, pad and copy onto the planes. Primary outputs are forced. On neighbouring blocks the headers agree on the data used for common tests by parent overlap. In particular the type and length along a transverse axis agree, and the incident quantum lists come from the same collared calculation. Face tests hold by the shared input entries. Taking radius-$R$ windows now produces all child letters. Since $R\ll b$, this last operation needs at most the neighbouring blocks. Reading back recovers the same inputs. Inflating a terminal grid supplies regular examples.
+
+For repair, take an intact collar of width $4R+10$ in indices. For any basic position needed by a replacement letter, its reporters form a translate of $I$ with a smaller rectangular box deleted. This complement is the union of the surviving lower and upper slabs in each direction. Each direction has a slab, and slabs of different directions intersect. Hence all reports agree along nearest-neighbour paths. Each individual basic test has diameter at most two in each coordinate, including two checks meeting a common qubit. The centres reporting all its arguments form a box of widths at least $2R-1$, so some centre survives. The recovered basic array passes all tests, and its windows are the unique possible replacement. The same argument holds at each level because a verified parent is itself an overlap letter.
+\end{proof}
+
+The large repair collar is used in the child grid before division by $b$. Reading a parent needs its block, and computing a child letter uses a bounded number of parent positions independently of $R$. These are different radii. Only the latter enters the propagation constant in the next section.

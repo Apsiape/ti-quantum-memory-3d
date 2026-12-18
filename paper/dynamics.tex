@@ -1,0 +1,77 @@
+\section{Dynamics: proof of Theorem~\ref{thm:prep}}\label{dynamics}
+
+Throughout, $B$ runs over the jump operators $(e_{\iota,y})_\omega$ of~\eqref{eq:davies}, for all sites $y$ of the torus, all basis elements and all frequencies. By Lemma~\ref{lem:davies} there are $O(L^3)$ of them, with norms and rates bounded independently of $L$, and $|\omega|\le\omega_{\max}$.
+
+\begin{lem}[Jumps out of safe configurations]\label{lem:jumps}
+Let $\cfg$ be a safe configuration and $B=(e_{\iota,y})_\omega$ a jump. Then $B\Pi_\cfg$ maps into $\ran\Pp$, and $\mathcal I\Pp B\Pi_\cfg\mathcal I_\cfg^\dagger=I_2\otimes\mathsf M$ for an operator $\mathsf M$. The same holds for $B^\dagger=(e_{\iota,y})_{-\omega}$.
+\end{lem}
+
+\begin{proof}
+$H_L$ is scalar on each configuration, so the frequency projection only selects pairs of configurations: $\Pi_{\cfg'}B\Pi_\cfg=\Pi_{\cfg'}e_{\iota,y}\Pi_\cfg$ if $E_\cfg-E_{\cfg'}=\omega$ and zero otherwise. Proposition~\ref{prop:oneedit} applied to $e_{\iota,y}$ gives both claims, and the adjoint jump is again in the list, because both directions of every pair are present.
+\end{proof}
+
+Let $O$ be one of the operators $O_i$ of~\eqref{eq:O}. Then $[O,H_L]=0$ and $O^\dagger O=\Pp$.
+
+\begin{lem}[Every nonzero commutator block has a bad endpoint]\label{lem:commutator}
+For every jump $B$, the commutator $\Xi=[B,O]$ satisfies $\Xi\Ps=0$ and $\Ps\Xi=0$, and
+\[
+\Tr(\sigma\Xi^\dagger\Xi)\le(1+e^{\omega_{\max}})\norm\Xi^2\,\Tr(\sigma\Pb)\le C\,p\,L^3e^{-a_{k-2}/2}.
+\]
+\end{lem}
+
+\begin{proof}
+For $\psi\in\ran\Ps$, Lemma~\ref{lem:jumps} gives $B\psi\in\ran\Pp$ and $BO\psi=OB\psi$, since $I_2\otimes\mathsf M$ commutes with $\sigma_i\otimes I$; so $\Xi\Ps=0$. Applying the same to $B^\dagger$ and $O^\dagger$ (again an operator of the form~\eqref{eq:O}) gives $\Xi^\dagger\Ps=-[B^\dagger,O^\dagger]\Ps=0$, that is $\Ps\Xi=0$. Write $\Pi_{\rm out}=I-\Pp$. Since $O$ vanishes on $\ran\Pi_{\rm out}$ and maps into $\ran\Pp$, the block $\Pi_{\rm out}\Xi\Pi_{\rm out}$ vanishes. Hence
+\[
+\Xi=\Xi\Pb+\Pb\Xi\Pi_{\rm out},
+\]
+and since $\sigma$ commutes with these projectors the cross terms of $\Tr\sigma\Xi^\dagger\Xi$ vanish:
+\[
+\Tr(\sigma\Xi^\dagger\Xi)=\Tr(\sigma\Pb\Xi^\dagger\Xi\Pb)+\Tr(\sigma\Pi_{\rm out}\Xi^\dagger\Pb\Xi\Pi_{\rm out}).
+\]
+The first term is at most $\norm\Xi^2\Tr(\sigma\Pb)$. For the second, $O$ commutes with $H_L$, so $\Xi$ lowers the energy by exactly $\omega$ and $\Xi\sigma=e^{-\omega}\sigma\Xi$; exchanging the Gibbs weights of source and target costs at most $e^{\omega_{\max}}$:
+\[
+\Tr(\Pb\Xi\Pi_{\rm out}\sigma\Xi^\dagger\Pb)=e^{-\omega}\Tr(\Pb\sigma\Xi\Pi_{\rm out}\Xi^\dagger\Pb)\le e^{\omega_{\max}}\norm\Xi^2\Tr(\sigma\Pb).
+\]
+This estimate holds for coherent sums of transitions. Finally $\norm\Xi\le2\norm B$ and Lemma~\ref{lem:safe} bound $\Tr(\sigma\Pb)$. The bound cancels the possibly very small $p$.
+\end{proof}
+
+For the next lemma let $\ip XY_\sigma=\Tr\sigma X^\dagger Y$, let $\cL_L^\dagger$ be the Heisenberg generator, and $\cL_D^\dagger$ its dissipative part.
+
+\begin{lem}[Dirichlet form]\label{lem:dirichlet}
+$\cL_D^\dagger$ is self-adjoint for $\ip\cdot\cdot_\sigma$, it preserves the space of operators commuting with $H_L$, and for every $X$
+\[
+-\ip X{\cL_D^\dagger X}_\sigma=\frac12\sum_B\kappa(\omega)\,\Tr\big(\sigma[B,X]^\dagger[B,X]\big)\ \ge0 .
+\]
+On operators commuting with $H_L$ the Hamiltonian part of $\cL_L^\dagger$ vanishes, so there $e^{t\cL_L^\dagger}=e^{t\cL_D^\dagger}$.
+\end{lem}
+
+\begin{proof}
+Self-adjointness follows by moving each jump past $\sigma$, $\sigma B=e^{\omega}B\sigma$, and pairing opposite frequencies with $\kappa(-\omega)=e^{-\omega}\kappa(\omega)$ and $B_{-\omega}=B_\omega^\dagger$. The generator commutes with $X\mapsto[H_L,X]$ because each jump has a definite frequency, so it preserves the zero-frequency space. Expanding $\Tr\sigma[B,X]^\dagger[B,X]$ and using the same pairing, together with stationarity of $\sigma$ and the Lindblad product form of $\cL_D^\dagger$, gives the identity.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:prep}]
+Use the channels of Proposition~\ref{prop:qubit}. Each $O=O_i$ commutes with $H_L$, so by Lemma~\ref{lem:dirichlet} $\mathcal P_t=e^{t\cL_L^\dagger}$ acts on it as $e^{-t\mathcal G}$, where $\mathcal G=-\cL_D^\dagger\ge0$ is self-adjoint on the zero-frequency space. Summing Lemma~\ref{lem:commutator} over the $O(L^3)$ jumps,
+\[
+\ip O{\mathcal GO}_\sigma\le C_b\,p\,L^6e^{-a_{k-2}/2}.
+\]
+Let $\mathfrak m_O$ be the spectral measure of $\mathcal G$ in the vector $O$; its total mass is $\ip OO_\sigma=\Tr\sigma\Pp=p$. Since $1-e^{-t\vartheta}\le t\vartheta$ and $(1-e^{-t\vartheta})^2\le t\vartheta$ for $\vartheta\ge0$,
+\begin{equation}\label{eq:L2}
+\norm{(\mathcal P_t-I)O}_{\sigma}^2\le t\ip O{\mathcal GO}_\sigma\le p\,C_b\,t\,L^6e^{-a_{k-2}/2},
+\end{equation}
+\begin{equation}\label{eq:corr}
+0\le1-p^{-1}\ip O{\mathcal P_tO}_\sigma=p^{-1}\int(1-e^{-t\vartheta})\,d\mathfrak m_O(\vartheta)\le C_b\,t\,L^6e^{-a_{k-2}/2}.
+\end{equation}
+The normalized initial correlation equals one because $O^\dagger O=\Pp$, and no inverse power of $p$ survives.
+
+We compute the success contribution to the Bell overlap. By Proposition~\ref{prop:qubit} and the Pauli expansion of Section~\ref{setting}, $(\cE_L\otimes{\rm id})(|\Phi^+\rangle\langle\Phi^+|)=\frac1{4}\sum_i(2O_i\sigma/p)\otimes\overline{\sigma_i}$. Let $\cR_L^0(X)=\Tr_\cN(\mathcal I\Pp X\Pp\mathcal I^\dagger)$ be the trace-nonincreasing success branch of the recovery. Its Heisenberg dual maps $\sigma_i$ to $O_i$. Using $\Tr(\overline{\sigma_i}\,\overline{\sigma_j})=2\delta_{ij}$ and Hermiticity of $O_i$,
+\[
+\big\langle\Phi^+\big|(\cR_L^0\circ e^{t\cL_L}\circ\cE_L\otimes{\rm id})(|\Phi^+\rangle\langle\Phi^+|)\big|\Phi^+\big\rangle=\frac1{4p}\sum_{i=0}^3\ip{O_i}{\mathcal P_tO_i}_\sigma .
+\]
+By~\eqref{eq:corr} each normalized correlation is at least $1-C_btL^6e^{-a_{k-2}/2}$, and completing the decoder by the fixed output on failure only adds a nonnegative term. Hence
+\[
+1-F_L(t)\le C_b\,t\,L^6e^{-a_{k-2}/2}\qquad(t\ge0).
+\]
+Finally $k\ge(\log_bL)/3-1$ gives $a_{k-2}=A_0\gamma^{k-2}\ge A_0\gamma^{-3}L^{\log_b(\gamma)/3}=A_0\gamma^{-3}L^{\eta_{\rm p}}$, so $a_{k-2}/2\ge c_{\rm p} L^{\eta_{\rm p}}$ with $c_{\rm p}=A_0/(2\gamma^3)$. The preparation is the only conditioning, and the proof never asks a freely flipping control to remain fixed.
+\end{proof}
+
+The criterion tests coherence, including the $Y$ component and possible leakage, and no assumption about classical jump trajectories is used.

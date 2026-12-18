@@ -1,0 +1,36 @@
+\section{A local bath of fixed nonzero linewidth}\label{linewidth}
+
+\begin{prop}[Finite-resolution thermal contact]\label{prop:bath}
+For the full $H$ of Theorem~\ref{thm:E} the bath below couples through every onsite direction. It is primitive on each finite torus, preserves $\sigma$ exactly and obeys the required spatial bound uniformly in the interaction ball and temperature interval.
+\end{prop}
+
+The construction uses the coherent KMS correction of Chen, Kastoryano and Gily\'en \cite{CKG} and filtered jumps as in \cite{DLL,GCDK}. It is an engineered Markovian Gibbs sampler. We make no claim of a microscopic weak-coupling derivation.
+
+For each Hermitian member $A$ of a complete onsite basis take $z$ uniformly on $[-1,1]$, and let ${\rm ad}_H A=[H,A]$. Fix $a>0$ independent of size and use
+\[
+\begin{aligned}
+ J_z&=f_z({\rm ad}_H)A, & f_z(w)&=\exp(-a w^2-\beta w/4+izw),\\
+ M_z&=J_z^\dagger J_z, & B_z&=\tfrac i2\tanh(\beta\,{\rm ad}_H/4)M_z .
+\end{aligned}
+\]
+Use the sum of the averaged generators
+\[
+         -i[B_z,\cdot]+\mathcal D[J_z],\qquad
+ \mathcal D[J]\rho=J\rho J^\dagger-\{J^\dagger J,\rho\}/2
+\]
+on states, and include $-i[H,\cdot]$ once. Frequencies $w=E_i-E_j$ fix the sign convention. The filter has fixed width and the same jump combines frequencies coherently. In the gain terms their cross factor after the $z$-average is $f_0(w)f_0(w')\operatorname{sinc}(w-w')$, continuous and nonzero near the diagonal. Here $\operatorname{sinc} x=\sin x/x$, extended continuously at zero. These cross terms are absent from exact secularization.
+
+\begin{proof}
+Indeed $J_z\sqrt{\sigma}=\sqrt{\sigma}J_z^\dagger$. Writing $p_i$ for Gibbs eigenvalues, the dissipative contribution on $\sigma$ has entries $-(\sqrt{p_i}-\sqrt{p_j})^2(M_z)_{ij}/2$. $B_z$ has multiplier $(i/2)(\sqrt{p_j}-\sqrt{p_i})/(\sqrt{p_j}+\sqrt{p_i})$, and is Hermitian because the real ratio is antisymmetric. Writing $a_i=\sqrt{p_i}$, the commutator contributes $(a_j-a_i)(p_j-p_i)(M_z)_{ij}/[2(a_j+a_i)]$, cancelling the dissipator exactly. For primitivity, the Schwarz defect identity for a Heisenberg eigenoperator of imaginary eigenvalue, traced in the faithful $\sigma$, gives $\sum_A\int\|[J_z,X]\|_{2,\sigma}^2 dz=0$. Continuity gives every $z$. Linear independence of the finitely many exponentials on an interval and $f_0(w)>0$ imply that $X$ commutes with all components of every $A$, hence with the full onsite algebras. Only scalars survive, giving a one-dimensional fixed space and by duality just one stationary state. Finite-dimensional contractivity excludes peripheral Jordan blocks. This use of linear independence concerns the fixed algebra only. It places no size-independent lower bound on rates for resolving nearly equal frequencies.
+
+For spatial locality use the finite-range Lieb--Robinson estimate \cite{BHV}, in the form that a time-evolved local operator is approximable on its radius-$m$ enlargement with error $C|\mathrm{supp}|\,\|A\|e^{v_{\rm LR}|t|-c m}$, also bounded by $2\|A\|$. One can take the conditional expectation onto the enlargement. The Fourier kernel for $f_z$ has a uniform Gaussian envelope up to a bounded shift. Splitting at a small multiple of $m$ gives exponentially accurate local approximations to $J_z$, hence to $M_z$. For the correction use
+\[
+          \tanh(\beta w/4)=\frac4\beta\int_0^\infty
+                        \frac{\sin(tw)}{\sinh(2\pi t/\beta)}\,dt .
+\]
+This sine transform follows by the exponential series for $1/\sinh$ and the partial fractions of $\tanh$. To handle the origin, decompose $M_z$ by differences of local approximations into radius-$l$ terms of norm $C e^{-c l}$. On each the sine is bounded by $t\|[H,M_{z,l}]\|\le Ct(1+l)^3\|M_{z,l}\|$. For $l\le m/2$ on $0<t<1$ use this bound and the Lieb--Robinson error together, taking their geometric mean for the error after localization. The factor $t^{1/2}$ integrates against $1/t$. Between 1 and a small multiple of $m$ use the exponential spatial bound, and afterwards the exponential time tail. Terms $l>m/2$ already have an exponentially small sum including the polynomial. Thus $B_z$ also has exponential tails. The constants are uniform in $z$, in $\beta\in[1,2]$ and in the interaction ball.
+
+For each radius form the commutator and dissipator of the local approximants and telescope these maps. The successive differences annihilate $I$ in the Heisenberg picture. For example a map $X\mapsto U X V$ has completely bounded norm at most $\|U\|\|V\|$, so differencing a gain term costs at most the jump error times the sum of the two jump norms. The same estimate applies to the loss terms. The number of onsite directions is fixed. Averaging over $z$ preserves these bounds, and the finite-range commutator with $H$ adds only finitely many radii per site.
+\end{proof}
+
+Combining this construction with Lemma~\ref{lem:bare}, \eqref{eq:bellerror} and the sample estimate proves Theorem~\ref{thm:E}.\hfill$\square$

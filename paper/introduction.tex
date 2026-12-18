@@ -1,0 +1,174 @@
+\section{Introduction}\label{intro}
+
+Can a uniform three-dimensional material keep a quantum message for stretched-exponential time from equilibrium? We give one commuting interaction that does so on every sufficiently large cubic torus at one tuned positive temperature. The number of protected qubits grows as a power of the side length. A writer can start with a Gibbs sample, and a single recovery works throughout the storage interval.
+
+The restriction to Pauli checks matters. For a fixed periodic commuting Pauli family in three dimensions, a complete Davies bath with a positive rate floor bounds the storage time of a qubit by a constant independent of size when the averaged write is Gibbs \cite[Theorem~A]{Threshold}. Here a classical variable at each site controls the local quantum checks. For example, the controlled projectors $|0\rangle\langle0|\otimes(I-X)/2$ and $|1\rangle\langle1|\otimes(I-Z)/2$ commute even though their two data checks anticommute. The bath acts on the classical variables as well. A single common commuting Pauli family on the data need not describe the different layouts.
+
+\paragraph{Experiment.}
+Let $\Lambda_L=(\Z/L\Z)^3$ carry $\C^{d_{\rm s}}$ at each site. A material is a finite list of Hermitian terms on a fixed box, summed over all translates. It is commuting if all translates commute. Write $\sigma=e^{-\beta H}/\Tr e^{-\beta H}$. A channel $\cE_L$ writes a register of dimension $q=2^m$ to the torus. Only the torus evolves, by $\mathcal T_t$. A fixed channel $\cR_L$ returns the register. No key is retained and there is no intervention during storage. For one qubit $F_L(t)$ denotes the overlap with the initial Bell pair when one half passes through these channels and the other stays untouched.
+
+\begin{mainthm}[Storage from equilibrium]\label{thm:A}
+Fix a sufficiently large even $n$, and put $b=2^n$ and $\eta=1/(n+1/4)$. There is one finite-range translation-invariant commuting interaction of fixed finite local dimension at $\beta=1$ with the following property. For constants $c,C>0$ and every sufficiently large side $L$, there are time-independent channels for $m\ge cL^{3\eta/4}$ qubits, or any smaller register, with
+\begin{equation}\label{eq:headline}
+ \cE_L(I_q/q)=\sigma,\qquad
+ \sup_{0\le t\le\exp(cL^\eta)}
+ \|\cR_L\mathcal T_t\cE_L-{\rm id}_q\|_\diamond\le C e^{-cL^\eta}.
+\end{equation}
+This holds for the complete Davies--Metropolis bath~\eqref{eq:davies} and for any Markovian evolution fixing $\sigma$ whose generator is a sum of $O(L^3)$ uniformly bounded maps on balls of fixed radius.
+\end{mainthm}
+
+The diamond norm uses the trace norm without a factor of one half and allows a reference entangled with the whole message. Time-dependent generators are allowed with uniform bounds. Only the full generator must fix $\sigma$. The constants in the estimates may depend on these bounds. The interaction is tuned at one temperature. Its alphabet is enormous and the constants are nonquantitative. We claim no robustness to rounding, a temperature change or perturbation of this interaction. Neither channel has a complexity bound.
+
+\paragraph{How a register survives.}
+A good sample has a regular array at a coarse scale, although it can have many defects at finer scales. The choice of array can vary between samples. Each regular block supplies a free qubit, called a seed. A microscopic edit at a typical record leaves every selected coarse seed unchanged, including its correlations with a reference. The probability estimate has two parts. A finite family of paired interval types lets the hierarchy fit every large side. Each separated point on a surviving gap boundary forces two separated points one level below. This doubling makes a break anywhere on the torus unlikely enough to control the whole register. Figure~\ref{fig:step} illustrates the change of scale.
+
+\paragraph{A different material with a stability guarantee.}
+Theorem~\ref{thm:E} allows the Hamiltonian to cease to commute. Its time bound is a power of $L$.
+
+\paragraph{Local thermal dynamics.}
+For $H=H_0+V$ write $\sigma=e^{-\beta H}/\Tr e^{-\beta H}$. Allow any Markov semigroup with stationary state $\sigma$ whose Heisenberg generator $\mathcal L$ is a sum of maps on balls $B_m(x)$, $m=0,1,\ldots$, each annihilating $I$, with total completely bounded norm at each $(x,m)$ at most $C e^{-cm}$. A local map acts by the identity superoperator outside its ball. Only the sum need generate physical dynamics. Include any Hamiltonian part in this bound.
+
+\begin{thermal}[Thermal phase]\label{thm:E}
+Fix a finite perturbation range $r_{\rm p}$. There are a commuting material $H_0$ of fixed finite dimension and range and constants $\epsilon,\tau>0$ with the following property on every sufficiently large cubic torus. Take $1\le\beta\le2$ and any Hermitian translation-invariant interaction $V$ of range at most $r_{\rm p}$ with
+\[
+                 \sup_x\sum_{S\ni x}\norm{V_S}<\epsilon .
+\]
+For the local thermal dynamics above there are channels independent of storage time with
+\[
+  \cE_L(I_2/2)=\sigma,\qquad
+  \sup_{0\le t\le L^\tau}(1-F_L(t))=o(1).
+\]
+Alternatively, given a sample from any ensemble of states of mean $\sigma$, a fixed collective write and read attain $1-F_L(t)=O(L^{-\tau})$ simultaneously throughout the interval with probability $1-o(1)$ over the sample. This write has mean output $\sigma+o(1)$ in trace norm on $I_2/2$. The estimates are uniform for common locality bounds. There is such a bath with fixed nonzero linewidth, all onsite coupling directions, exponentially decaying spatial tails and a unique stationary state.
+\end{thermal}
+
+The perturbation range may include the entire range of the ideal interaction. The table of $V$ may vary with $L$ and may mix the letters coherently. The bath may vary in space and need not be reversible. The exact encoder may use $\sigma$. The sample procedure needs neither its matrix entries nor a description of the ensemble. Here \emph{thermal phase} means this operational property on an open set in the specified interaction space. The time exponent is $\tau=\log_{b_{\rm th}}(2^{1/4})/800$ for a very large fixed dilation $b_{\rm th}$.
+
+\paragraph{Exact frequency resolution and the tuned material.}
+For the tuned material use a Hermitian onsite basis $\{e_\iota\}$ orthonormal for $\langle X,Y\rangle=\Tr X^\dagger Y$. The Davies--Metropolis contact at inverse temperature one is
+\begin{equation}\label{eq:davies}
+\cL_L(\rho)=-i[H_L,\rho]+\sum_{y\in\Lambda_L}\sum_{\iota}\sum_{\omega}\kappa(\omega)\,\mathcal D\big[(e_{\iota,y})_\omega\big](\rho),\qquad \kappa(\omega)=\min(1,e^{\omega}),
+\end{equation}
+where $(e_{\iota,y})_\omega$ are the Bohr-frequency components of the onsite operator $e_{\iota,y}$ and $\mathcal D[X](\rho)=X\rho X^\dagger-\frac12\{X^\dagger X,\rho\}$ (Section~\ref{setting}). For the commuting material below the coupling basis spans the full onsite matrix algebra, including the classical controls. The coefficient of every jump is at least $e^{-\omega_{\max}}$, including at frequency zero. The common jump commutant is scalar. With $|\Phi^+\rangle=(|00\rangle+|11\rangle)/\sqrt2$ and the reference qubit untouched, the \emph{Bell overlap} is
+\begin{equation}\label{eq:bell}
+F_L(t)=\big\langle\Phi^+\big|\,(\cR_L\circ e^{t\cL_L}\circ\cE_L\otimes{\rm id})(|\Phi^+\rangle\langle\Phi^+|)\,\big|\Phi^+\big\rangle .
+\end{equation}
+The same formula applies to Theorem~\ref{thm:E} with the state generator $\mathcal L_*$.
+
+\paragraph{A prescribed preparation.}
+With the same tuned interaction one can instead fix a particular final layout. This gives a bound with perfect recovery at time zero.
+
+\begin{prepared}[Prepared sector]\label{thm:prep}
+For the interaction of Theorem~\ref{thm:A} under~\eqref{eq:davies} there are constants $C,c_{\rm p}>0$. For every sufficiently large integer $L$ there are qubit channels with
+\[
+1-F_L(t)\ \le\ C\,t\,L^6\exp\!\big(-c_{\rm p} L^{\eta_{\rm p}}\big)\quad\text{for all }t\ge0,\qquad \eta_{\rm p}=\tfrac13\log_b\big(2^{1/4}\big)>0 .
+\]
+In particular $\sup_{0\le t\le \exp(c_*L^{\eta_{\rm p}})}\big(1-F_L(t)\big)\to0$ for every fixed $0<c_*<c_{\rm p}$.
+\end{prepared}
+
+The terms are classically controlled Calderbank--Shor--Steane (CSS) projectors and diagonal classical energies; the integer $b$ is a fixed, very large power of four, so $\eta_{\rm p}$ is small. The theorem holds for every large side length, with no open boundary and no site-dependent coupling.
+
+The next results describe the preparation, its Gibbs weight and the full ground space.
+
+\begin{mainthm}[Gibbs weight of the chosen preparation]\label{thm:B}
+The channels of Theorem~\ref{thm:prep} can be chosen so that, for a projector $\Pp$ commuting with $H_L$ and equal to a sum of the joint projections resolving the onsite letters and the enabled row signs of \S\ref{sec:interaction}, every $\cE_L(\rho)$ is supported on $\Pp$ and $\cE_L(I/2)=\Pp e^{-H_L}/\Tr(\Pp e^{-H_L})$ is the Gibbs state conditioned on $\Pp$. For this choice there is $c_B>0$ with
+\[
+\frac{\Tr(\Pp e^{-H_L})}{\Tr e^{-H_L}}\ \le\ \exp\!\big(-c_BL^{2+\eta_{\rm p}}\big)\qquad\text{for all sufficiently large }L .
+\]
+\end{mainthm}
+
+\begin{mainthm}[One pure encoding suffices]\label{thm:C}
+For every $0<c'<c_{\rm p}/2$ and every sufficiently large $L$ there is an isometry $W_L:\C^2\to(\C^{d_{\rm s}})^{\otimes\Lambda_L}$, with range inside $\Pp$ and inside a single eigenspace of $H_L$, such that the encoding $\rho\mapsto W_L\rho W_L^\dagger$ with the recovery channel of Theorem~\ref{thm:prep} gives
+\[
+\sup_{0\le t\le\exp(c'L^{\eta_{\rm p}})}\big(1-F_L(t)\big)\ \le\ C\big(L^{10}e^{(2c'-c_{\rm p})L^{\eta_{\rm p}}}+L^{-1}\big).
+\]
+\end{mainthm}
+
+Theorem~\ref{thm:C} places the image in one eigenspace and makes no ground-state guarantee.
+
+\begin{mainthm}[Single-site errors on the full ground space]\label{thm:D}
+For every $L$ larger than the interaction range, the ground space of $H_L$, with projector $\Pi_{\rm gs}$, is one-dimensional, or there is an operator $X$ acting on a single site with $\Pi_{\rm gs}X\Pi_{\rm gs}\notin\C\,\Pi_{\rm gs}$. In particular the ground space is not a code that encodes a qubit and detects every single-site error.
+\end{mainthm}
+
+Theorem~\ref{thm:B} bounds the Gibbs probability of the selected sector. It gives no lower bound on the complexity of preparation. Theorem~\ref{thm:D} concerns the full ground space. 
+
+\paragraph{Two ways to use equilibrium.}
+Section~\ref{equilibrium} gives a near-linear time bound by looking near a prescribed point. Its global test on sides $S b^j$ already gives stretched-exponential time from equilibrium. Section~\ref{register} uses the paired lengths and the boundary estimate to reach all large sizes and a growing register.
+
+Exact resolution of distinct transition frequencies can itself obstruct storage. Section~\ref{resolution} gives arbitrarily weak site-dependent perturbations for which even the best channels have $F_L(t)\le(1+e^{-c_\beta L^3t})/2$ under the exactly resolved contact. The genericity argument leaves the fixed-range translation-invariant subspace open. Section~\ref{linewidth} explains how the finite-linewidth bath retains interference between transitions.
+
+\paragraph{Why the thermal bound persists.}
+In Theorem~\ref{thm:E} every local preference for a piece of the layout has to be paid for again at larger scales. We place finite fragments beside the continuing code so that the sum of \emph{any} short-range preference is constant up to boundary transfers. A separate adjustment fixes the number of free qubits. A positive expansion of the perturbed Gibbs weight introduces auxiliary marks. Two different repair rules let us estimate the probability of failure using the marks and read the qubit without them. This yields a small drift for three decoded Pauli operators even when the state has coherences between different layouts.
+
+\paragraph{Why the controls fluctuate.}
+A translation-invariant model can trivially store a bit if some control is frozen, or if the dynamics is not ergodic. For the tuned material neither happens. The coupling basis spans the full onsite matrix algebra, including the classical controls. The coefficient of every jump is at least $e^{-\omega_{\max}}$, including at frequency zero. The common jump commutant is scalar. The Gibbs state is faithful and is the unique stationary state on each finite torus (Lemma~\ref{lem:davies}). The lifetime comes from a balance of energy against entropy for the hierarchy's own defects, made exact by a static change of variables in the partition function. Nothing performs a block update in physical time, and the proof never asks a control to remain fixed.
+
+\paragraph{The prepared sector.}
+Figure~\ref{fig:step} illustrates the static change of variables. Three facts combine. First, in the code description of a perfect block, every degree of freedom except the parent qubits and one fresh local qubit can be removed by a local change of basis; even with a small interior puncture, local edits act only on discarded degrees of freedom, provided a sufficiently wide regular collar remains (Section~\ref{substitution}). Second, at each scale, widely separated small holes are repaired and summed over, and holes that cannot be treated that way become gaps between regular cells of the next scale. The cost assigned to a gap grows by the factor $\gamma=2^{1/4}$ per scale; we prove this with the quantum multiplicities included, so it holds also under preparation conditioned on a chosen final pattern (Sections~\ref{hamiltonian}--\ref{weights}). A contraction acts on an infinite-dimensional space of sequences of couplings. Only its zeroth component $f_0$ is the finite physical table that balances the statistical weights of the tiles (Section~\ref{table}). Third, at the next-to-last scale a single microscopic change still fits in a small box. If that scale was clean, the change disappears from the final description, including the stored qubit. Only a rare set of input configurations can therefore spoil a logical observable, and reversibility of the bath turns that estimate into a time bound (Sections~\ref{sector}--\ref{dynamics}).
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=.43cm,y=.43cm,font=\small]
+\fill[sea!6] (0,0) rectangle (8,8);
+\draw[sea!35,thin] (0,0) grid[step=1] (8,8);
+\fill[rust!80] (6,6) rectangle (7,7);
+\fill[rust!80] (1,1) rectangle (2,2);
+\fill[rust!80] (1,4) rectangle (2,5);
+\fill[rust!24] (4,0) rectangle (8,3);
+\fill[gray!55] (5,0) rectangle (7,2);
+\draw[rust!85] (4,0) -- (4,3) -- (8,3);
+\draw[sea!75] (0,0) rectangle (8,8);
+\draw[<->,thick] (1.5,2.08) -- (1.5,3.92);
+\draw (1.3,3) -- (-.6,3) node[left] {$d$};
+\node at (4,9.1) {level $j$};
+\draw[->,thick] (9.3,4) -- (12.7,4);
+\node at (11,5.1) {one step};
+\begin{scope}[shift={(14,0)}]
+\fill[sea!6] (0,0) rectangle (8,8);
+\fill[rust!24] (0,0) rectangle (8,4);
+\fill[rust!24] (0,4) rectangle (4,6);
+\draw[sea!60] (0,0) grid[step=2] (8,8);
+\draw[sea!75] (0,0) rectangle (8,8);
+\draw[rust!85,thick] (0,0) -- (8,0) -- (8,4) -- (4,4) -- (4,6) -- (0,6) -- cycle;
+\node at (3,3) {$G$};
+\draw[sea,very thick,fill=white] (6.5,6.5) circle (.23);
+\draw[sea] (6.7,6.7) -- (7.4,7.4) -- (8.6,7.4) node[right,text=black] {repaired};
+\node at (4,9.1) {level $j+1$};
+\end{scope}
+\end{tikzpicture}
+\caption{One static step, with distances and block factor shown schematically. The two dark holes at left are distinct components at distance $\ell<d\le Db$. A gap (pale shading) separates the grey terminal region from active cells. All three contribute to the outlined gap $G$ in~\eqref{eq:count}. The isolated hole at upper right is repaired and its fillings summed. Each interior parent block contributes one free seed to the trace. The cut retains the boundary factors.}\label{fig:step}
+\end{figure}
+
+\paragraph{Relation to previous work.}
+Table~\ref{tab:landscape} compares three-dimensional results. Balasubramanian, Davydova and Lin give a recursive three-dimensional construction with thermal encoding \cite[Thms.~1.1--1.2]{BDL}. Tensoring the input with their thermal ancillary state gives the full Gibbs state on maximally mixed input. Their layout varies in space. They discuss homogeneous non-stabilizer codes in \cite[\S1.3]{BDL}. The scale-eight construction \cite{Scale} treats their deterministic layout and leaves its perturbative stability open. Yuan gives near-optimal exponents for a designed layout and a thermal register write \cite[Thm.~11 and Eq.~(C3)]{Yua}. The Gibbs syndrome weights and uniform states within sectors give the Gibbs average there too. His Cartesian nesting \cite[Def.~35, \S IV]{Yua} and descent \cite{Yua2} underlie Section~\ref{substitution}. The separate layer-code result \cite{Yua3} concerns code parameters.
+
+Hayden's Part~I treats unperturbed thermal protection and zero-temperature perturbative stability \cite[Thm.~7.5]{Hay}. Joint stability has a separate public formalization. Part~II of the \href{https://github.com/pmhayden/passive-quantum-memory}{Lean development} states a theorem for general weak finite-range perturbations on a sequence of open boxes. Its fixed-temperature predicate bounds the perturbed Gibbs weight of failure and the Kubo--Martin--Schwinger (KMS) drift of decoded observables, with the indicated bath and Dirichlet-form hypotheses. See also \cite[\S8.2 and Appendix~A]{Hay}. We use the safe-space and Dirichlet-form viewpoint. Theorem~\ref{thm:E} restricts Hamiltonian perturbations to translates of a common table and gives a channel guarantee on all large cubic tori. None of these earlier lifetime conclusions is an input to the proof.
+
+\begin{table}[t]
+\centering\small
+\caption{Three-dimensional thermal storage results. ``Designed'' means that the code layout is written into spatially varying couplings.}\label{tab:landscape}
+\renewcommand{\arraystretch}{1.13}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.2\linewidth}>{\raggedright\arraybackslash}p{.36\linewidth}>{\raggedright\arraybackslash}p{.36\linewidth}@{}}
+\toprule
+Work & Interaction and geometry & Thermal statement\\
+\midrule
+Bravyi--Haah \cite{BH} & Translation-invariant cubic code & Lifetime lower bound for ground-space inputs in a temperature-dependent size window\\
+\addlinespace[3pt]
+Xu--Xu \cite{XX} & Translation-invariant stabilizer codes & Criterion for partial self-correction with a polynomial-time decoder\\
+\addlinespace[3pt]
+Balasubramanian--Davydova--Lin \cite{BDL} & Designed recursive CSS hierarchy & Stretched-exponential lifetime with a thermal ancillary state\\
+\addlinespace[3pt]
+Hayden \cite{Hay} and Part~II & Designed welded hierarchy on a sequence of open boxes & Part~II includes joint perturbative and thermal bounds for decoded observables\\
+\addlinespace[3pt]
+Yuan \cite{Yua} & Designed nested layout from a chosen code, $D\ge3$ & Lifetime with decoder-defined Gibbs syndrome initialization\\
+\addlinespace[3pt]
+Theorem~\ref{thm:E} & One homogeneous interaction and a ball of homogeneous perturbations, all large tori & Full Gibbs start, power law under local stationary dynamics, including a primitive finite-linewidth bath\\
+\addlinespace[3pt]
+Theorem~\ref{thm:A} & One commuting homogeneous interaction at a tuned temperature, all large tori & Stretched-exponential storage of a growing register with exact Gibbs average, including complete Davies contact\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Earlier proposals and obstructions include Yoshida's analysis of translation and scale symmetry \cite{Yos}, Haah's cubic code without string logicals \cite{Cubic}, its logarithmic barrier \cite{Barrier} and temperature-dependent size window \cite{BH}, Brell's fractal product codes \cite{Bre}, Michnicki's welded codes \cite{Mic} and their thermal analysis by Siva and Yoshida \cite{SY}, the proposals of Lin, Wang and Hsieh, which include a translation-invariant candidate \cite{LWH}, and cored product codes with finite-size evidence on a disordered construction \cite{RKTY}. Roberts and Bartlett rely on symmetry protection \cite{RB}; Guo uses selected qudit moves and allows the local dimension to grow \cite{Guo}. Stengele, Caha, Capel and Warzel prove rapid thermalization for the cubic code at every fixed positive temperature \cite[Thm.~1.1]{SCCW}. Yin, Li, Placke and Khemani prove mixing bounds for single-site heat-bath dynamics under a lower bound on redundancy size \cite[Thm.~1]{YLPK}. Liu, Ma and Fang study stable equilibrium storage for the four-dimensional toric code and related models, including a primitive quasi-local contact \cite[Prop.~S7]{LMF}. Yin et al.\ study perturbed stabilizer thermal phases with local removal hypotheses \cite{YLKR}. For autonomous and nonequilibrium memories see \cite{DST,DOA}. The tiling ingredient goes back to the fixed-point tiles of Durand, Romashchenko and Shen \cite{DRS}; a different four-dimensional quasicrystalline Gibbs construction is \cite{MT}. The polymer estimates use the Koteck\'y--Preiss criterion \cite{KP} and the tree bounds of Fern\'andez and Procacci \cite{FP}. Chesi, Loss, Bravyi and Terhal give a precedent for mixed thermal encoding into a logical tensor factor \cite[Thm.~1, \S6.1]{CLBT}. In Theorem~\ref{thm:B} that factor is supported only on the selected sector.
+
+\paragraph{Reading guide.}
+Section~\ref{setting} fixes conventions. The common quantum tools are in Section~\ref{substitution}. For the register theorem, Section~\ref{register} can be read directly using the local inverse, the component weight bound and the one-edit argument of Sections~\ref{hamiltonian}, \ref{weights} and~\ref{sector}. The alphabet and energy table are in Sections~\ref{tiles} and~\ref{table}. Sections~\ref{sector}--\ref{consequences} prove Theorems~\ref{thm:prep}--\ref{thm:D}. Section~\ref{equilibrium} gives the concentric readout argument and the special-period comparison. For Theorem~\ref{thm:E}, Section~\ref{balance} constructs the balanced material, Section~\ref{marked} estimates its equilibrium defects, and Sections~\ref{readout}--\ref{linewidth} give the channels and bath. The local cut and summation arguments used there are in Sections~\ref{hamiltonian}--\ref{weights} and~\ref{sector}. Section~\ref{resolution} proves the obstruction independently. Appendix~\ref{programs} gives finite examples.

@@ -1,0 +1,90 @@
+\section{The prepared sector and its qubit}\label{sector}
+
+\subsection{Periodic regular configurations}
+Let
+\[
+k=\big\lfloor(\log_bL)/3\big\rfloor,\qquad t_k=\frac{b^k-1}{b-1}=1+b+\dots+b^{k-1}.
+\]
+
+\begin{lem}[Every large side is allowed]\label{lem:periodic}
+For every sufficiently large $L$ there are integers $0\le n_{\td}<b^k$ and $N_k\ge n_{\td}$ with $N_kb^k+n_{\td}\,t_k=L$. Along each axis take a circular word of $N_k-n_{\td}$ intervals of type $\ta$ followed by $n_{\td}$ intervals of type $\td$, form the Cartesian terminal grid with its overlap letters, inflate it $k$ times by Proposition~\ref{prop:tiles}, and give every active row the eigenvalue $+1$. The result is a regular periodic microscopic configuration on $\Lambda_L$. Each forward step of Section~\ref{hamiltonian} through level $k-1$ applied to it has no gaps, its regular output is the intended parent, and every intermediate period in rescaled units tends to infinity with $L$.
+\end{lem}
+
+\begin{proof}
+Since $t_k\equiv1\pmod b$, the lengths $b^k$ and $b^k+t_k$ are coprime and $t_k$ is invertible modulo $b^k$; choose $n_{\td}$ with $n_{\td}t_k\equiv L\pmod{b^k}$ and put $N_k=(L-n_{\td}t_k)/b^k$. As $b^{3k}\le L$ and $t_k\le b^k$, we have $N_k\ge b^{2k}-b^k\ge b^k>n_{\td}$. The word has length $(N_k-n_{\td})l_k(\ta)+n_{\td}l_k(\td)=L$ by~\eqref{eq:lengths}, and the inflations realize it exactly by~\eqref{eq:L}. The configuration has no defects, so no step produces a hole, and the rescaled period at level $j\le k$ is at least $L/(2b^j)\ge b^{2k}/2$. There is no open boundary.
+\end{proof}
+
+\subsection{Conditioning on the top configuration}
+Let $Y_{\rm top}$ be the level-$(k-1)$ description of the configuration of Lemma~\ref{lem:periodic}: it is the first inflation of the terminal grid, with a fresh free seed in every block and no interacting parent data. Fix one block by any deterministic origin convention; its seed is the \emph{top seed}. The terminal mode is an allowed \emph{parent}, whereas a premature terminal region on the input side of a step is included in $\cU_*$.
+
+From now on we consider only configurations with nonzero projector. Let $\Pp$ be the sum of the configuration projectors $\Pi_\cfg$ of Section~\ref{sec:interaction} whose level-$(k-1)$ output is exactly $Y_{\rm top}$. Every such projector fixes all letters and all enabled row signs. The output fixes the classical data and the projector descriptions without measuring a free logical factor. Thus $[H_L,\Pp]=0$, and Lemma~\ref{lem:periodic} gives $\Pp\ne0$. Write
+\[
+\sigma=\sigma_L=\frac{e^{-H_L}}{\Tr e^{-H_L}},\qquad p=\Tr(\sigma\Pp),\qquad \sigma_{\rm p}=\frac{\Pp\sigma\Pp}{p}.
+\]
+At each backward step the residual configuration is uniquely specified (Proposition~\ref{prop:inversion}) and every collection in~\eqref{eq:gas} has the same next output. Call a configuration $\cfg$ with $\Pi_\cfg\le\Pp$ \emph{safe} if its level-$(k-2)$ description has no gaps at all, and let $\Ps\le\Pp$ be the sum of the safe configuration projectors and $\Pb=\Pp-\Ps$.
+
+\begin{lem}[Safe configurations]\label{lem:safe}
+For all sufficiently large $L$,
+\begin{equation}\label{eq:safe}
+\Tr(\sigma\Pb)\le p\,C_bL^3e^{-a_{k-2}/2}.
+\end{equation}
+\end{lem}
+
+\begin{proof}
+Conditional on the gap-free top output, the residual level-$(k-2)$ child is fixed by inflation, and a residual gap or terminal child there would force a gap at the top, by the cover property of $\gE'$. The only possible penultimate gaps are therefore the isolated insertions summed with that fixed residual child. By Lemma~\ref{lem:activity}, conditional on the residual configuration, an insertion anchored in a given unit box at level $k-2$ has probability at most $2e^{-a_{k-2}/2}$. There are at most $O_b(L^3)$ unit boxes in level-$(k-2)$ units. This is a statement about the initial distribution of configurations; it involves no conditioning of a trajectory on a future event.
+\end{proof}
+
+\subsection{The qubit factor}
+Each configuration $\cfg$ with $\Pi_\cfg\le\Pp$ has a canonical continuing qubit. Apply to its constrained space $\mathcal H_\cfg=\ran\Pi_\cfg$ the isolated-hole identifications of Lemma~\ref{lem:insertion} and Proposition~\ref{prop:inversion}(c) and the regular changes of variables of Section~\ref{sec:kept}, level by level, retaining the local multiplicities instead of tracing them, and finish with the top seed, keeping the other top factors as multiplicities. This gives a unitary
+\[
+\mathcal I_\cfg:\ \mathcal H_\cfg\to\C^2\otimes\cN_\cfg .
+\]
+Let $\mathcal I=\bigoplus_\cfg\mathcal I_\cfg:\ran\Pp\to\C^2\otimes\cN$, $\cN=\bigoplus_\cfg\cN_\cfg$, identifying the qubit factors, and for $i=0,1,2,3$ put
+\begin{equation}\label{eq:O}
+O_i=\mathcal I^\dagger(\sigma_i\otimes I_\cN)\mathcal I\quad\text{on }\ran\Pp,\qquad O_i=0\ \text{on }\ran(I-\Pp),
+\end{equation}
+so that $O_0=\Pp$. Each direct sum here runs over $\cfg$ with $\Pi_\cfg\le\Pp$.
+
+\begin{prop}[Encoder and decoder]\label{prop:qubit}
+In this identification $\mathcal I\sigma_{\rm p}\mathcal I^\dagger=\frac12I_2\otimes\tau$ for a state $\tau$ on $\cN$. The channels
+\[
+\cE_L(\rho_{\rm in})=\mathcal I^\dagger(\rho_{\rm in}\otimes\tau)\mathcal I,\qquad \cR_L(X)=\Tr_\cN\big(\mathcal I\Pp X\Pp\mathcal I^\dagger\big)+\Tr\big((I-\Pp)X\big)\,|0\rangle\langle0|
+\]
+satisfy $\cE_L(I/2)=\sigma_{\rm p}$, and $\cE_L(\sigma_i)=2O_i\sigma/p$. Each $O_i$ is block diagonal in configurations, commutes with $H_L$ and with $\sigma$, and $O_i^\dagger O_i=\Pp$.
+\end{prop}
+
+\begin{proof}
+$H_L$ is a scalar $E_\cfg$ on each $\mathcal H_\cfg$, so $\sigma_{\rm p}=\bigoplus_\cfg e^{-E_\cfg}\Pi_\cfg/(p\Tr e^{-H_L})$ is scalar on each configuration, and $\mathcal I\sigma_{\rm p}\mathcal I^\dagger=\frac12I_2\otimes\tau$ with $\tau=\bigoplus_\cfg 2e^{-E_\cfg}I_{\cN_\cfg}/(p\Tr e^{-H_L})$. Then $\cE_L(\sigma_i)=\mathcal I^\dagger(\sigma_i\otimes I)\mathcal I\cdot\mathcal I^\dagger(I\otimes\tau)\mathcal I=O_i\cdot2\sigma_{\rm p}=2O_i\sigma/p$. The remaining statements follow from block diagonality of $\mathcal I$ and unitarity of the Pauli matrices.
+\end{proof}
+
+Neither channel needs a stored history. The decoder selects $\Pp$ and outputs the fixed state on failure. On success it can resolve the current microscopic configuration, which determines its packing history. Discarding the configuration label implements the trace over the direct sum in $\cN$.
+
+\paragraph{The local maps, explicitly.}
+On a fixed configuration, compose the following maps in order at each level.
+\begin{enumerate}[label=(\roman*)]
+\item Repair each isolated box before the cut. Adjoin missing ordinary slots in their fixed states and keep the private registers. Apply the coherent $V$ of Section~\ref{sec:punctures} using $Q_\varsigma$ and $R_\varsigma^\dagger$. Restrict this map to the changed constrained space. Only then choose a basis of the local multiplicity $\ran D_{{\rm loc},i}$ of Proposition~\ref{prop:inversion}(c), including its syndrome and local seed data. No basis is chosen for a whole connected gap.
+\item Apply the fixed truncated Clifford stages once on the restored degrees of freedom. Undo the exchanged half-step first by Hadamard conjugation, then the ordinary half-step. In the ordinary coordinates the stages are the disjoint tree integrations, commuting controlled additions and disjoint layer changes of Section~\ref{sec:clifford}. Suppress individually fixed bits and move the free interior seeds and box multiplicities into $\cN_\cfg$, counting each seed once.
+\item At the cut keep each surviving spatial register and each remaining constraint individually, at its own location, for the next level.
+\end{enumerate}
+These local maps on a fixed configuration never apply a distant logical projector. The full recovery still selects $\Pp$. Measuring the syndrome labels and forgetting them at readout implements the same partial trace, since distinct labels are orthogonal. In the intertwinement proof we keep $V$ coherent.
+
+\subsection{The one-edit property}\label{sec:oneedit}
+Matrix elements of a local edit must transport the qubit factor; knowing that the dimensions of the fibres match would not suffice.
+
+\begin{prop}[One-edit property]\label{prop:oneedit}
+Let $\cfg$ be a safe configuration and $B$ an operator supported on one site, or on a fixed enlarged neighbourhood of one site within the edit radius used to choose $r$. For every configuration $\cfg'$ with $\Pi_{\cfg'}B\Pi_\cfg\ne0$:
+\begin{enumerate}[label=(\roman*)]
+\item $\Pi_{\cfg'}\le\Pp$;
+\item $\mathcal I_{\cfg'}\Pi_{\cfg'}B\Pi_\cfg\mathcal I_\cfg^\dagger=I_2\otimes\mathsf M$ for some operator $\mathsf M:\cN_\cfg\to\cN_{\cfg'}$.
+\end{enumerate}
+\end{prop}
+
+\begin{proof}
+A single local operator connects $\cfg$ only to configurations differing in the local labels and in rows within a fixed microscopic neighbourhood, because every unchanged disjoint row has the same eigenvalue across a nonzero matrix element. Resolve the output into configurations. Initially the map between the constrained spaces is the local operator with the changed local projectors applied, acting identically elsewhere on the common constraints; a local scalar or a projection on the classical data is harmless. The size of the initial neighbourhood is included when choosing $r$.
+
+\emph{Induction.} At each intermediate level compare the two descriptions and the compressed map. Away from a ball of fixed radius in current units, the spatial registers, slot identifications and constraints coincide, and the map is the identity on the regular degrees of freedom, with arbitrary action on multiplicities already factored out. Precisely, it is a sum of restrictions of operators supported in the ball, tensored with maps on discarded factors, between the current constrained spaces. Private factors still in a gap are assigned the original locations of their registers in rescaled coordinates. The support of the map includes every changed constraint; keep all output projectors that have changed or meet the support. The other projectors commute past the map and act as the identity on the constrained input. The same argument works at the input. Mutual commutation of the projectors prevents a cascade of overlapping projections.
+
+\emph{Quantitative slack.} The tests for overwriting small components explore only $O(r_0)$ to decide size and at most $Db+O(r_0)$ to decide isolation, so changed gap data can alter an overwrite only in that enlarged neighbourhood. Factorizations at common unaffected isolated boxes are taken identical on both sides. At a changed isolated box, $V$, its inverse and their restrictions use only $Q_\varsigma$, the local corrections and local factor maps, all supported within the box plus a bounded number of blocks. Common boxes outside the neighbourhood commute past the edit; boxes whose local factorization meets the support are included. Distinct such operations within one configuration are separated by $Db$, so their product on the input and then on the output adds at most two local propagation margins, independent of the number of boxes. The truncated Clifford stages and their inverses have bounded propagation (Section~\ref{sec:clifford}); insertions, removals and identifications of individual fixed or free bits are local; stages outside the enlarged support that are common to both configurations cancel or act identically on continuing factors. If two descriptions of the same local constrained space use different trees, Lemmas~\ref{lem:cleantree} and~\ref{lem:sametree} apply. A radius $u$ at the input therefore becomes at most $u/b+20D$ at the output, both for the support of the map and for all differences of the spatial data; for large $b$ the radius stays below $25D$ after rescaling a bounded input, and $50D$ is a uniform bound. Merging two large components never applies a map on all their qubits, because individual constraints and registers are kept at the cut.
+
+\emph{The penultimate level.} At level $k-2$, the source $\cfg$ is regular and active over the whole needed collar, because it is safe. The target differs only in a ball of radius below $25D$. Choose $M$ at the outset larger than a fixed packing constant times the volume of a ball of radius $500D$; then the possible new gaps of the target form one small isolated $\ell$-component, which filling repairs to the same regular array by uniqueness of repair (Proposition~\ref{prop:tiles}). If there is no gap and only the letters differ, the overlap property forces agreement in this box. For the quantum assertion, put both configurations in a common larger puncture of radius $O(r_0+100D)$, keeping all unchanged exterior constraints, and extend trees on a common avoiding mesh as in Lemma~\ref{lem:decomp}. In fact, by the choice of $s$ the whole varying ordinary support, all potentially missing rows and their parity images fit the small-mesh bound. The compressed operator between the two spaces is then the identity on the continuing parent space tensored with a map on local multiplicities; a changed private space is local here, and no bound on its dimension is needed. The fresh seeds at level $k-2$ are discarded, whereas the seed of level $k-1$ is the continuing qubit. On enlarging the box, extend each actual syndrome by zero on the newly omitted rows. Lemma~\ref{lem:sametree} compares the box and enlarged meshes on that sector, up to a phase on its label. Lemma~\ref{lem:cleantree} then allows the fixed clean frame. Thus the conclusion holds for the decoder on each configuration, also on coherent sums of sectors. All other isolated operations are common to both sides, and the parent descriptions, including the exterior decorations, coincide. Hence $\Pi_{\cfg'}\le\Pp$ and the restricted edit intertwines the two qubit algebras. The statement extends to superpositions by linearity; it never measures the stabilizer syndrome during storage.
+\end{proof}

@@ -1,0 +1,112 @@
+\section{Reading and writing without the auxiliary marks}\label{readout}
+
+A hole introduced by \eqref{eq:selection} is not measurable as such. Simply deleting the marks from a clustering algorithm need not preserve isolation. We compare two sets of geometric thresholds.
+
+\subsection{Two geometries}
+
+Use a second reduction on \emph{bare} configurations only. Denote it by $B_j$, with repaired array $Y^B_j$. Keep the same inflation and overlapping letters. Arrange the constants as follows.
+
+\begin{itemize}
+\item Choose decoding projection and isolation margins $P_B\gg C_0,\ D_B\gg P_B$. Choose the auxiliary $P$ much larger than $P_B+10$, and $D>100(D_B+P)$. Use the auxiliary $\ell,M,r_0$ of Section~\ref{marked}.
+\item For decoding take a grouping distance $\ell_B>1000(r_0+D_B+1)$, and a small-volume threshold $100M_B$ large enough for a ball of radius $100(r_0+100D_B+1)$ with thickening. Choose $r_B$ bounding the radii of all such small components by the same net argument with $\ell_B,M_B$. Increase it well above $r_0+100D_B$. Use boxes of radius $3r_B$ for this repair. Choose the overlap radius, puncture capacity and $b$ afterwards, in particular $b\gg R+r_B+\ell_B$. The cap on local exploration in the decoding search may depend on $M_B,\ell_B$. It is still $o(b)$ in this choice of constants. No weight contraction for this second geometry is required.
+\item Initially the bare deleted set is contained in the auxiliary one. In the latter include the full bare deletion collar even when there are no occupied anchors.
+
+\end{itemize}
+
+\begin{lem}[Comparison of the two repairs]\label{lem:containment}
+At every level the bare gap is contained in the auxiliary gap. On auxiliary ordinary cells the two placements and letters agree.
+\end{lem}
+\begin{proof}
+We compare only the ordinary geometry and labels. Private registers may differ. Containment and agreement hold initially. Suppose both hold at $j$. Around an isolated auxiliary component all bare gaps in it, if any, make \emph{one} small bare component by the choice of $\ell_B,M_B$. Indeed the diameter is at most $2r_0$ and the thickened volume is bounded by that of the containing ball. They are separated from every outside bare gap by more than $Db$. Thus the bare rule fills it. Take the common shell outside both rounded boxes, with room for the full reporter width. It exists because $R+r_B+r_0\ll b$. Both repairs recover the same array, since an intact common surrounding shell beyond both boxes forces agreement through the entire inner region. If there was no bare gap there, apply the same uniqueness with the already matching bare array. A bare repair elsewhere can differ from the common data only within $O(r_B+r_0+1)$ of a residual auxiliary gap. This includes any ordinary islands it overwrites. Outside that thickening the two repaired arrays agree and are filled wherever the auxiliary array is filled. Every auxiliary retained block, with the recognition collar and the bare projection margin, therefore occurs identically in the bare output. Here one uses $P>P_B+2C_0+10$ and $b\gg r_B+r_0$. This proves the induction. In particular \eqref{eq:localgap} holds for bare gaps under the \emph{physical} marginal of \eqref{eq:selection}.
+\end{proof}
+
+\subsection{The partial qubit and its local commutators}
+
+At level $k$ select a filled ball of a large fixed radius around the designated point. In its containing cell, with half-open ties, use the fresh qubit at that site of the level-$k$ complex. It is free there. The visible word determines the slot, and the extra bit is independent even when the rest is simulating a parent. Keep all multiplicities in the bare reduction as in Section~\ref{sector}. This gives a factor $\C^2\otimes\mathcal M$ on the orthogonal sum of accepted configuration spaces. Use a common computational frame. Write $P_{\rm acc}$ for its projector, $O_i$ for the three Paulis on this factor extended by zero, $O_0=P_{\rm acc}$. They commute with every bare configuration projector. Define the physical decoder by extracting the factor, returning $I_2/2$ on failure. Thus $\mathcal R^*(I)=I,\ \mathcal R^*(\sigma_i)=O_i$ for $i=1,2,3$, where $\sigma_i$ denotes a qubit Pauli.
+
+\begin{lem}[Support and one-sided commutation]\label{lem:bare}
+For $k$ sufficiently large with $k<H_*$ the following hold.
+\begin{enumerate}[label=(\alph*)]
+\item The $O_i$ are supported in a ball of radius $C b^k$.
+\item There is a good projector $P_{\rm g}\le P_{\rm acc}$, selecting bare configurations with a sufficiently large fixed clean margin at level $k-1$, such that for \emph{every} matrix $T$ supported on a ball of radius at most $b^{k/2}$,
+\begin{equation}\label{eq:oneway}
+                              [T,O_i]P_{\rm g}=0 .
+\end{equation}
+The margin at $k-1$ includes the entire acceptance boundary in child units, the isolation and cut collars, and every centre whose edit ball can meet the support in (a), together with the propagation margin. It is constant since $b$ is fixed.
+
+\end{enumerate}
+\end{lem}
+\begin{proof}
+Compare configuration matrix blocks of a local operator, as in Proposition~\ref{prop:oneedit} and Section~\ref{equilibrium}. Initially all differing letters, signs and changed constraints are confined to its support plus a fixed margin. At each step a ball of difference of radius $w$, including support of the map on surviving registers, grows to at most $w/b+C_*D_B$ in the new units, for a fixed constant $C_*$ (one may use 20 with the margins of Section~\ref{sector} or enlarge the bare grouping and volume thresholds accordingly). In detail, determining a small component needs only the capped search. Isolation adds $D_B b$, and projection adds $P_B b$. Changed coherent box identifications use a bounded number of blocks. Common ones away from the map cancel. Those meeting it add at most two propagation margins, one on each side, since boxes in one configuration are separated. The fixed truncated Clifford stages and chamber changes have bounded propagation in both directions. Include changed projectors and those meeting the map. Commuting unchanged projectors can be passed to the input or output, where they already hold. The spatial strip convention keeps individual registers even at a merger. Thus large remote components give no long-range basis change. This comparison holds for an arbitrary number of initial edited sites in the ball. Only the fixed repair boxes and the final compressed edit require puncture capacity.
+
+A sufficiently distant single-site matrix therefore has identical acceptance on both sides and misses the free factor, even if the test fails. The intertwining in all configuration blocks proves commutation with the exterior matrix algebra, which proves (a). For (b), by $k-1$ the initial contribution to the radius is $O(b^{1-k/2})$, so the difference is in a ball of radius at most $50D_B$ for large $k$ with the above constants. For an edit meeting the support in (a) this ball lies well inside the chosen good collar. Any new gaps there form one small isolated component. Unique repair returns the source letters. If no gap arose the same uniqueness holds. Place both maps in one enlarged puncture containing the difference, with the unchanged exterior constraints. By the small-puncture identity of Lemmas~\ref{lem:decomp}--\ref{lem:sametree} the restricted map is identity on the full virtual continuing space times a multiplicity map. The frame comparison uses the actual syndrome extended by zero, so this conclusion holds for the decoder fixed before the edit. The subsequent chamber and real eliminations therefore preserve the chosen parent qubit. All acceptance data coincide. Resolving the target configurations proves \eqref{eq:oneway}, also when a superposition changes syndromes. Edits wholly outside the support commute already.
+\end{proof}
+
+In particular, under the \emph{perturbed} state, \eqref{eq:localgap} gives
+\begin{equation}\label{eq:good}
+              q_L=\Tr \sigma(I-P_{\rm g})
+                \le C\big(L^{-\theta}+e^{-c a_{k-1}}\big).
+\end{equation}
+There is no assumption that $\sigma$ commutes with $P_{\rm g}$.
+
+Set
+\[
+          k=\lfloor(\theta/100)\log_b L\rfloor,\quad r=b^k,\quad
+          T_L=L^{\theta/100},\quad \tau=\theta/100 .
+\]
+Then $q_L=O(L^{-\theta})$, since $a_{k-1}$ grows as a positive power. The exponents are deliberately conservative. For an observable write $\|A\|_{2,\sigma}^2=\Tr \sigma A^\dagger A$.
+
+\subsection{Small drift and approximate symmetry}
+
+Each local summand of the Heisenberg generator with radius at most $\sqrt r$ vanishes on $O_i$ after right multiplication by $P_{\rm g}$. Indeed a local linear map is a sum $A\mapsto\sum_\alpha U_\alpha A V_\alpha$ with local matrices. Move $O_i$ past each $V_\alpha$ on that projector by \eqref{eq:oneway} and use $\sum U_\alpha V_\alpha=0$. For its output $X=X(I-P_{\rm g})$ we have $X^\dagger X\le\|X\|^2(I-P_{\rm g})$ without commuting the state through the projector. Use the norm bound on the \emph{map} itself. This avoids any dimension factor from the matrix expansion. For a disjoint support the summand vanishes identically. Summing over the $O((r+m)^3)$ relevant centres at each radius gives
+\begin{equation}\label{eq:drift}
+ \|\mathcal L O_i\|_{2,\sigma}\le C r^3\sqrt{q_L}+C e^{-c'\sqrt r}=:\Delta_L,
+ \qquad \|\mathcal L O_i\|\le C r^3.
+\end{equation}
+The same reasoning for the Hamiltonian alone gives
+$\|[H,O_i]\|_{2,\sigma}\le C r^3\sqrt{q_L}$. A unital completely positive map preserving $\sigma$ in the dual contracts this weighted norm by Schwarz. Hence
+\begin{equation}\label{eq:semigroup}
+              \|e^{t\mathcal L}O_i-O_i\|_{2,\sigma}\le t\Delta_L.
+\end{equation}
+
+Write $d_L=C r^3\sqrt{q_L}$. Then $\|[\sigma,O_i]\|_1\le\beta d_L$ after increasing $C$. Indeed use the integral of $-\beta\sigma^s[H,O_i]\sigma^{1-s}$ for $0\le s\le1$. Both endpoint trace norms are at most $d_L$ by Hilbert--Schmidt Cauchy--Schwarz and anti-Hermiticity. The same bound in the strip follows by three-lines against an arbitrary contraction, since imaginary powers are unitaries. In particular $|\Tr \sigma O_i|=O(d_L)$ for $i>0$ by taking the expectation of a commutator of the other two Paulis. This controls coherence without making a syndrome measurement.
+
+\subsection{Exactly thermal encoding}\label{exact}
+
+For $i>0$ put $U_i=O_i+I-P_{\rm acc}$, a Hermitian unitary. The previous bound also holds up to a constant for $U_i$, using $O_0$. By the Powers--St\o rmer inequality applied to $\sigma,U_i\sigma U_i^\dagger$,
+\[
+       \|[\sqrt\sigma,O_i]\|_2=O(\sqrt{d_L}+\sqrt{q_L})
+\]
+in unweighted Hilbert--Schmidt norm. For the removed complement use $\|(I-P_{\rm acc})\sqrt\sigma\|_2\le\sqrt{q_L}$.
+
+For the inequality used here, let $D=\sqrt A-\sqrt B$ for $A,B\ge0$. Contract $A-B=\sqrt A D+D\sqrt B$ against $\operatorname{sign}D$. In the eigenbasis of $D$ the two diagonal entries of the roots sum to at least their absolute difference $|D_i|$. Hence $\|A-B\|_1\ge\sum_i|D_i|^2$.
+
+Put the reference first and transpose in its computational basis. Consider the normalized Choi state
+\[
+ \omega=\tfrac12\left(I_2\otimes\sigma+
+        \sum_{i=1}^3\sigma_i^{\mathsf T}\otimes\sqrt\sigma O_i\sqrt\sigma\right).
+\]
+It is positive by applying $\mathrm{id}\otimes\mathcal R^*$ to the Bell projector and sandwiching by $I\otimes\sqrt{2\sigma}$. Its material marginal is $\sigma$. Its reference marginal $\rho$ differs from $I_2/2$ by $O(d_L)$. To enforce the exact channel condition take $s=2\|\rho-I_2/2\|$ and use
+\[
+ \widehat\omega=\frac{\omega+[(1+s)I_2/2-\rho]\otimes\sigma}{1+s}.
+\]
+The larger eigenvalue of $\rho$ is $(1+s)/2$, so the correction is positive. Its reference-side factor has trace $s$. The two marginals after division are exactly $I_2/2$ and $\sigma$. Define $\mathcal E$ by this normalized Choi state. It requires no purification held through storage. In particular the normalization does not implicitly postselect an input.
+
+For $\omega$ the decoded overlap is
+\[
+ \tfrac14\left(1+\sum_{i=1}^3
+       \Tr \sqrt\sigma O_i\sqrt\sigma\, e^{t\mathcal L}O_i\right).
+\]
+Replacing the sandwich by $\sigma O_i$ costs $O(\sqrt{d_L}+\sqrt{q_L})$ per term by the Hilbert--Schmidt bound and operator norm contractivity. Equation \eqref{eq:semigroup} then gives $\Tr \sigma P_{\rm acc}+O(t\Delta_L)$ per term. The correction of the marginal costs $O(d_L)$ in overlap. Thus uniformly for the full interval,
+\begin{equation}\label{eq:bellerror}
+          1-F_L(t)\le C\big(\sqrt{d_L}+\sqrt{q_L}+T_L\Delta_L\big)=o(1).
+\end{equation}
+In particular this proves the claim for an unknown qubit, as tested by its entanglement with an inaccessible reference.
+
+\subsection{Starting with an actual thermal sample}
+
+Give the writer a material sample, independent of the input and reference, from an arbitrary ensemble of mean $\sigma$. Test only $P_{\rm acc}$, exchange the input with the displayed factor on acceptance and discard the old qubit. On failure discard the input and leave the projected sample. This single preparation procedure works for typical samples of \emph{any} ensemble with mean $\sigma$, with one decoder for every sample and time. Its averaged maximally mixed output is within $o(1)$ in trace norm of $\sigma$. Section~\ref{exact} supplies exact equality separately.
+
+In fact the mean Bell state after this write has reference identity coefficient $\bar\sigma$, the pinching into success and failure followed by the Pauli twirl on the accepted factor. Its other coefficients are $\bar\sigma O_i$ in the same expansion as $\omega$. Pinching costs $O(\sqrt{q_L})$ by Cauchy--Schwarz on the off-diagonal blocks, and twirling costs $O(d_L)$ by the commutators with $U_i$. The twirl makes $\bar\sigma$ a product with $I_2/2$ on the accepted factor. Hence replacing $\bar\sigma$ by $\sigma$ in each mean Pauli correlation costs $O(\sqrt{q_L}+d_L)$. Thus at each time the mean infidelity is at most $C(\sqrt{q_L}+d_L+T_L\Delta_L)$ by \eqref{eq:semigroup}. No choice of the initial ensemble or of a basis of an energy eigenspace enters this estimate.
+
+For every normalized input sample the fidelity is $C r^3$-Lipschitz by the operator norm part of \eqref{eq:drift} and the Bell expansion. Use a time net of spacing $L^{-\theta/100}/(1+C r^3)$ with $O(L^{5\theta/100})$ members. In fact $d_L=O(L^{-47\theta/100})$ and $T_L\Delta_L=O(L^{-46\theta/100})$. The mean bound is $O(L^{-46\theta/100})$. Markov's inequality and the union bound show that except on probability $o(1)$ the error is $O(L^{-\theta/100})$ throughout. The exceptional probability is $O(L^{-40\theta/100})$. This includes sampling an energy eigenvector with its perturbed thermal law. The exchange is performed only at the write.

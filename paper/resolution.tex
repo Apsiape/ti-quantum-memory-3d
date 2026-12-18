@@ -1,0 +1,60 @@
+\section{What exact frequency resolution can destroy}\label{resolution}
+
+\begin{thm}[An obstruction for inhomogeneous perturbations]\label{thm:obstruct}
+Let a fixed finite-range material have onsite dimension $d\ge2$ and strength at most $J_0$. For each $\varepsilon>0$ there is a single choice of site-dependent onsite and nearest-neighbour perturbations of strength below $\varepsilon$ such that, for all large $L$ and every fixed $\beta>0$, the exactly resolved Davies--Metropolis bath of the perturbed Hamiltonian gives
+\[
+        F_L(t)\le \tfrac12(1+e^{-c_\beta L^3t}),\qquad t\ge0,\quad c_\beta>0 .
+\]
+The bound holds for all encoding and recovery channels even with knowledge of the Hamiltonian and the readout time. Only the reference is kept outside the material.
+\end{thm}
+
+Let $N=L^3$. Here local strength means the bound $\sup_x\sum_{A\ni x}\|h_A\|\le J_0$. Restrict the field to the representatives $[0,L)^3$. Index an edge by its positive-direction starting site and wrap its endpoint. The unperturbed terms are translation invariant. Our argument uses just the interior edges for a polynomial witness.
+
+Use a Hermitian Hilbert--Schmidt orthonormal basis $e_\alpha$ on each site, $\Tr (e_\alpha e_\nu)=\delta_{\alpha\nu}$. A fixed rescaling changes only time units. An identity direction may be removed. For the \emph{perturbed} finite-volume $H$ let
+\[
+ B_{x\alpha\omega}=\sum_{E'-E=\omega}\Pi_E e_{\alpha,x}\Pi_{E'},\qquad
+ r(\omega)=\min(1,e^{\beta\omega}).
+\]
+The generator on states is $-i[H,\cdot]+\sum r(\omega)\mathcal D[B_{x\alpha\omega}]$, where $\mathcal D[B](\rho)=B\rho B^\dagger-\{B^\dagger B,\rho\}/2$. Each distinct signed frequency has its own jump channel. The definition makes sense also for noncommuting $H$.
+
+\subsection{A nonresonant chain in any local dimension}
+
+Call a spectrum separated if the sums $E_a+E_b$, $a\le b$, are distinct, including repeated indices. This implies simplicity and uniqueness of every nonzero directed difference. The chain argument is in the spirit of Huang \cite[Appendices~B and C.2--C.3]{Hua}, who also discusses qudits. Here is a first-order proof.
+
+Induct on chain length, maintaining a separated spectrum and a Hermitian observable $R$ on the last site whose expectations $r_i$ in the eigenvectors are distinct. At one site take energies $3^a$, $0\le a<d$, and any distinct diagonal entries for $R$. Append a site with onsite term $sB$, $B_{aa}=3^a$, and then add $uR\otimes D$. Choose $s>0$ outside a finite exceptional set. Before turning on $u$, energies are simple and equal pair sums must have the same unordered old indices and the same unordered new indices. The only nontrivial collisions are the two matchings of a rectangle $(i,j)\times(a,b)$, $i\ne j,\ a\ne b$.
+
+Take $D$ with diagonal $a+1$ and off-diagonal ones between 0 and every other index only. The pair-sum difference splits to first order by $(r_i-r_j)(D_{aa}-D_{bb})\ne0$. Use $D$ itself as the next endpoint observable. In state $(i,a)$ its expectation is
+\[
+ D_{aa}+\frac{2u r_i}{s}\sum_{b\ne a}\frac{|D_{ab}|^2}{3^a-3^b}+O(u^2).
+\]
+Only equal old indices enter this derivative since the observable is onsite. The sum is negative for $a=0$ and positive otherwise. Thus all expectations are distinct for sufficiently small nonzero $u$, and all pair sums are separated. This proves the induction.
+
+The discriminant of $H\otimes I+I\otimes H$ restricted to the symmetric square is a homogeneous polynomial in the real Hermitian coordinates. On every torus an open nearest-neighbour path through the sites exists by reversing successive traversals of rows and layers. The construction on that path gives a witness $W$ in the perturbation span with nonzero discriminant. Even at any fixed offset $H_0$, the polynomial on $H_0+tW$ has that nonzero leading coefficient. Its zero set in the full perturbation space is Lebesgue null. Draw independent real coefficients uniformly in small open intervals on the infinite array of sites and directed positive edges, in a fixed Hermitian basis, so the sum of norms at each site is less than $\varepsilon$. On each finite restriction the bad event has probability zero. A countable union gives one choice working at every size, independently of $\beta$. This argument makes no genericity assertion inside the subspace of strictly translation-invariant finite-range perturbations.
+
+\subsection{One resolved energy-changing jump suffices}
+
+Set $J=J_0+\varepsilon$. For any energy eigenvector $|a\rangle$ with onsite reduced state $\rho_x$, completeness gives
+\[
+ \sum_\alpha\sum_{b\ne a}|(e_{\alpha,x})_{ba}|^2
+ = d-\Tr (\rho_x^2)\ge d-1 .
+\]
+Indeed $\sum_\alpha e_\alpha^2=dI$ and the sum of squares of expectations is the purity. Moreover
+\[
+ \sum_{\alpha,b}|E_b-E_a|^2 |(e_{\alpha,x})_{ba}|^2
+ =\sum_\alpha\|[H,e_{\alpha,x}]|a\rangle\|^2\le 4d^2J^2 .
+\]
+Take $K=1+4dJ/\sqrt{d-1}$. At least $(d-1)/2$ of the weight is in $0<|\omega|\le K$. Thus
+\[
+ D_*=\sum_{x,\alpha,\omega\ne0}r(\omega) B_{x\alpha\omega}^\dagger B_{x\alpha\omega}
+ \ \ge\ N c_\beta I,\qquad c_\beta=(d-1)e^{-\beta K}/2.
+\]
+The second-moment bound puts at most $4d^2J^2/K^2$ outside the band. The operator bound holds because each nonzero jump in this sum is a scalar multiple of a single matrix unit by separation, so $D_*$ is diagonal. Delete the gain terms of all energy-changing jumps from the generator, keeping the loss terms, zero-frequency dynamics and Hamiltonian. The resulting completely positive trace-nonincreasing evolution has trace derivative $-\Tr (D_* \rho)$ on the surviving branch, also with a passive reference. Its weight is at most $e^{-Nc_\beta t}$. In the remaining terms of the first-jump expansion, the first resolved energy-changing jump makes the joint state separable across reference and material. Subsequent operations on the material preserve this. A separable two-qubit state has Bell overlap at most $1/2$. Hence
+\[
+                    F_L(t)\le (1+e^{-Nc_\beta t})/2 .
+\]
+
+The same estimate applies with a uniform positive lower frame bound and a common positive rate floor on each bounded frequency band. Apply the frame bound to the transition functionals in the band obtained for the orthonormal basis, adjusting $c_\beta$ accordingly. This proves Theorem~\ref{thm:obstruct}.\hfill$\square$
+
+\paragraph{A homogeneous variant with growing ranges.} If perturbations must be translation invariant but may have exponentially decaying tails, the same conclusion holds for the convention that omits cubes too large to embed and retains side $L$ cubes on side $L$. For every cube side $m$ allow an independent Hermitian matrix on the cube, summed over translates, in a norm ball of radius $\varepsilon e^{-a m}/(C m^3)$ with $C$ sufficiently large. The strength, even with a smaller exponential weight, is small. On the $m$-torus the side $m$ term spans the entire translation commutant by group averaging. Translations commute, so assigning separate powers of three in a joint eigenbasis supplies a witness there. Condition on smaller sides and repeat the null-set proof. This variant uses a single infinite interaction and does not establish the same result for strictly finite-range homogeneous perturbations.
+
+The rank-one argument used the actual jump channels. Splitting a degenerate jump into separate transitions changes its gain term. Even with separated frequencies, the Gram matrix of two normalized frequency labels in Section~\ref{linewidth} has smaller eigenvalue $1-|\operatorname{sinc}(w-w')|$. It tends to zero as the separation vanishes. Linear independence in finite volume gives no uniform rate of separately resolved transitions. Conversely, exact secularization of a noncommuting Hamiltonian need not have the spatial decomposition used to obtain~\eqref{eq:drift}.

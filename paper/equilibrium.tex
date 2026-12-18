@@ -1,0 +1,156 @@
+\section{The full Gibbs ensemble of the tuned material}\label{equilibrium}
+
+\begin{thm}[Thermal writing at an intermediate scale]\label{thm:full}
+For the material and contact of Theorem~\ref{thm:prep} there are channels with
+\[
+ \cE_L(I_2/2)=\sigma_L,\qquad
+ \sup_{0\le t\le c_* L/(\log L)^2}(1-F_L(t))=o(1)
+\]
+for a fixed $c_*>0$. In particular this holds through $L^{1-\nu}$ for every fixed $0<\nu<1$. With probability tending to one, a single configuration drawn from the full Gibbs law works for this entire interval, with its other degrees of freedom thermally mixed.
+\end{thm}
+
+The rare event in Theorem~\ref{thm:B} fixes a whole top pattern. Here we ask for a regular neighbourhood of one prescribed point. A local change at the edge of that neighbourhood can invalidate the test. We compare two concentric tests and bound how quickly their edges can affect the same correlation.
+
+\subsection{A pressure comparison at intermediate depth}
+Use the deterministic arrays $X_j$ and repaired children $Y_j$ of Proposition~\ref{prop:inversion}. In units $b^j$ put $V_j=(L/b^j)^3$. Recall $\gamma=2^{1/4}$, $a_j=A_0\gamma^j$, $\alpha=b^{-2}$ and $1<\mu<\gamma$. The regular log marker is $-\alpha a_j\zeta$ including near gaps. The pure and tail sums together have absolute value at most $C_b V_j(1+\mu^j)$ by Propositions~\ref{prop:recursion} and~\ref{prop:table}. We use the joint weight, including the quantum trace. Fix $0<\nu<1$.
+Take
+\[
+ k=\lfloor(1/2-\nu/4)\log_b L\rfloor,\qquad h=\lfloor(1/2-\nu/8)\log_b L\rfloor .
+\]
+All relevant periods in rescaled units diverge. The use of distinct depths is important. We need local regularity at $k$, with an inexpensive comparison configuration at $h$.
+
+Let
+\[
+                Q_k=\sum_{F\text{ in }X_k}m(F)+\alpha\sum_{\rm regular}\zeta .
+\]
+Write $Z_k$ for the exact transformed partition sum. Any common scalar normalization cancels below. At $V=V_k$,
+\begin{equation}\label{eq:moment}
+ \log\sum_{X_k}{\rm wt}(X_k)\,e^{a_k Q_k}
+                     \le C_b V(1+k+\mu^k).
+\end{equation}
+Partition the torus into $O(V)$ boxes of side at most one. Each contains at most a fixed number of regular corners, by disjoint interiors and the lower side bound. Specify the corners on the $b^{-k}$ mesh and the finitely many letters. This costs $\exp[C_b(1+k)V]$ choices and fixes the gap shapes by complementation. The trace is at most the dimension of the regular bank, $\exp(C_bV)$, times the private dimensions. Bound the tail \emph{before} summing the decorations. The gap bounds cancel the first part of the tilt, and the marker weights cancel the second. This proves \eqref{eq:moment} without interchanging an exterior supremum and a decoration sum.
+
+For a lower bound let $B=b^h,\ t_h=(B-1)/(b-1)$. Choose $0\le n<B$ with $n t_h=L\bmod B$ and $m=(L-nt_h)/B$. This works since $\gcd(B,t_h)=1$ and $L/B^2\to\infty$ gives $m\ge n$. Use $m-n$ lengths $B$ and $n$ lengths $B+t_h$ on each axis of a terminal grid and inflate $h$ times, as in Lemma~\ref{lem:periodic}. At level $k$ this gives a gap-free configuration with nonzero trace, hence trace at least one. It has total marker $\gamma^{h-k}m^3$ by Lemma~\ref{lem:marker}. Since $m\le L/b^h$, this is at most $V(\gamma/b^3)^{h-k}$. Its transformed weight \emph{already sums over} the lower insertions. A single microscopic weight would omit the entropy of the summed insertions. Thus
+\begin{equation}\label{eq:terminalbound}
+ \log Z_k\ \ge\ -C_b V(1+\mu^k)
+                    -\alpha a_k V\,(\gamma/b^3)^{h-k}.
+\end{equation}
+Apply Jensen to the log moment from \eqref{eq:moment}--\eqref{eq:terminalbound}. We obtain
+\begin{equation}\label{eq:density}
+ \frac{\mathbb E_{\sigma_L} Q_k}{V}
+ \le C_b\frac{1+k+\mu^k}{a_k}+\alpha(\gamma/b^3)^{h-k}
+ =:\delta_L=O(L^{-\xi})
+\end{equation}
+for some $\xi>0$, reducing $\xi$ to absorb the logarithm. This controls the fraction of bad cells.
+
+Fix a large constant $R_*$ in level $k$ units. Let $P$ select configurations for which the ball of radius $R_*$ around a fixed physical unit-cell centre is filled and active at that level. Thickening the gaps by $R_*+2$ costs at most $C_{R_*}\sum m(F)$ by a unit net. Thickened terminal cells cost at most $C_{R_*}\sum\zeta$. Translation covariance and averaging over physical lattice centres now give
+\begin{equation}\label{eq:bulk}
+                       p=\Tr (\sigma_L P)\ge1-C_{b,R_*}\delta_L .
+\end{equation}
+Indeed one may charge each counted centre its unit physical cube in the larger thickening. The constants may contain $1/\alpha$. No continuous translation invariance is assumed.
+
+\subsection{The local seed and the boundary of the decoding event}
+
+Choose the full block of $X_k$ containing the designated point using the half-open convention, and its fresh seed. Take $R_*$ much larger than $b$, the propagation bound and all cut and recognition collars. In this interior every constraint on the seed is absent, and no gap constraint reaches it. Thus, in each configuration in $P$, undoing the first $k$ steps with all multiplicities retained exhibits a literal $\C^2$ factor. No cut across a distant gap is used to choose a basis on a connected component. A constrained subspace on the other registers suffices. Take the direct sum over configurations identifying the seed slots by their computational basis. Write the resulting space as $\C^2\otimes\mathcal M$. In it the conditioned state is $I_2/2\otimes\tau$.
+
+For each Pauli $i=0,1,2,3$ including identity let $O_i(R_*)$ be that matrix on this factor, zero on the complement. It commutes with $H$ and squares to $P$. Write $P_j=P(R_j)$ and $p_j=\Tr(\sigma_L P_j)$ for $j=1,2$. For nested radii the identifications on common configurations are the same. Use the same designated point and frame throughout. Write $X=O_i(R_1)$, $Y=O_i(R_2)$ where $R_1$ is already large and $R_2$ is much larger. In the norm $\|U\|_\sigma^2=\Tr (\sigma_L U^\dagger U)$,
+\begin{equation}\label{eq:nested}
+       \|X\|_\sigma,\|Y\|_\sigma\le1,\qquad
+       \|X-Y\|_\sigma^2=p_1-p_2=O(\delta_L),\quad
+       \langle X,Y\rangle_\sigma=p_2.
+\end{equation}
+ An edit near the edge of the acceptance ball can change its cleanliness, even if there is no isolated insertion near the selected seed. Counting only the latter as failures would not justify an exponential lifetime.
+
+Write $N=L^3$, $B_{x\alpha\omega}=(e_{\alpha,x})_\omega$ and $r(\omega)=\kappa(\omega)$ in~\eqref{eq:davies}. Let $G_x$ denote minus the dissipative Heisenberg generator at site $x$ on the space $[U,H]=0$. By the frequency pairing and locality for commuting terms (Lemmas~\ref{lem:davies} and~\ref{lem:dirichlet}),
+\begin{equation}\label{eq:form}
+ G_x=G_x^\dagger\ge0,\qquad
+ \langle U,G_xU\rangle_\sigma
+ =\tfrac12\sum_{\alpha,\omega}r(\omega)\|[B_{x\alpha\omega},U]\|_\sigma^2 .
+\end{equation}
+Daggers on superoperators here refer to the Gibbs inner product. Each site separately preserves this space. Norms of $G_x$ are bounded by a constant independent of $L$, since each site's finite list has bounded norms and frequencies and right multiplication by a frequency component in this norm costs at most a fixed Gibbs factor. Distant $G_x,G_y$ commute because their full superoperators have disjoint supports and the restriction is invariant. Put $G=\sum_x G_x$. The Hamiltonian part vanishes here, and the semigroup is $e^{-tG}$.
+
+The following estimates separate the two boundaries. We use the local induction inside Proposition~\ref{prop:oneedit}. After a step a difference of radius $w$, including the support of the compressed matrix element, lies within radius $w/b+20D$ in the new units. This statement uses individual registers at the cut, so it applies even when neither configuration belongs to $\Pp$.
+
+For constants $u<v<R_2$ in level $k$ units we have
+\begin{equation}\label{eq:split}
+ \begin{aligned}
+ G_x^{1/2}X &=0 &&\text{if } {\rm dist}(x,0)>u b^k,\\
+ \|G_x^{1/2}Y\|_\sigma^2&\le C_b e^{-a_{k-1}/2}
+              &&\text{if } {\rm dist}(x,0)\le v b^k .
+ \end{aligned}
+\end{equation}
+Here 0 denotes the designated physical point. Choose $u>R_1+100D+10$, $v=u+10$, and $R_2$ to leave more than the full isolation and repair margin beyond $v$.
+
+For the first line, every matrix element of an onsite edit between configurations propagates to a difference of radius at most $50D$ at level $k$. With the edit far away, the $P_1$ test reads identical data and the selected seed is outside the support of the compressed map. An arbitrary map on the other registers commutes with the Pauli on a genuinely free factor. This includes edits joining distant pieces of a gap, since the local induction keeps spatial registers. If neither configuration is accepted the commutator block vanishes as well. Frequency selection merely keeps or deletes whole pairs of microscopic configurations.
+
+For the second line, conditional on $X_k$ in $P_2$, the entire needed penultimate collar about $x$ in $Y_{k-1}$ is regular active, by containment in the projection rule. Take a ball of radius $C Db$ in penultimate units around $x$, for a sufficiently large fixed $C$, including the isolation test and the collars of changed factorizations. In particular take $R_2>v+2CD+100D$. The chance of a penultimate insertion meeting the ball, conditional on $X_k$, is at most $C_b e^{-a_{k-1}/2}$ by the residual inverse and Lemma~\ref{lem:activity}. Without such an insertion the actual penultimate source is regular there. Propagation to this step leaves only a bounded edit. The common-puncture argument of Proposition~\ref{prop:oneedit} fills the target to the same array and gives identity, on the actual syndrome extended by zero to the enlarged box, on the continuing qubits, including our seed. Changes to isolation tests outside the stated collar are impossible. This argument concerns both adjoint directions, with no claim about sources near the outer boundary of $P_2$.
+
+For clarity, write $Q$ for the exceptional subprojection inside $P_2$ for this site. The commutator $C'=[B,Y]$ vanishes on both sides of $P_2-Q$ and has zero outside-to-outside block. Hence $C'=C'Q+QC'(1-P_2)$. The two contributions have orthogonal input columns in the Gibbs norm because $Q$ and $1-P_2$ are orthogonal and commute with $\sigma_L$, and reversing the energy difference in the second costs at most $e^{|\omega|}$. This gives $\|C'\|_\sigma^2\le (1+e^{|\omega|})\|C'\|^2\Tr (\sigma_L Q)$, proving \eqref{eq:split}. There is \emph{no} bound of this kind needed for $Y$ at its own boundary.
+
+\subsection{Propagation of the local Dirichlet forms}
+
+Here is the estimate that allows a growing time despite these boundaries. It uses only positivity, bounded local norms and commutation at a distance. Work on the preceding Hilbert space of observables. Set $h_x=\sqrt{G_x}$, let $D_0 U=(h_x U)_x$ map into a direct sum of copies of that space, and call sites far apart when their distance exceeds a fixed commutation range. The square roots also commute for far pairs. On the direct sum define the positive operator
+\[
+ A=D_0D_0^\dagger+\sum_{\{x,y\}\ {\rm far}} K_{xy}^\dagger K_{xy},
+ \qquad K_{xy}w=h_y w_x-h_x w_y .
+\]
+Then $AD_0=D_0G$ since $K_{xy}D_0=0$. More importantly, the off-diagonal block $h_x h_y$ of the first term for a far pair cancels against $-h_y h_x$. Thus $A$ has bounded off-diagonal blocks only at bounded distances, with bounded row degree. Its diagonal may be large.
+
+If two sets of indices $U,V$ are at distance $r$, let $M$ multiply component $x$ by $e^{\lambda {\rm dist}(x,V)}$. The Hermitian part of $M A M^{-1}$ differs from $A$ only by factors $\cosh(\lambda(d_x-d_y))-1$ on the off-diagonal blocks with $d_x={\rm dist}(x,V)$. Its lower bound is $-C\lambda^2 I$ for $0\le\lambda\le1$ by the block row and column sums. Differentiating squared norms gives
+\begin{equation}\label{eq:gradient}
+ \|1_U e^{-sA}1_V\|\le \exp(-\lambda r+C\lambda^2s)
+     \le \exp[-c\min(r,r^2/s)]
+\end{equation}
+with the last bound using an optimized $\lambda$, for $s>0$. The bound is on the index of a local gradient. It assumes no diffusive constitutive law.
+
+The derivative of the \emph{cross} correlation in \eqref{eq:nested} is given by
+\[
+ -\partial_s \langle X,e^{-sG}Y\rangle_\sigma
+               =\langle D_0 X,e^{-s A}D_0 Y\rangle .
+\]
+Indeed $G=D_0^\dagger D_0$ and the intertwining gives $D_0e^{-sG}=e^{-sA}D_0$. The first vector is supported inside $u b^k$. The part of the second inside $v b^k$ has norm $O(\sqrt N e^{-a_{k-1}/4})$, and both full norms are $O(\sqrt N)$. Apply contractivity and \eqref{eq:gradient} to the two parts, then \eqref{eq:nested} and contractivity to replace $Y$ by $X$. For $t>0$,
+\begin{equation}\label{eq:cross}
+ \langle X,e^{-tG}X\rangle_\sigma\ \ge\
+ p_2-O(\sqrt{\delta_L})
+ - C_b Nt\big(e^{-a_{k-1}/4}+e^{-c\min(b^k,b^{2k}/t)}\big).
+\end{equation}
+For $t\le L^{1-\nu}$ both exponentials beat any inverse polynomial, since $b^{2k}/t\ge b^{-2}L^{\nu/2}$. The same estimates hold at zero by continuity. The physical recovery will use only the smaller region.
+
+\paragraph{One near-linear choice.} In fact take $h=\lfloor\tfrac12\log_b L\rfloor-1$ and $k=h-\lceil\tfrac12\log_b\log L\rceil$ for large $L$. The only needed arithmetic condition is $m\ge n$ in the pressure comparison, which holds since now $L/B^2\ge b^2$. Equation \eqref{eq:density} still gives $\delta_L=o(1)$, dropping just its power-of-$L$ rate since $h-k\to\infty$. We have $b^{2k}\ge b^{-6}L/\log L$. Hence for $t\le c_* L/(\log L)^2$ the last exponential in \eqref{eq:cross} is at most $L^{-6}$ if $c_*$ is small enough, and $a_{k-1}$ still grows faster than $\log L$. This choice does not depend on $\nu$.
+
+\subsection{Physical channels and a commensurate improvement}\label{twochannels}
+
+Use the smaller event $P_1$. With probability $p_1$ encode by replacing the seed in $I_2/2\otimes\tau_1$ by the input, undoing the identification. With the remaining probability discard the input and prepare $\sigma_L(1-P_1)/(1-p_1)$, omitting a null branch. Equivalently sample the thermal configuration with its full law and write whenever possible. These are channels with $\mathcal E_L(I_2/2)=\sigma_L$ exactly. The decoder extracts the seed on $P_1$, returns a fixed state otherwise, and needs no knowledge of which branch was used at preparation.
+
+The success-to-success part of the Bell overlap is
+\[
+               \frac14\sum_{i=0}^3
+                  \langle O_i(R_1),e^{-tG}O_i(R_1)\rangle_\sigma .
+\]
+Indeed the subnormalized successful encoder sends each Pauli to $2\sigma_L O_i(R_1)$, and the successful decoder pulls it back to $O_i(R_1)$. Expand the Bell projector in the Pauli basis with conjugation on the reference. The remaining terms are nonnegative. Equation \eqref{eq:cross} proves the claimed growing lifetime. Moreover the successful conditional experiment has mean infidelity $o(1)$ over its sampled configurations. This is an equilibrium \emph{encoding} statement. The unmodified Gibbs density matrix alone does not specify an unknown qubit.
+
+\paragraph{Commensurate periods.} Choose a fixed integer $S>100D$ large enough for the finite-volume cutoff in Section~\ref{weights}. In the construction take $b$ sufficiently large that $\alpha S^3<M/4$, possible since $D,M$ precede $b$. Use $L=S b^j$. At level $j$ compare with the clean all-terminal $S^3$ grid of ordinary intervals, which has marker cost $\alpha a_j S^3$. Every configuration with any gap pays at least $M a_j$. The enumeration of \eqref{eq:moment} now costs $O_b(S^3(1+j+\mu^j))=o(a_j)$ in the log. Thus the probability of any gap at level $j$ is $e^{-\Omega(a_j)}$ or less. Given a gap-free output the residual level $j-1$ is entirely active and filled. The chance of any isolated insertion there is at most $C_b S^3 e^{-a_{j-1}/2}$. Therefore with probability $1-e^{-\Omega(a_j)}$ level $j-1$ is everywhere regular active. Use that global event in both channels of Section~\ref{twochannels}, choosing its block covering the point. Given it, the penultimate level $j-2$ is free of insertions with failure probability at most $C_b S^3e^{-a_{j-2}/2}$. The global one-edit proof now applies everywhere. Summing \eqref{eq:form} and using $1-e^{-tG}\le tG$ in quadratic forms bounds the full-ensemble infidelity by $C_b(1+Nt)e^{-c a_j}$. This gives $\exp(c' L^{\log_b\gamma})$ on these sizes for small enough $c'>0$. The argument here uses the special periods $S b^j$. Section~\ref{register} replaces this comparison for arbitrary large sides.
+
+\subsection{The same typical configuration works for the entire interval}
+
+Sample one microscopic configuration $a$ with its actual Gibbs probability $w_a$. On an accepted configuration use that configuration's tensor-factor encoder, with the remaining factor maximally mixed. Use the smaller ball decoder of Section~\ref{twochannels} with the near-linear depths. The probability over configurations that this experiment has large infidelity \emph{at any time} in the near-linear interval goes to zero. This order of the probability and the supremum needs a proof.
+
+Let $T=c_* L/(\log L)^2$ and fix one of the four Paulis. Write $K_T=I-e^{-TG}$ and $d_X=\langle X,K_T X\rangle_\sigma$. The integrated cross-gradient estimate \emph{before} the replacement of $Y$ by $X$ gives
+\[
+ |\langle X,K_T Y\rangle_\sigma|\le
+ \Delta_T=C_b NT(e^{-a_{k-1}/4}+e^{-c\min(b^k,b^{2k}/T)}).
+\]
+As $0\le K_T\le I$, Cauchy--Schwarz gives $d_X\le\Delta_T+\sqrt{d_X}\|X-Y\|_\sigma$, hence $d_X\le 2\Delta_T+\|X-Y\|_\sigma^2$. With the near-linear depths the last term in \eqref{eq:density} is $O((\log L)^{-(3-\log_b\gamma)/2})$. Its exponent is greater than one. The other term decays as a power of $L$ up to logs. Thus $d_X\log L\to0$.
+
+Put $X_a=\Pi_a X$ for configurations in $P_1$. These have squared norm $w_a$ and are mutually orthogonal. For this Pauli the contribution to the normalized configuration correlation is $f_a(t)=\langle X_a,e^{-tG}X\rangle_\sigma/w_a$, with $f_a(0)=1$. The four such functions average to the successful readout contribution to the configuration's Bell overlap, by the same Pauli expansion. Bessel's inequality gives
+\[
+ \sum_{a\ {\rm accepted}}w_a |f_a'(s)|^2
+                          \le \|G e^{-sG}X\|_\sigma^2.
+\]
+The expected supremum of $|f_a(t)-1|$ on accepted configurations, weighted by their unconditioned probabilities, is bounded by the integral of the norm on the right after taking its square root. Up to $s_0=L^{-5}$ this integral is $O(Ns_0)$ since $\|G\|\le C_b N$. After $s_0$, Cauchy--Schwarz with $ds/s$ bounds it by
+\[
+ \sqrt{\log(T/s_0)}
+ \left(\int_0^T s\,\|G e^{-sG}X\|_\sigma^2\,ds\right)^{1/2}
+ \ \le\ C\sqrt{\log(T/s_0)\,d_X}=o(1).
+\]
+The last inequality is spectral calculus using $\int_0^z u e^{-2u}\,du\le C(1-e^{-z})$. Add the rejected probability $1-p_1=o(1)$, average over Paulis and apply Markov's inequality. In particular there is a tolerance tending to zero for which the same configuration works at every time with probability $1-o(1)$. No stored classical description of the initial configuration is supplied at readout. This conclusion concerns joint letter and sign sectors with thermal multiplicities. It need not hold for every pure vector in a Gibbs decomposition. This proves Theorem~\ref{thm:full}.\hfill$\square$

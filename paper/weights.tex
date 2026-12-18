@@ -1,0 +1,113 @@
+\section{The weight estimate}\label{weights}
+
+This section controls the scalar part of the iteration. It must handle perturbations of the classical weights by the trace over the quantum data; estimating the probability of a mismatch in a model without the quantum data would not justify the construction.
+
+\subsection{Norms and the invariant}\label{sec:invariant}
+At a regular cube whose centre is farther than $D+5$ from the gaps in rescaled length, put a log weight $f_j$ of the matching radius-$D$ window in cell indices. The margin covers all extra lengths since $32(D+10)/b<1$. The same finite-dimensional vector space of functions on these windows is used at every level. In addition we allow real log interactions $\Psi_j=(\psi_U)$ supported on connected spatial \emph{templates} $U$ and reading the packing and the local data there. A template includes any paths used to connect its support, and repeated terms are indexed separately; one may use finite unions of closed balls with rational mesh centres and their straight connecting segments thickened by one unit, and a single small connected set suffices for a one-point function. Let $n(U)\ge1$ be the minimum number of unit balls covering $U$; changing this size by fixed geometric factors has no effect below, and $\diam U\le2n(U)$. For a translation-covariant list put
+\begin{equation}\label{eq:norm}
+\norm{\Psi}_\lambda=\sup_y\sum_{U:\,U\cap\mathbb B_1(y)\ne\varnothing}e^{\lambda n(U)}\norm{\psi_U}_\infty ,
+\end{equation}
+using absolute coefficient majorants where necessary, also on partial inputs. The elementary mesh is $b^{-j}$. A sum over regular sites can be indexed by all possible corners with an indicator of occurrence; equivalently, a regular cell contribution can be distributed uniformly over the physical points of the cell, its local rule reading the containing cell and its neighbours. This convention avoids a growing norm for a pure regular contribution, and only the terms in $\Psi$ require~\eqref{eq:norm}.
+
+Recall $\gamma=2^{1/4}<6/5$, and fix $1<\mu<\gamma$ as in Section~\ref{table}. Put
+\[
+a_j=A_0\gamma^j,\qquad \lambda_j=\epsilon a_j .
+\]
+Besides $f_j$ and $\Psi_j$, keep the log weight $-\alpha a_j\zeta$ for \emph{every} regular cell with marker $\zeta$, with no distance cutoff; it is separate from the pure window vector. Here $\epsilon>0$ is small depending on $b$, and then $A_0$ is large. $C_b$ denotes finite constants that may depend on all the fixed geometry and alphabets but not on $A_0$, on $j$, on the chosen trajectory of $f$'s or on the volume. For a component $F$ write $w_j(F)$ for its hard scalar weight and $\nu_j(F)$ for its private dimension. The invariant is
+\begin{equation}\label{eq:invariant}
+\norm{f_j}_\infty\le K_f\mu^j,\qquad \norm{\Psi_j}_{\lambda_j}\le e^{-\lambda_j},\qquad \sum_{\text{decorations of }F}|w_j(F)|\,\nu_j(F)\le e^{-a_jm(F)} ,
+\end{equation}
+with $K_f$ the fixed bound chosen in Section~\ref{table} (included in the constants $C_b$ thereafter). The last inequality holds at fixed shape and fixed regular exterior. It uses neither a bound on the dimension of all exterior qubits nor a lower bound on the trace of a frustrated projector. Hard scalar weights may read the component and its exterior out to $4D$, still disjoint from other components since $\ell=100D$. For sums in which a deformation changes the visible exterior in a bounded strip, the strip is enumerated first. The estimates also hold for complex scalar inputs bounded as in~\eqref{eq:invariant}, with the same physical projectors.
+
+\begin{lem}[Start]\label{lem:start}
+For $J$ sufficiently large compared with $A_0$, the invariant~\eqref{eq:invariant} holds at $j=0$ with $\Psi_0=0$.
+\end{lem}
+
+\begin{proof}
+Include the negative log marker terms on deleted cells in their components; they only reduce the absolute weights. Use $f_0$ on the physical classical windows, with value zero on locally invalid windows; its terms within the gap cutoff are included in $w_0$, so this physical counterterm has no syndrome dependence. The number of defect anchors in a component is at least a fixed positive multiple of $m(F)$, since each anchor covers bounded volume and there is at least one. The number of local data choices, the private dimensions and the change of the cutoff contribute at most $\exp(C_bm(F))$. Hence a fixed large $J$ gives $\sum|w_0|\nu_0\le e^{-a_0m(F)}$.
+\end{proof}
+
+\subsection{Summing the isolated components}\label{sec:gas}
+Hold the residual configuration $Y$ fixed. The inverse changes form exactly a gas of possible isolated insertions (Proposition~\ref{prop:inversion}). Each candidate specifies the gap, its decorated interior and any regular cells overwritten in the repair, in its canonical box. The repaired box must be active, the actual repair must give $Y$, and no other residual component may lie within $Db$. Candidates must be mutually farther than $Db$ by their gaps, and their boxes do not interfere. An already nonisolated residual component cannot become isolated by adding a component, so the individual and pairwise tests suffice; an inadmissible candidate has activity zero. The activity $\varpi_i$ of one insertion includes its weight, the changes of the regular $f_j$ and marker sums, and the local trace multiplier of Lemma~\ref{lem:insertion}, also for an inconsistent exterior. The real tail $\Psi_j$ is handled separately.
+
+\begin{lem}[Insertion activities]\label{lem:activity}
+Include the ordinary exterior on the test collar in the insertion label $i$, with activity zero on a mismatch. For $C(r_0)/b^2<1/4$ and $A_0$ large, uniformly over a unit box of possible anchors,
+\begin{equation}\label{eq:activity}
+\sum_i|\varpi_i|\le\sum_i\norm{\varpi_i}_\infty\le\exp\!\big[-\tfrac34a_j+C_b(j+1+\mu^j)\big]\le e^{-a_j/2}.
+\end{equation}
+For real weights, conditional on the entire residual configuration and on any later history that depends only on it, the probability of an insertion anchored in a specified unit box is at most $2e^{-a_j/2}$.
+\end{lem}
+
+\begin{proof}
+The index ranges over placements meeting the anchor condition. The log marker gain from overwriting an isolated component is at most $C(r_0)\alpha a_j<a_j/4$, with $C(r_0)$ independent of $b$, because only cells inside the repair box change and their dimensions are bounded below. A bound on a sum for each exterior need not bound a sum of suprema, so we enumerate: the repair box, the ordinary cells it overwrites and its ordinary test collar have bounded size at the current scale, and their ordinary placements and letters cost $\exp(C_b(j+1))$ per unit of possible anchors. The large isolation ball only tests the absence of other gaps and needs no enumeration of their decorations. Apply~\eqref{eq:invariant} at each fixed ordinary exterior, using the private dimension once in the trace multiplier, which costs a fixed factor times $\nu_j(F)$. Loss from the pure windows is $O_b(\mu^j)$. All candidate tests and activities use a ball of radius at most $2Db$, enlarged to $3Db$; counting placements whose balls meet a given unit box changes only the constant. Since $m(F)\ge1$ this gives~\eqref{eq:activity}, and $C_b(j+1+\mu^j)\le a_j/4$ for large $A_0$.
+
+For the probability, remove a specified insertion while fixing the others. Removal is admissible and injective at a fixed insertion label. The soft log ratio costs at most $2\sum_{U\text{ meeting the change}}\norm{\psi_U}_\infty\le C_be^{-\lambda_j}\le\log2$. Summing over the labels gives the bound $2e^{-a_j/2}$. This step uses positivity of the weights; the complex calculation below is for convergence only.
+\end{proof}
+
+Write $Y_S$ for the insertion of a compatible set $S$, and $\Upsilon_U(S)=\exp(\psi_U(Y_S)-\psi_U(Y))-1$. After factoring out the unmodified weight, the sum over predecessors is
+\begin{equation}\label{eq:gas}
+\cZ(Y)=\sum_{S\text{ compatible}}\ \prod_{i\in S}\varpi_i\ \prod_U\big(1+\Upsilon_U(S)\big),
+\end{equation}
+where products and expansions over infinite lists are understood by absolute convergence.
+
+\begin{lem}[Logarithm of the insertion gas]\label{lem:logexp}
+$\log\cZ(Y)$ is a sum of local terms. The old tail together with these new terms has local norm at exponent $\lambda_j/C_2$ at most $C_be^{-\lambda_j/2}$, for a universal constant $C_2$ (for example $C_2=10^5$ with coverings by maximum-norm unit balls).
+\end{lem}
+
+\begin{proof}
+Expand the second product in~\eqref{eq:gas}. Regard selected insertions and selected templates as elementary objects; their supports are the enlarged balls and the templates, enlarged by a unit where convenient. Contact includes all hard incompatibilities and all dependencies of $\Upsilon_U$ on insertions. A selected template with no touching insertion gives zero. Split into connected components by contact; inside each, evaluate $\Upsilon_U$ using only its own insertions and check compatibility there. The weights multiply over disjoint components, giving a hard-core polymer gas with exclusion by contact; a large support meeting many possible insertions is charged only once, and a component weight need not factor internally.
+
+Give a primitive object size $n$ equal to its covering number, using the original template for a tail term; a unit enlargement costs at most a universal constant. Its absolute weight is at most $\norm{\varpi_i}_\infty$ or $4\norm{\psi_U}_\infty$. Choose $\epsilon$ so small that the bounded insertion size times $\epsilon$ is less than $1/20$; then, by~\eqref{eq:invariant} and~\eqref{eq:activity}, the local sum of these weights multiplied by $e^{\lambda_jn/2}$ is at most $C_be^{-\lambda_j}$. Contact with an object of size $\bar n$ requires meeting one of at most $C\bar n$ unit neighbourhoods. Reserve $e^{\lambda_jn/3}$ on all weights. The sum over connected sets rooted at a primitive of weight $\varpi$ and size $\bar n$ is then at most $\varpi\,e^{\bar n}$: dominate each connected set by its rooted spanning trees, allow repeated descendants, and use the recursion with the exponential of the sum of the child bounds, the inverse factorial of the number of ordered children counting each unordered set once. The recursion closes because $C\bar n\,C_be^{-\lambda_j}\le\bar n$, with room for the reserved factor. For the logarithm of the hard-core gas use the Koteck\'y--Preiss criterion \cite{KP} with size the sum of constituent sizes; equivalently, the absolute connected alternating graph coefficient is at most the number of contact spanning trees \cite{FP}, and the same rooted recursion applies, with $\lambda_j/4$ reserved per unit size. The losses absorb both factors $e^{\bar n}$ for large $\lambda_0$. This proves absolute convergence on the branch from zero activity and bounds the absolute log terms meeting a unit neighbourhood, with $e^{\lambda_j\sum n/4}$ reserved, by $C_be^{-\lambda_j}$. A cluster's support is the connected union, with covering number at most $C_1\sum n$ for a universal $C_1$, including enlargements. All estimates hold for lists of coefficient majorants, not only after evaluation at a particular packing. The input activities need only the component bound and locality; no factorization of the original quantum partition function is assumed.
+\end{proof}
+
+\subsection{Reblocking}\label{sec:reblock}
+Pull the remaining scalar functions back by the unique residual configuration reconstructed from the decorated parent (Proposition~\ref{prop:inversion}). Reading a region $U$ of the residual child requires only $U/b$ enlarged by the fixed distance $C_0$ in the parent; the strip convention uses stored data in the strip and inflation elsewhere, no new isolation decision is made during this lookup, and stored position data include lower-level data where applicable.
+
+\begin{lem}[Tail step]\label{lem:tail}
+The enlarged connected parent support $U'$ of a pulled-back term satisfies
+\begin{equation}\label{eq:pullback}
+n(U')\le C_3\big(1+n(U)/b\big),
+\end{equation}
+with $C_3$ depending only on $C_0$. Call a term \emph{short} if its enlarged support has diameter at most $D/4$, and \emph{long} otherwise. For $b$ large, the long terms have norm at most $e^{-\lambda_{j+1}}$ at exponent $\lambda_{j+1}$.
+\end{lem}
+
+\begin{proof}
+Connect a unit cover by a tree of bounded edge lengths, rescale its traversal, and cover the $(C_0+5)$-neighbourhood of the resulting path. A long term has original diameter at least $bD/10$, hence $n(U)\ge bD/20$ and $n(U')\le C_4n(U)/b$ with $C_4$ independent of $b$. Take $b$ so large that for every long term
+\[
+\lambda_{j+1}\big(n(U')+2\big)\le\lambda_jn(U)/(2C_2);
+\]
+only $b,C_2,C_4,D,\gamma$ enter, because the common factor $\epsilon A_0\gamma^j$ cancels. There are only $O_b(1)$ child unit neighbourhoods to inspect for the terms meeting a given parent unit neighbourhood, so by Lemma~\ref{lem:logexp} the long part has norm at most $e^{-\lambda_{j+1}}$ at the new exponent. All cutoffs are geometric, independent of the values of the functions.
+\end{proof}
+
+Assign each short term to a cell containing a distinguished support point, or to the gap there; ties are settled by half-open coordinates and the inherited marked anchor of the term. For a regular centre beyond the $D+5$ cutoff the resulting short function depends only on the radius-$D$ window. Relative offsets of the fine mesh in such a cell are always identical, because all corners are physical mesh points, so translation covariance makes this the \emph{same} vector $g_j$ at every such centre, and
+\begin{equation}\label{eq:gj}
+\norm{g_j}_\infty\le C_be^{-\lambda_j/2},
+\end{equation}
+by covering a parent cell with child unit neighbourhoods. Local formulas may be evaluated on merely matching windows by using only their interior. At a gap, or within the cutoff, the short functions are included in the log weight of the corresponding parent component.
+
+For the old pure terms, sum over the child centres in the parent cell. Farther than $D+5$ from the gap this is exactly
+\begin{equation}\label{eq:A}
+(\bA f_j)(T)=\sum_{\mathsf d\in{\rm block}(T)}f_j\big({\rm win}_{\mathsf d}(T)\big),
+\end{equation}
+where ${\rm win}_{\mathsf d}(T)$ is the child window around offset $\mathsf d$ obtained by inflating the parent window $T$. This uses only the finite neighbourhood of Section~\ref{tiles} and a child radius of $D$ cell indices, so $\bA$ is a fixed finite matrix on the window space. Terms elsewhere go to the parent component, and these allocations need less than $4D$ of exterior collar. In more detail, index the matrix by \emph{all} matching windows in the new alphabet. To find one row inflate the centre and its neighbours, evaluate the word circuit at their own corners and count each central offset once by its child window. A radius-$D$ child window spans at most the adjacent blocks in each direction since $D+2R_{\rm ov}<b$. Thus it is available even for a merely local parent window. Changing $j$ changes the physical positions in~\eqref{eq:prefix}, but none of these integer counts. Relative to an assigned parent corner the mesh points of every short term are fixed by the level and the ordered types. A global grid origin never enters the matrix or the short function. The pure recursion is therefore
+\begin{equation}\label{eq:recursion}
+f_{j+1}=\bA f_j+\1\log2+g_j ,
+\end{equation}
+the term $\1\log2$ being the traced seed of each parent cell. Every retained parent cell, even one next to a gap, has an intact child block, on which the marker sum is exactly $\gamma$ times its marker (Lemma~\ref{lem:marker}); this gives precisely the next regular marker term, since $\gamma a_j=a_{j+1}$. The remaining log marker terms are nonpositive and include $-\alpha a_jn_{\rm t}(G)$ on discarded terminal regions, because terminal child cells never make retained parent blocks.
+
+\begin{prop}[Gap and weight recursion]\label{prop:recursion}
+Assume~\eqref{eq:invariant} at level $j$. Replace the outgoing pure part $\bA f_j+\1\log2+g_j$ by a prescribed $f_{j+1}$ with $\norm{f_{j+1}}_\infty\le K_f\mu^{j+1}$. Then~\eqref{eq:invariant} holds at level $j+1$ once $A_0$ is large. Consequently~\eqref{eq:invariant} holds at every level for every prescribed sequence of pure inputs bounded by $K_f\mu^j$, provided the outgoing pure part is replaced at each step by the next prescribed input.
+\end{prop}
+
+\begin{proof}
+The tail bound is Lemma~\ref{lem:tail}. For a fixed parent shape and exterior, enumerate the strip data as in Lemma~\ref{lem:counts}, apply~\eqref{eq:invariant} independently to the child components, and use~\eqref{eq:gj} and the bound on $f_j$ for every term assigned to the gap; terms reading the old data need only be bounded before this summation. The sum over decorations of $G$, with private dimensions, is at most
+\[
+\exp\{C_b(1+j+\mu^j)m(G)\}\ \sup_{\rm strips}\exp\Big\{-a_j\Big(\sum_{F\to G}m(F)+\alpha\,n_{\rm t}(G)\Big)\Big\}.
+\]
+By~\eqref{eq:slack}, $a_j(\Sigma_G+\alpha n_{\rm t}(G))\ge a_{j+1}m(G)+(5/3-\gamma)a_jm(G)$. Since $1<\mu<\gamma$, one $A_0$ gives $C_b(1+j+\mu^j)\le(5/3-\gamma)A_0\gamma^j$ for all $j$, and the display is at most $e^{-a_{j+1}m(G)}$. No entropy proportional to the volume of a regular chamber enclosed by a thin gap is charged to the boundary.
+\end{proof}
+
+Section~\ref{table} removes the replacement proviso by choosing $f_0$ so that the prescribed inputs solve~\eqref{eq:recursion} exactly.
+
+\subsection{Finite volume}\label{sec:finitevolume}
+Form the local template lists on the infinite mesh by the rules above, splitting the cluster weights as in Section~\ref{table}. On a periodic mesh the same expansion holds, including clusters that wrap around the torus. A cluster whose support together with its unit buffers cannot be unwrapped into a box of side less than half the period is kept in the tail, with its actual connected torus support. Whenever the period in parent units exceeds $100D$, a cluster passing the short test has a unique local lift up to a common period; its diameter in child units is at most $bD/4$, and all its individual supports and contact tests lift together. Conversely every such local cluster on the infinite mesh projects without identification except a common translation. A term of macroscopic diameter stays macroscopic as a fraction of the period under later enlargement and rescaling, since its diameter as a fraction of the period cannot decrease, so it cannot later enter a short coefficient. Thus~\eqref{eq:gj}--\eqref{eq:A} give identical local functions through all levels used below. The bounds for long terms use only volume covers and hold on the torus as well. There is no volume-dependent correction to the physical coupling constants.
